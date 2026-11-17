@@ -20,6 +20,8 @@ const Insights = () => {
       eyebrow="Insights"
       heading="Perspectives from the field"
       intro="Curated briefs and engagement lessons for operators and executives - grounded in delivery rather than demo culture."
+      introClassName="pb-8 md:pb-12"
+      bodyClassName="pt-8 md:pt-12"
       cta={{
         title: "Want a briefing tailored to your sector?",
         description:

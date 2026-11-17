@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
 interface FadeInProps {
   children: ReactNode;
@@ -27,9 +28,9 @@ const FadeIn = ({
   className,
   delay = 0,
   as = "div",
-  y = 8,
+  y = 24,
 }: FadeInProps) => {
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const Comp = MotionTag[as];
   const delaySec = delay > 5 ? delay / 1000 : delay;
 
@@ -43,11 +44,11 @@ const FadeIn = ({
       className={cn("transform-gpu will-change-transform", className)}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12, margin: "0px 0px -20px 0px" }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{
-        duration: 0.5,
+        duration: 0.6,
         delay: Math.min(delaySec, 0.4),
-        ease: [0.22, 1, 0.36, 1],
+        ease: "easeOut",
       }}
     >
       {children}

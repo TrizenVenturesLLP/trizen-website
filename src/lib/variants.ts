@@ -51,7 +51,7 @@ export const cardVariants = cva(
         product: "w-full rounded-2xl overflow-hidden",
         /** Home product showcase */
         productHome:
-          "card-sheen w-full min-h-[440px] rounded-2xl overflow-hidden border-indigo-100/80 shadow-md shadow-indigo-500/5 hover:shadow-lg hover:shadow-indigo-500/10",
+          "w-full min-h-[340px] rounded-2xl overflow-hidden border-zinc-200 shadow-sm shadow-zinc-900/5 hover:shadow-lg hover:shadow-indigo-500/10",
       },
     },
     defaultVariants: {

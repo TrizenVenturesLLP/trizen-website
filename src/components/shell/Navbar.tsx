@@ -1,20 +1,17 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CalendarDays, Menu, X } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from "@/components/ui/sheet";
 import OptimizedImage from "@/components/ui/OptimizedImage";
-import { BookButton } from "@/components/page";
 import { primaryNav, siteConfig, type NavLink } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 /**
- * Contained floating navbar - one rounded glass bar.
+ * Site navigation with the brand and primary links on one row.
  */
 const Navbar = () => {
   const location = useLocation();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   const isActive = (link: NavLink) => {
     const prefixes = link.match ?? [link.href];
@@ -26,78 +23,76 @@ const Navbar = () => {
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 w-full pointer-events-none",
-        "pt-[max(0.75rem,env(safe-area-inset-top))] px-3 sm:px-4 md:px-6"
+        "absolute inset-x-0 top-0 z-50 w-full bg-transparent",
+        "pt-[env(safe-area-inset-top)]"
       )}
     >
-      <div
-        className={cn(
-          "pointer-events-auto mx-auto max-w-6xl",
-          "flex h-14 sm:h-16 items-center justify-between gap-3 px-3 sm:px-5",
-          "rounded-2xl border border-white/80 bg-white/75 backdrop-blur-xl",
-          "shadow-[0_8px_30px_-12px_rgba(15,23,42,0.18)]",
-          "transition-[box-shadow,background-color,border-color] duration-300",
-          scrolled &&
-            "border-indigo-100/90 bg-white/90 shadow-[0_12px_40px_-14px_rgba(79,70,229,0.22)]"
-        )}
-      >
+      <div className="mx-auto grid h-[72px] w-full max-w-[1400px] grid-cols-[1fr_auto] items-center gap-4 px-[clamp(1.25rem,3vw,2rem)] lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
         <Link
           to="/"
-          className="flex items-center shrink-0 min-h-11 touch-manipulation"
+          className="inline-flex min-h-11 w-fit shrink-0 items-center touch-manipulation"
           aria-label={`${siteConfig.name} home`}
         >
           <OptimizedImage
             src="/lovable-uploads/trizen-logo.png"
-            alt=""
-            width={160}
-            height={37}
+            alt={siteConfig.name}
+            width={140}
+            height={32}
             priority
-            className="h-8 sm:h-9 w-auto"
+            className="h-7 w-auto sm:h-8"
           />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
+        <nav
+          className="hidden min-w-0 items-center justify-self-center gap-1 lg:flex"
+          aria-label="Primary"
+        >
           {primaryNav.map((link) => (
             <Link
               key={link.href}
               to={link.href}
               className={cn(
-                "rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 touch-manipulation",
+                "group relative inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium transition-colors duration-200 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
                 isActive(link)
-                  ? "text-indigo-700 bg-indigo-50"
-                  : "text-zinc-600 hover:text-indigo-600 hover:bg-zinc-50/80"
+                  ? "text-indigo-700"
+                  : "text-zinc-600 hover:text-indigo-700"
               )}
               aria-current={isActive(link) ? "page" : undefined}
             >
               {link.label}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute inset-x-3 bottom-1 h-px origin-left bg-indigo-600 transition-transform duration-300 ease-out",
+                  isActive(link)
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                )}
+              />
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <BookButton
-            size="sm"
-            className="hidden sm:inline-flex touch-manipulation pl-3.5 pr-1.5"
-          />
+        <div className="flex shrink-0 items-center justify-self-end gap-2">
+          <Link
+            to={siteConfig.contactHref}
+            className="btn-book group hidden min-h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold shadow-md shadow-indigo-600/15 transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 touch-manipulation lg:inline-flex"
+          >
+            Book a Consultation
+            <CalendarDays aria-hidden="true" className="h-4 w-4" />
+          </Link>
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <button
                 type="button"
-                className="lg:hidden inline-flex items-center justify-center rounded-lg min-h-10 min-w-10 text-zinc-700 hover:bg-zinc-100/80 transition-colors touch-manipulation"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-zinc-700 transition-colors hover:bg-zinc-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 touch-manipulation lg:hidden"
                 aria-label={open ? "Close menu" : "Open menu"}
                 aria-expanded={open}
                 aria-controls="mobile-nav"
@@ -125,7 +120,10 @@ const Navbar = () => {
                     className="h-8 w-auto"
                   />
                 </Link>
-                <nav className="flex flex-col gap-0.5 px-2" aria-label="Mobile primary">
+                <nav
+                  className="flex flex-col gap-0.5 px-2"
+                  aria-label="Mobile primary"
+                >
                   {primaryNav.map((link) => (
                     <SheetClose asChild key={link.href}>
                       <Link
@@ -133,8 +131,8 @@ const Navbar = () => {
                         className={cn(
                           "rounded-lg px-4 min-h-12 inline-flex items-center text-base font-medium transition-colors touch-manipulation",
                           isActive(link)
-                            ? "text-indigo-700 bg-indigo-50"
-                            : "text-zinc-700 hover:text-indigo-600 hover:bg-zinc-50"
+                            ? "text-indigo-700"
+                            : "text-zinc-700 hover:text-indigo-600"
                         )}
                         aria-current={isActive(link) ? "page" : undefined}
                       >
@@ -146,9 +144,13 @@ const Navbar = () => {
 
                 <div className="mt-auto px-5 pt-8 border-t border-zinc-100 space-y-2">
                   <SheetClose asChild>
-                    <Button asChild className="w-full min-h-12 touch-manipulation" size="lg">
-                      <Link to={siteConfig.contactHref}>Book a Consultation</Link>
-                    </Button>
+                    <Link
+                      to={siteConfig.contactHref}
+                      className="btn-book group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold shadow-md shadow-indigo-600/15 transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 touch-manipulation"
+                    >
+                      Book a Consultation
+                      <CalendarDays aria-hidden="true" className="h-4 w-4" />
+                    </Link>
                   </SheetClose>
                   <a
                     href={siteConfig.careersHref}

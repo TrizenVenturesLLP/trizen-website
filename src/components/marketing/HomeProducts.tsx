@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import SectionHeader from "@/components/marketing/SectionHeader";
 import FadeIn from "@/components/marketing/FadeIn";
 import { ProductCard } from "@/components/page";
@@ -9,34 +10,41 @@ import { getAllProducts } from "@/content/products";
  * Home products showcase - live platforms customers already use.
  * Mobile: horizontal snap scroll · md+: 2-col · lg+: 3-col grid
  */
-const HomeProducts = () => {
+interface HomeProductsProps {
+  embedded?: boolean;
+}
+
+const HomeProducts = ({ embedded = false }: HomeProductsProps) => {
   const items = getAllProducts();
+  const Wrapper = embedded ? "div" : "section";
 
   return (
-    <section
-      className="relative overflow-hidden py-20 md:py-32 border-b border-zinc-200 section-mesh-muted text-zinc-900"
-      aria-labelledby="home-products-heading"
+    <Wrapper
+      className={
+        embedded
+          ? "py-6 text-zinc-900"
+          : "relative overflow-hidden border-b border-zinc-200 bg-zinc-50 py-20 text-zinc-900 md:py-28"
+      }
+      role={embedded ? "region" : undefined}
+      aria-label={embedded ? "Products included in our work" : "Our products"}
     >
-      <div className="mobile-orb -left-10 top-24 h-52 w-52 bg-indigo-500/20 md:hidden" aria-hidden />
-      <div className="mobile-orb right-0 bottom-20 h-40 w-40 bg-sky-400/15 md:hidden" aria-hidden />
       <div className="container relative mx-auto px-4">
-        <FadeIn className="mb-8 md:mb-14">
-          <SectionHeader
-            tone="light"
-            eyebrow="Our Products"
-            title="Platforms we build, ship, and operate"
-            description="Three live products: workforce tools, WhatsApp messaging, and a founders community - ready to use, not just slides."
-          />
-          <h2 id="home-products-heading" className="sr-only">
-            Our products
-          </h2>
-        </FadeIn>
+        {!embedded && (
+          <FadeIn className="mb-9 md:mb-12">
+            <SectionHeader
+              tone="light"
+              eyebrow="Our Products"
+              title="Useful products, ready for real work"
+              description="Explore the tools we have built and operate for teams, businesses, and founders."
+            />
+          </FadeIn>
+        )}
 
         <div
           className={[
-            "flex gap-4 overflow-x-auto pb-2 -mx-4 px-4 snap-x snap-mandatory scroll-px-4",
+            "flex gap-4 overflow-x-auto pb-4 -mx-4 px-4 snap-x snap-mandatory scroll-px-4",
             "md:mx-0 md:px-0 md:overflow-visible md:pb-0 md:grid md:grid-cols-2 md:gap-5",
-            "lg:grid-cols-3 lg:gap-6",
+            "xl:grid-cols-3 xl:gap-6",
             "[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden",
           ].join(" ")}
         >
@@ -44,24 +52,37 @@ const HomeProducts = () => {
             <FadeIn
               key={product.id}
               delay={index * 0.04}
-              className="w-[min(86vw,340px)] shrink-0 snap-center md:w-auto md:min-w-0"
+              className="w-[min(86vw,360px)] shrink-0 snap-start md:w-auto md:min-w-0"
             >
               <ProductCard product={product} variant="home" />
             </FadeIn>
           ))}
         </div>
 
-        <FadeIn delay={0.2} className="mt-10 md:mt-14 flex justify-center">
+        <FadeIn
+          delay={0.16}
+          className={
+            embedded
+              ? "mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+              : "mt-8 flex flex-col gap-4 border-t border-zinc-200 pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-10"
+          }
+        >
+          <p className="text-sm text-zinc-500">
+            Built to solve everyday operational challenges.
+          </p>
           <Button
             asChild
-            size="lg"
-            className="btn-micro min-h-12 w-full sm:w-auto sm:min-w-[220px] touch-manipulation shadow-md shadow-indigo-500/20"
+            variant="outline"
+            className="min-h-11 w-full border-zinc-300 bg-white text-zinc-800 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 sm:w-auto"
           >
-            <Link to="/products">View all products</Link>
+            <Link to="/products">
+              Explore all products
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
           </Button>
         </FadeIn>
       </div>
-    </section>
+    </Wrapper>
   );
 };
 

@@ -188,7 +188,6 @@ const ProductDetail = () => {
       </PageSection>
 
       <CTABanner
-        title={`Talk to us about ${product.name}`}
         description="Book a consultation to map fit, or open the live product to explore the experience yourself."
         secondaryLabel={product.externalLabel}
         secondaryHref={product.externalUrl}

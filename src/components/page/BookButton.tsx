@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { siteConfig } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -15,7 +15,7 @@ interface BookButtonProps extends Omit<ButtonProps, "asChild" | "children"> {
 }
 
 /**
- * Primary “Book a Consultation” CTA with shared arrow animation styles.
+ * Primary “Book a Consultation” CTA with a consistent calendar icon.
  */
 const BookButton = ({
   to = siteConfig.contactHref,
@@ -29,9 +29,7 @@ const BookButton = ({
   const content = children ?? (
     <>
       {label}
-      <span className="btn-book__arrow" aria-hidden="true">
-        <ArrowRight />
-      </span>
+      <CalendarDays className="h-4 w-4" aria-hidden="true" />
     </>
   );
 

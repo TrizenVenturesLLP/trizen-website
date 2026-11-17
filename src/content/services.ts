@@ -2,7 +2,8 @@ export type ServiceCategory =
   | "Strategy"
   | "Automation"
   | "Intelligence"
-  | "Build";
+  | "Build"
+  | "Growth";
 
 export interface Service {
   slug: string;
@@ -25,6 +26,7 @@ export const serviceCategories: ServiceCategory[] = [
   "Automation",
   "Intelligence",
   "Build",
+  "Growth",
 ];
 
 /** Category band copy on /services index */
@@ -53,6 +55,11 @@ export const serviceCategoryCopy: Record<ServiceCategory, ServiceCategoryCopy> =
     headline: "Custom tools your team can own",
     blurb:
       "AI apps designed for your process, built securely, and handed over with clear docs and support.",
+  },
+  Growth: {
+    headline: "Be easier to find and trust",
+    blurb:
+      "Search and content optimization for traditional search results and AI-generated answers.",
   },
 };
 
@@ -223,6 +230,33 @@ export const services: Service[] = [
     featured: true,
   },
   {
+    slug: "multi-agent-systems",
+    title: "Multi-Agent Systems",
+    headline: "Coordinate specialized AI agents across real workflows",
+    description:
+      "Design and orchestrate cooperating AI agents that use approved tools and data, with clear evaluation and human oversight.",
+    category: "Automation",
+    challenge:
+      "A single agent can struggle with complex work, while loosely coordinated agents introduce unpredictable handoffs and difficult-to-audit decisions.",
+    approach:
+      "We break workflows into bounded roles, define how agents share context and escalate, then test the full system against real tasks before rollout.",
+    benefits: [
+      "Complex tasks divided into clear responsibilities",
+      "Controlled tool access and review points",
+      "End-to-end evaluation and traceability",
+    ],
+    deliverables: [
+      "Multi-agent workflow and architecture",
+      "Integrated agents, tools, and guardrails",
+      "Evaluation, monitoring, and operating guide",
+    ],
+    capabilities: [
+      "Agent orchestration and handoffs",
+      "Shared context and tool integration",
+      "Human approval and quality evaluation",
+    ],
+  },
+  {
     slug: "voice-ai",
     title: "Voice AI",
     headline: "Voice AI that finishes the job, not just the chat",
@@ -332,7 +366,7 @@ export const services: Service[] = [
   },
   {
     slug: "business-intelligence",
-    title: "Business Intelligence",
+    title: "Business Intelligence & Analytics",
     headline: "Dashboards leaders actually open and use",
     description:
       "Shared metrics, executive views, and self-serve analytics tied to the KPIs that run your business.",
@@ -465,6 +499,172 @@ export const services: Service[] = [
       "Hardening, QA, and release management",
     ],
   },
+  {
+    slug: "custom-software-engineering",
+    title: "Custom Software Engineering",
+    headline: "Software built around the way your business works",
+    description:
+      "Design and engineer web apps, mobile experiences, e-commerce, and internal admin systems that fit your workflows and scale with your needs.",
+    category: "Build",
+    challenge:
+      "Off-the-shelf platforms can leave important workflows fragmented, while one-off software often becomes difficult to extend or operate.",
+    approach:
+      "We shape the product around user needs and business processes, then build, integrate, test, and document it for reliable long-term ownership.",
+    benefits: [
+      "A product experience tailored to your users",
+      "Systems that connect with your existing tools",
+      "A maintainable foundation for future growth",
+    ],
+    deliverables: [
+      "Product scope, UX flows, and technical architecture",
+      "Production-ready web, mobile, or admin applications",
+      "Integration, QA, documentation, and handover",
+    ],
+    capabilities: [
+      "Web and mobile application development",
+      "E-commerce and internal admin systems",
+      "API integration and scalable architecture",
+    ],
+  },
+  {
+    slug: "seo-ai-search-optimization",
+    title: "SEO & AI Search Optimization",
+    headline: "Help the right people find you across search",
+    description:
+      "Improve discoverability in traditional search and AI-generated answers through technical SEO, useful content, and clear structured information.",
+    category: "Growth",
+    challenge:
+      "Search experiences are changing, and disconnected technical fixes or content can make it harder for customers to discover and understand your business.",
+    approach:
+      "We assess your site and audience, prioritize technical and content improvements, and build a measurement plan for search and AI answer visibility.",
+    benefits: [
+      "A stronger technical foundation for search",
+      "Content structured around customer questions",
+      "Clearer measurement across evolving search channels",
+    ],
+    deliverables: [
+      "Technical SEO and discoverability audit",
+      "SEO, AEO, and GEO content recommendations",
+      "Structured data and ongoing measurement plan",
+    ],
+    capabilities: [
+      "Technical and on-page SEO",
+      "Answer engine optimization (AEO)",
+      "Generative engine optimization (GEO)",
+    ],
+  },
+];
+
+export interface PrimaryServiceArea {
+  slug: string;
+  title: string;
+  headline: string;
+  description: string;
+  capabilities: string[];
+  relatedServiceSlugs: string[];
+}
+
+export const primaryServiceAreas: PrimaryServiceArea[] = [
+  {
+    slug: "ai-solutions",
+    title: "AI & Intelligent Solutions",
+    headline: "Put practical AI to work across your business",
+    description:
+      "Identify the right opportunities, then build secure AI systems, agents, and predictive solutions around your real workflows.",
+    capabilities: [
+      "AI strategy and opportunity discovery",
+      "Generative AI and intelligent agents",
+      "Machine learning and computer vision",
+    ],
+    relatedServiceSlugs: [
+      "ai-consulting",
+      "ai-strategy",
+      "generative-ai",
+      "ai-agents",
+      "multi-agent-systems",
+      "machine-learning",
+      "computer-vision",
+      "natural-language-processing",
+    ],
+  },
+  {
+    slug: "custom-software-development",
+    title: "Custom Software Development",
+    headline: "Software shaped around your business",
+    description:
+      "Design and engineer web, mobile, and business applications that fit your users, connect to your systems, and evolve with your needs.",
+    capabilities: [
+      "Web and mobile application development",
+      "Business platforms and integrations",
+      "Secure, maintainable software architecture",
+    ],
+    relatedServiceSlugs: ["custom-software-engineering", "custom-ai-development"],
+  },
+  {
+    slug: "business-process-automation",
+    title: "Business Process Automation",
+    headline: "Move work forward with fewer manual steps",
+    description:
+      "Connect people, systems, and decisions to reduce repetitive work, improve handoffs, and keep teams in control of important exceptions.",
+    capabilities: [
+      "Workflow discovery and redesign",
+      "AI-enabled process automation",
+      "CRM, messaging, and system integrations",
+    ],
+    relatedServiceSlugs: [
+      "ai-automation",
+      "workflow-automation",
+      "ai-agents",
+      "multi-agent-systems",
+      "voice-ai",
+      "whatsapp-automation",
+      "crm-automation",
+    ],
+  },
+  {
+    slug: "data-analytics-intelligence",
+    title: "Data & Analytics",
+    headline: "Turn trusted data into better decisions",
+    description:
+      "Build dependable data foundations, shared metrics, and analytics that help leaders and operators see what is happening and what to do next.",
+    capabilities: [
+      "Data engineering and quality foundations",
+      "Business intelligence and dashboards",
+      "Predictive analytics and machine learning",
+    ],
+    relatedServiceSlugs: [
+      "data-engineering",
+      "business-intelligence",
+      "machine-learning",
+      "natural-language-processing",
+    ],
+  },
+  {
+    slug: "product-engineering",
+    title: "Product Engineering",
+    headline: "Take products from idea to reliable delivery",
+    description:
+      "Shape, build, and improve digital products with the product, design, and engineering expertise needed to launch and scale.",
+    capabilities: [
+      "Product discovery and technical planning",
+      "MVP and platform engineering",
+      "Testing, deployment, and ongoing improvement",
+    ],
+    relatedServiceSlugs: ["custom-software-engineering", "custom-ai-development"],
+  },
+  {
+    slug: "technology-consulting",
+    title: "Technology Consulting",
+    headline: "Make confident technology decisions",
+    description:
+      "Align business goals, technology choices, and delivery plans so teams can invest in the right solutions and move forward with clarity.",
+    capabilities: [
+      "Technology and architecture advisory",
+      "Digital transformation roadmaps",
+      "Investment, risk, and delivery planning",
+    ],
+    relatedServiceSlugs: ["ai-consulting", "ai-strategy"],
+  },
 ];
 
 /** Published services only */
@@ -475,6 +675,19 @@ export function getAllServices(): Service[] {
 export function getServiceBySlug(slug: string): Service | undefined {
   const resolved = serviceSlugAliases[slug] ?? slug;
   return services.find((service) => service.slug === resolved && !service.draft);
+}
+
+export function getPrimaryServiceAreaBySlug(
+  slug: string
+): PrimaryServiceArea | undefined {
+  return primaryServiceAreas.find((area) => area.slug === slug);
+}
+
+export function getServicesForArea(area: PrimaryServiceArea): Service[] {
+  return area.relatedServiceSlugs.flatMap((slug) => {
+    const service = getServiceBySlug(slug);
+    return service ? [service] : [];
+  });
 }
 
 export function getFeaturedServices(): Service[] {
@@ -502,12 +715,18 @@ export function getBlueprintForCategory(
       return "intelligence";
     case "Build":
       return "build";
+    case "Growth":
+      return "strategy";
   }
 }
 
 /** Prefer agent diagram for agent/voice services within Automation */
 export function getBlueprintForService(service: Service) {
-  if (service.slug === "ai-agents" || service.slug === "voice-ai") {
+  if (
+    service.slug === "ai-agents" ||
+    service.slug === "multi-agent-systems" ||
+    service.slug === "voice-ai"
+  ) {
     return "agents" as const;
   }
   return getBlueprintForCategory(service.category);
@@ -549,8 +768,12 @@ export const homePillars: HomePillar[] = [
   },
 ];
 
-/** Home capability tabs: Strategy / Automation / Intelligence (+ Build under Intelligence) */
-export type HomeCapabilityTab = "Strategy" | "Automation" | "Intelligence";
+/** Home capability tabs: core delivery areas, plus search and content growth. */
+export type HomeCapabilityTab =
+  | "Strategy"
+  | "Automation"
+  | "Intelligence"
+  | "Growth";
 
 export const homeCapabilityTabs: {
   id: HomeCapabilityTab;
@@ -572,14 +795,16 @@ export const homeCapabilityTabs: {
     label: "Intelligence",
     blurb: "Data, analytics, ML, vision, language, and custom builds for lasting advantage.",
   },
+  {
+    id: "Growth",
+    label: "Growth",
+    blurb: "Technical SEO and content optimization for search engines and AI answers.",
+  },
 ];
 
 export function getHomeTabServices(tab: HomeCapabilityTab): Service[] {
   if (tab === "Intelligence") {
-    return [
-      ...getServicesByCategory("Intelligence"),
-      ...getServicesByCategory("Build"),
-    ];
+    return [...getServicesByCategory("Intelligence"), ...getServicesByCategory("Build")];
   }
   return getServicesByCategory(tab);
 }

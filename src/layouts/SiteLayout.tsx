@@ -15,7 +15,7 @@ const SiteLayout = ({ children }: SiteLayoutProps) => {
       <Navbar />
       <main
         id="main-content"
-        className="flex-grow outline-none bg-[radial-gradient(ellipse_80%_40%_at_50%_-10%,rgb(99_102_241/0.06),transparent)]"
+        className="flex-grow outline-none"
         tabIndex={-1}
       >
         <PageTransition>{children}</PageTransition>

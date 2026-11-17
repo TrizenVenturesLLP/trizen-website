@@ -1,9 +1,10 @@
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
+  titleId?: string;
   align?: "left" | "center";
   className?: string;
   /** Kept for API compat - site is light-only */
@@ -14,6 +15,7 @@ const SectionHeader = ({
   eyebrow,
   title,
   description,
+  titleId,
   align = "left",
   className,
 }: SectionHeaderProps) => {
@@ -25,14 +27,19 @@ const SectionHeader = ({
         className
       )}
     >
-      <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] mb-3 text-indigo-600">
-        {eyebrow}
-      </p>
-      <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.035em] mb-4 text-zinc-900">
+      {eyebrow ? (
+        <p className="mb-2 text-xs font-medium uppercase tracking-[0.12em] text-indigo-600">
+          {eyebrow}
+        </p>
+      ) : null}
+      <h2
+        id={titleId}
+        className="mb-3 text-[26px] font-semibold tracking-[-0.035em] text-zinc-900 md:text-[34px]"
+      >
         {title}
       </h2>
       {description && (
-        <p className="text-lg leading-relaxed text-zinc-600">{description}</p>
+        <p className="text-base leading-[1.55] text-zinc-600">{description}</p>
       )}
     </div>
   );

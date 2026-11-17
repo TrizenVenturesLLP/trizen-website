@@ -39,7 +39,14 @@ const ProcessSteps = ({
           ) : null}
         </FadeIn>
       )}
-      <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+      <ol
+        className={cn(
+          "grid grid-cols-1 gap-4 md:gap-5",
+          steps.length === 3
+            ? "sm:grid-cols-2 lg:grid-cols-3"
+            : "sm:grid-cols-2 lg:grid-cols-4"
+        )}
+      >
         {steps.map((step, index) => (
           <FadeIn key={step.step} as="li" delay={index * 0.06} y={10} className="h-full">
             <div

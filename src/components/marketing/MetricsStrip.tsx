@@ -1,43 +1,70 @@
 import { Link } from "react-router-dom";
 import FadeIn from "@/components/marketing/FadeIn";
 import AnimatedCounter from "@/components/marketing/AnimatedCounter";
+import SectionHeader from "@/components/marketing/SectionHeader";
 import { metricClaims } from "@/content/homeData";
 
-const MetricsStrip = () => {
+interface MetricsStripProps {
+  embedded?: boolean;
+}
+
+const MetricsStrip = ({ embedded = false }: MetricsStripProps) => {
+  const Wrapper = embedded ? "div" : "section";
+
   return (
-    <section
-      className="relative overflow-hidden border-b border-zinc-200 section-mesh-invert py-12 md:py-14 text-zinc-900"
-      aria-label="Outcomes at a glance"
+    <Wrapper
+      className={
+        embedded
+          ? "py-6 text-zinc-900"
+          : "relative overflow-hidden border-b border-zinc-200 bg-white py-[72px] text-zinc-900 lg:py-28"
+      }
+      role={embedded ? "region" : undefined}
+      aria-label={embedded ? "Measured outcomes within our work" : "Outcomes at a glance"}
     >
-      <div
-        className="mobile-orb -left-8 bottom-0 h-36 w-36 bg-sky-400/20 md:hidden"
-        aria-hidden
-      />
+      {!embedded && (
+        <div
+          className="mobile-orb -left-8 bottom-0 h-36 w-36 bg-sky-400/20 md:hidden"
+          aria-hidden
+        />
+      )}
       <div className="container relative mx-auto px-4">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8 md:gap-x-10 md:gap-y-10">
+        {!embedded && (
+          <FadeIn className="mb-10">
+            <SectionHeader
+              eyebrow="Measured outcomes"
+              title="Results with sources and context"
+              description="Each figure is tied to a named engagement, customer report, or product workflow and its measurement period."
+              className="max-w-3xl"
+            />
+          </FadeIn>
+        )}
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
           {metricClaims.map((claim, index) => (
-            <FadeIn key={claim.id} delay={index * 0.06} y={10}>
-              <div className="group relative rounded-2xl border border-indigo-100/80 bg-white/70 p-4 pl-4 shadow-sm shadow-indigo-500/5 backdrop-blur-sm md:rounded-none md:border-0 md:border-l md:border-zinc-200 md:bg-transparent md:p-0 md:pl-4 md:shadow-none md:backdrop-blur-none hover:md:border-zinc-400 transition-colors h-full">
-                <p className="text-3xl md:text-4xl font-semibold tracking-[-0.04em] text-zinc-900 mb-2 tabular-nums">
+            <FadeIn key={claim.id} delay={index * 0.08}>
+              <div className="h-full rounded-xl border border-zinc-200 bg-slate-50 p-4 sm:p-5 lg:p-6">
+                <p className="mb-2 text-[28px] font-semibold tracking-[-0.04em] text-zinc-900 tabular-nums md:text-[32px]">
                   <AnimatedCounter value={claim.value} suffix={claim.suffix} />
                 </p>
-                <p className="text-sm text-zinc-600 leading-snug">{claim.label}</p>
+                <p className="min-h-12 text-[15px] leading-snug text-zinc-700">{claim.label}</p>
+                <p className="mt-3 border-t border-zinc-200 pt-3 text-sm leading-relaxed text-zinc-600">
+                  Source: {claim.source}
+                  <br />
+                  Period: {claim.timeframe}
+                </p>
                 {claim.sourceCaseStudySlug ? (
                   <Link
                     to={`/case-studies/${claim.sourceCaseStudySlug}`}
-                    className="mt-2 inline-flex text-[11px] text-indigo-600/80 group-hover:text-indigo-700 transition-colors underline-offset-2 hover:underline"
+                    className="mt-3 inline-flex min-h-6 items-center text-sm font-medium text-indigo-700 underline-offset-2 hover:underline"
                   >
-                    View source engagement
+                    View case study
                   </Link>
-                ) : (
-                  <span className="mt-2 block h-4" aria-hidden />
-                )}
+                ) : null}
               </div>
             </FadeIn>
           ))}
         </div>
       </div>
-    </section>
+    </Wrapper>
   );
 };
 

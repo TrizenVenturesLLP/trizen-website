@@ -1,26 +1,44 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  ArrowUpRight,
   Briefcase,
-  ChevronDown,
   Facebook,
-  Globe,
   Instagram,
   Linkedin,
-  Mail,
-  MapPin,
-  Phone,
 } from "lucide-react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import FadeIn from "@/components/marketing/FadeIn";
 import {
   footerColumns,
+  footerNavigationColumns,
   siteConfig,
   socialLinks,
-  type FooterColumn,
+  type NavLink,
   type SocialNetwork,
 } from "@/content/site";
 import { cn } from "@/lib/utils";
+
+const FooterPageLink = ({
+  link,
+  className,
+}: {
+  link: NavLink;
+  className: string;
+}) =>
+  link.external ? (
+    <a
+      href={link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      {link.label}
+    </a>
+  ) : (
+    <Link to={link.href} className={className}>
+      {link.label}
+    </Link>
+  );
 
 /** X (Twitter) mark - Lucide has no official X glyph in this version */
 const XIcon = ({ className }: { className?: string }) => (
@@ -49,119 +67,40 @@ const socialIcon = (id: SocialNetwork, className = "h-4 w-4") => {
   }
 };
 
-const FooterNavColumn = ({
-  column,
-  open,
-  onToggle,
-}: {
-  column: FooterColumn;
-  open: boolean;
-  onToggle: () => void;
-}) => {
-  const panelId = `footer-panel-${column.title.toLowerCase().replace(/\s+/g, "-")}`;
-  const buttonId = `footer-btn-${column.title.toLowerCase().replace(/\s+/g, "-")}`;
-
-  return (
-    <div className="border-b border-zinc-200 md:border-0 pb-1 md:pb-0">
-      <button
-        type="button"
-        id={buttonId}
-        className="flex w-full items-center justify-between gap-3 min-h-12 py-3 md:hidden touch-manipulation"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={onToggle}
-      >
-        <span className="font-mono text-xs font-medium uppercase tracking-widest text-indigo-600">
-          {column.title}
-        </span>
-        <ChevronDown
-          className={cn(
-            "h-4 w-4 text-zinc-500 transition-transform duration-300 ease-out",
-            open && "rotate-180"
-          )}
-          aria-hidden
-        />
-      </button>
-      <h3 className="hidden md:block font-mono text-xs font-medium uppercase tracking-widest text-indigo-600 mb-4">
-        {column.title}
-      </h3>
-
-      <div
-        id={panelId}
-        role="region"
-        aria-labelledby={buttonId}
-        className={cn(
-          "grid transition-[grid-template-rows] duration-300 ease-out md:!grid-rows-[1fr]",
-          open ? "grid-rows-[1fr]" : "grid-rows-[0fr] md:grid-rows-[1fr]"
-        )}
-      >
-        <div className="overflow-hidden">
-          <ul className="space-y-1 pb-3 md:space-y-3 md:pb-0">
-            {column.links.map((link) => (
-              <li key={`${column.title}-${link.href}`}>
-                {link.external ? (
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center text-sm text-zinc-600 hover:text-indigo-600 transition-colors touch-manipulation"
-                  >
-                    {link.label}
-                  </a>
-                ) : (
-                  <Link
-                    to={link.href}
-                    className="inline-flex min-h-10 items-center text-sm text-zinc-600 hover:text-indigo-600 transition-colors touch-manipulation"
-                  >
-                    {link.label}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  );
-};
-
 const Footer = () => {
-  const [openTitle, setOpenTitle] = useState<string | null>(null);
   const office = siteConfig.registeredOffice;
+  const footerLinks = footerColumns.flatMap((column) => column.links);
+  const directionsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    office.lines.join(" ")
+  )}`;
 
   return (
     <footer
       className="relative overflow-hidden border-t border-zinc-200 bg-gradient-to-b from-white via-indigo-50/30 to-zinc-50 text-zinc-900"
       role="contentinfo"
     >
-      <div className="mobile-orb right-0 top-0 h-40 w-40 bg-indigo-400/15 md:hidden" aria-hidden />
-      <div className="container relative mx-auto px-4 py-12 md:py-16">
+      <div className="container relative mx-auto px-4 py-8 lg:py-10">
         <FadeIn y={12}>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 md:gap-10 lg:gap-8 mb-12">
-          <div className="lg:col-span-2">
-            <Link to="/" className="inline-flex items-center mb-4 min-h-11">
-              <OptimizedImage
-                src="/lovable-uploads/trizen-logo.png"
-                alt={siteConfig.name}
-                width={160}
-                height={37}
-                className="h-9 w-auto"
-              />
-            </Link>
-
-            {/* Brand hierarchy: tagline → positioning pill → core promise */}
-            <p className="text-base font-medium tracking-[-0.02em] text-zinc-900 mb-3">
-              {siteConfig.tagline}
-            </p>
-            <p className="mb-4 inline-flex max-w-full rounded-full border border-indigo-100 bg-indigo-50/80 px-3 py-1 text-xs font-medium text-indigo-700">
-              {siteConfig.positioning}
-            </p>
-            <p className="text-sm text-zinc-500 leading-relaxed max-w-xs mb-6">
-              {siteConfig.description}
-            </p>
-
-            <nav aria-label="Social and careers">
-              <ul className="flex flex-wrap items-center gap-2">
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <Link to="/" className="mb-3 inline-flex min-h-8 items-center">
+                <OptimizedImage
+                  src="/lovable-uploads/trizen-logo.png"
+                  alt={siteConfig.name}
+                  width={160}
+                  height={37}
+                  className="h-7 w-auto"
+                />
+              </Link>
+              <p className="mb-2 text-sm font-semibold text-zinc-900">
+                {siteConfig.tagline}
+              </p>
+              <p className="text-sm leading-relaxed text-zinc-600">
+                {siteConfig.description}
+              </p>
+            </div>
+            <nav aria-label="Social links">
+              <ul className="flex flex-wrap items-center gap-1.5">
                 {socialLinks.map((link) => (
                   <li key={link.id}>
                     <a
@@ -171,10 +110,9 @@ const Footer = () => {
                       aria-label={link.label}
                       title={link.label}
                       className={cn(
-                        "inline-flex h-10 w-10 items-center justify-center rounded-xl",
+                        "inline-flex h-9 w-9 items-center justify-center rounded-md",
                         "border border-zinc-200 bg-white text-zinc-600",
-                        "hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-600",
-                        "transition-colors touch-manipulation"
+                        "transition-colors hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-600"
                       )}
                     >
                       {socialIcon(link.id)}
@@ -184,75 +122,103 @@ const Footer = () => {
               </ul>
             </nav>
           </div>
-
-          {footerColumns.map((column) => (
-            <FooterNavColumn
-              key={column.title}
-              column={column}
-              open={openTitle === column.title}
-              onToggle={() =>
-                setOpenTitle((current) =>
-                  current === column.title ? null : column.title
-                )
-              }
-            />
-          ))}
-        </div>
         </FadeIn>
 
-        {/* Registered office + contact information */}
-        <div className="border-t border-zinc-200 pt-8 mb-8 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-indigo-600 mb-3">
-              {office.label}
-            </p>
-            <address className="not-italic flex gap-2.5 text-sm text-zinc-600 leading-relaxed max-w-md">
-              <MapPin
-                className="h-4 w-4 shrink-0 mt-0.5 text-indigo-600"
-                aria-hidden="true"
-              />
-              <span>
-                {office.lines.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </span>
+        <FadeIn y={12}>
+          <nav
+            aria-label="Footer page categories"
+            className="mb-2 grid grid-cols-2 gap-x-6 gap-y-5 border-b border-zinc-200 pb-6 sm:grid-cols-4"
+          >
+            {footerNavigationColumns.map((column) => (
+              <div key={column.title}>
+                <h2 className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-indigo-700">
+                  {column.title}
+                </h2>
+                <ul className="space-y-1.5">
+                  {column.links.map((link) => (
+                    <li key={`${link.label}-${link.href}`}>
+                      <FooterPageLink
+                        link={link}
+                        className="text-sm leading-5 text-zinc-600 transition-colors hover:text-indigo-700"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </FadeIn>
+
+        <section
+          aria-label="Registered office and contact information"
+          className="grid grid-cols-1 gap-5 py-5 sm:grid-cols-2"
+        >
+          <div className="text-sm leading-6 text-zinc-600">
+            <h2 className="mb-1 font-semibold text-zinc-900">{office.label}</h2>
+            <address className="not-italic">
+              {office.lines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
             </address>
+            <a
+              href={directionsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-7 items-center gap-1 text-zinc-700 underline underline-offset-4 transition-colors hover:text-indigo-700"
+            >
+              Directions
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
-
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-indigo-600 mb-3">
+          <div className="text-sm leading-6 text-zinc-600 sm:text-right">
+            <h2 className="mb-1 font-semibold text-zinc-900">
               Contact Information
-            </p>
-            <ul className="space-y-3 text-sm text-zinc-600">
-              <li>
-                <a
-                  href={`tel:${siteConfig.phoneTel}`}
-                  className="inline-flex items-center gap-2.5 min-h-10 hover:text-indigo-600 transition-colors touch-manipulation"
-                >
-                  <Phone className="h-4 w-4 shrink-0 text-indigo-600" aria-hidden="true" />
-                  {siteConfig.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="inline-flex items-center gap-2.5 min-h-10 hover:text-indigo-600 transition-colors touch-manipulation"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-indigo-600" aria-hidden="true" />
-                  {siteConfig.email}
-                </a>
-              </li>
-            </ul>
+            </h2>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="block transition-colors hover:text-indigo-600"
+            >
+              {siteConfig.email}
+            </a>
+            <a
+              href={`tel:${siteConfig.phoneTel}`}
+              className="block transition-colors hover:text-indigo-600"
+            >
+              {siteConfig.phoneDisplay}
+            </a>
           </div>
-        </div>
+        </section>
 
-        <div className="border-t border-zinc-200 pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <p className="text-xs text-zinc-500">
+        <FadeIn y={12}>
+          <div className="mb-8">
+            <h2 className="mb-3 text-sm font-medium uppercase tracking-[0.12em] text-indigo-700">
+              All Pages
+            </h2>
+            <nav aria-label="Site pages">
+              <ul className="columns-2 gap-x-8 lg:columns-5">
+                {footerLinks.map((link) => (
+                  <li
+                    key={`${link.label}-${link.href}`}
+                    className="mb-2 break-inside-avoid"
+                  >
+                    <FooterPageLink
+                      link={link}
+                      className="text-sm leading-5 text-zinc-600 transition-colors hover:text-indigo-700"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </FadeIn>
+
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-zinc-200 pt-4 sm:flex-row sm:items-center">
+          <p className="text-sm text-zinc-500">
             © {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-500">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-zinc-500">
             <Link to="/privacy" className="hover:text-indigo-600 transition-colors">
               Privacy Policy
             </Link>

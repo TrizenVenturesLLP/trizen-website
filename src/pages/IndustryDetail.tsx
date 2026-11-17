@@ -131,7 +131,6 @@ const IndustryDetail = () => {
       ) : null}
 
       <CTABanner
-        title={`Discuss AI for ${industry.title}`}
         description="Share your operating constraints. We'll outline a pragmatic path from discovery to production."
         secondaryLabel="All industries"
         secondaryHref="/industries"

@@ -43,10 +43,10 @@ const ProductCard = ({
         imagePosition={product.coverPosition}
         imageFit={product.coverFit}
         className={cn(
-          "rounded-none border-0",
+          "rounded-none border-0 bg-zinc-100",
           isHome
-            ? "w-full aspect-[16/10] min-h-[168px] sm:min-h-[180px] md:min-h-[190px]"
-            : "min-h-[160px]"
+            ? "w-full aspect-[16/9] min-h-[150px]"
+            : "w-full aspect-[16/9] min-h-[135px]"
         )}
       />
 
@@ -54,54 +54,44 @@ const ProductCard = ({
         className={cn(
           "flex flex-1 flex-col",
           isHome
-            ? "bg-gradient-to-b from-white to-indigo-50/35 p-5 sm:p-6 md:p-7"
-            : "p-6 md:p-7"
+            ? "bg-white p-4 sm:p-5"
+            : "bg-white p-4"
         )}
       >
-        {isHome ? (
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center rounded-md border border-indigo-100 bg-indigo-50/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-indigo-700">
-              {product.category}
-            </span>
-            <span className="inline-flex items-center rounded-md border border-zinc-200 bg-white px-2 py-0.5 text-[10px] font-medium text-zinc-600">
-              {product.deploymentModel}
-            </span>
-          </div>
-        ) : (
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-indigo-600 mb-2">
+        <div className="mb-2 flex flex-wrap items-center gap-1.5">
+          <span className="inline-flex items-center rounded-full border border-indigo-100 bg-indigo-50 px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-indigo-700">
             {product.category}
-          </p>
-        )}
+          </span>
+          <span className="inline-flex items-center rounded-full border border-zinc-200 bg-white px-2 py-0.5 text-[9px] font-medium text-zinc-600">
+            {product.deploymentModel}
+          </span>
+        </div>
 
         <h3
           className={cn(
-            "font-semibold tracking-[-0.03em] text-zinc-900 mb-2",
-            isHome ? "text-lg sm:text-xl" : "text-xl"
+            "mb-1.5 font-semibold leading-snug tracking-[-0.03em] text-zinc-900",
+            isHome ? "text-lg" : "text-lg"
           )}
         >
           {product.name}
         </h3>
-        <p className="text-sm text-zinc-600 leading-relaxed mb-4 flex-grow">
+        <p className="mb-3 line-clamp-3 flex-grow text-xs leading-relaxed text-zinc-600 sm:text-sm">
           {product.oneLineValueProp}
         </p>
 
-        {isHome && product.socialProof ? (
-          <p className="mb-5 text-xs text-zinc-500">
+        {product.socialProof ? (
+          <p className="mb-3 flex items-center gap-2 text-[11px] text-zinc-500">
             <span
-              className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 align-middle"
+              className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"
               aria-hidden
             />
             {product.socialProof}
           </p>
         ) : null}
 
-        {!isHome ? (
-          <p className="text-xs text-zinc-500 mb-4">{product.deploymentModel}</p>
-        ) : null}
-
         <span
           className={cn(
-            "inline-flex items-center text-sm font-medium transition-colors",
+            "mt-auto inline-flex items-center border-t border-zinc-100 pt-3 text-xs font-semibold transition-colors sm:text-sm",
             isHome
               ? "text-indigo-600 group-hover:text-indigo-700"
               : "text-zinc-700 group-hover:text-indigo-600"

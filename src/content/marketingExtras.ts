@@ -1,9 +1,12 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  BarChart3,
+  Code2,
   Compass,
   Layers,
   Rocket,
   ShieldCheck,
+  Users,
 } from "lucide-react";
 
 export interface EngagementModel {
@@ -27,25 +30,46 @@ export interface ProcessStep {
 /** How Trizen engages - used on Services listing */
 export const engagementModels: EngagementModel[] = [
   {
-    id: "strategy",
-    title: "Strategy & readiness",
+    id: "one-time-project",
+    title: "One-Time Project",
     description:
-      "Outcome framing, prioritization, and a funded roadmap so leadership knows what to build first - and what not to.",
-    icon: Compass,
-  },
-  {
-    id: "build",
-    title: "Governed delivery",
-    description:
-      "Production systems with security, evaluation, and human-in-the-loop controls baked in from discovery through go-live.",
+      "A clear scope, defined deliverables, and a production-minded plan built around your outcomes.",
     icon: Layers,
   },
   {
-    id: "operate",
-    title: "Products that compress time",
+    id: "monthly-analytics",
+    title: "Monthly Analytics",
     description:
-      "Where fit is clear, TrizenHR, TrizenDialog, and Trizen Community remove months of custom build without sacrificing ownership.",
+      "Ongoing dashboard improvement, performance monitoring, and support for analytics and AI models.",
+    icon: BarChart3,
+  },
+  {
+    id: "consulting-strategy",
+    title: "Consulting & Strategy",
+    description:
+      "Advisory, readiness reviews, and practical roadmaps to help your team prioritize what to build.",
+    icon: Compass,
+  },
+  {
+    id: "dedicated-tech-team",
+    title: "Dedicated Tech Team",
+    description:
+      "A cross-functional team that works alongside yours to deliver and support long-term initiatives.",
+    icon: Users,
+  },
+  {
+    id: "startup-mvp",
+    title: "MVP for Startups",
+    description:
+      "A focused first product that helps validate the idea, learn from users, and prepare for the next stage.",
     icon: Rocket,
+  },
+  {
+    id: "full-product-development",
+    title: "Full Product Development",
+    description:
+      "End-to-end product delivery from discovery and design through engineering, launch, and handover.",
+    icon: Code2,
   },
 ];
 
@@ -97,6 +121,11 @@ export const servicesFaq: FaqItem[] = [
     question: "How do you handle security and compliance?",
     answer:
       "Security, auditability, and evaluation are first-class constraints from day one - especially in regulated sectors like healthcare and financial services.",
+  },
+  {
+    question: "Do you offer SEO, AEO, and GEO services?",
+    answer:
+      "Yes. We help improve technical and on-page SEO, structure content for answer engines, and measure discoverability in generative search experiences. Recommendations are tailored to your audience and existing site.",
   },
 ];
 

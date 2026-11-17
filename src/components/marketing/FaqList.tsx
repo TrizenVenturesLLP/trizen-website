@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Minus, Plus } from "lucide-react";
 import FadeIn from "@/components/marketing/FadeIn";
 import type { FaqItem } from "@/content/marketingExtras";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,8 @@ interface FaqListProps {
   title?: string;
   eyebrow?: string;
   className?: string;
+  description?: string;
+  variant?: "light" | "dark";
 }
 
 /**
@@ -19,45 +21,108 @@ const FaqList = ({
   title = "Frequently asked questions",
   eyebrow = "FAQ",
   className,
+  description,
+  variant = "light",
 }: FaqListProps) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const isDark = variant === "dark";
 
   return (
     <div className={className}>
-      <FadeIn className="mb-8 md:mb-10">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-indigo-600 mb-2">
-          {eyebrow}
-        </p>
-        <h2 className="text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-zinc-900">
-          {title}
-        </h2>
+      <FadeIn
+        className={cn(
+          "mb-9 md:mb-10",
+          isDark && "grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-end"
+        )}
+      >
+        <div>
+          <p
+            className={cn(
+              "mb-2 text-xs font-medium uppercase tracking-[0.12em]",
+              isDark ? "text-sky-400" : "text-indigo-600"
+            )}
+          >
+            {eyebrow}
+          </p>
+          <h2
+            className={cn(
+              "text-[26px] font-semibold tracking-[-0.03em] md:text-[34px]",
+              isDark ? "text-white" : "text-zinc-900"
+            )}
+          >
+            {title}
+          </h2>
+        </div>
+        {description ? (
+          <p
+            className={cn(
+              "max-w-3xl text-base leading-[1.55]",
+              isDark ? "text-slate-300" : "text-zinc-600"
+            )}
+          >
+            {description}
+          </p>
+        ) : null}
       </FadeIn>
-      <ul className="divide-y divide-zinc-200 border-y border-zinc-200">
+      <ul
+        className={cn(
+          "divide-y border-y",
+          isDark ? "divide-white/20 border-white/20" : "divide-zinc-200 border-zinc-200"
+        )}
+      >
         {items.map((item, index) => {
           const open = openIndex === index;
           const panelId = `faq-panel-${index}`;
           const buttonId = `faq-btn-${index}`;
 
           return (
-            <FadeIn key={item.question} as="li" delay={index * 0.04} y={6}>
+            <FadeIn key={item.question} as="li" delay={index * 0.08}>
               <button
                 type="button"
                 id={buttonId}
                 aria-expanded={open}
                 aria-controls={panelId}
-                className="flex w-full items-start justify-between gap-4 py-5 text-left touch-manipulation min-h-12"
+                className={cn(
+                  "group flex min-h-12 w-full items-start justify-between gap-4 rounded-lg px-3 py-5 text-left transition-colors hover:bg-indigo-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 touch-manipulation",
+                  isDark && "md:py-6"
+                )}
                 onClick={() => setOpenIndex(open ? null : index)}
               >
-                <span className="text-base font-medium tracking-[-0.02em] text-zinc-900 pr-2">
+                <span className="flex min-w-0 items-start gap-4 pr-2">
+                  {isDark ? (
+                    <span className="pt-1 font-mono text-[10px] text-sky-400">
+                      Q{String(index + 1).padStart(2, "0")}
+                    </span>
+                  ) : null}
+                  <span
+                    className={cn(
+                      "text-[15px] font-medium",
+                      isDark
+                        ? "text-white"
+                        : cn(
+                            "text-zinc-900 transition-colors group-hover:text-indigo-700",
+                            open && "text-indigo-700"
+                          )
+                    )}
+                  >
                   {item.question}
+                  </span>
                 </span>
-                <ChevronDown
-                  className={cn(
-                    "h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-300 mt-0.5",
-                    open && "rotate-180 text-indigo-600"
-                  )}
-                  aria-hidden
-                />
+                {isDark ? (
+                  open ? (
+                    <Minus className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+                  ) : (
+                    <Plus className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+                  )
+                ) : (
+                  <ChevronDown
+                    className={cn(
+                      "mt-0.5 h-5 w-5 shrink-0 text-zinc-400 transition-all duration-300 group-hover:text-indigo-600",
+                      open && "rotate-180 text-indigo-600"
+                    )}
+                    aria-hidden
+                  />
+                )}
               </button>
               <div
                 id={panelId}
@@ -69,7 +134,12 @@ const FaqList = ({
                 )}
               >
                 <div className="overflow-hidden">
-                  <p className="pb-5 text-sm md:text-base text-zinc-600 leading-relaxed max-w-3xl">
+                  <p
+                    className={cn(
+                      "max-w-3xl pb-5 text-[15px] leading-[1.55]",
+                      isDark ? "text-slate-300" : "text-zinc-600"
+                    )}
+                  >
                     {item.answer}
                   </p>
                 </div>

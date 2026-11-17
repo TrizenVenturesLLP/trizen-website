@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 export type BlueprintType =
@@ -30,7 +31,7 @@ const BlueprintDiagram = ({
   active = true,
   theme = "light",
 }: BlueprintDiagramProps) => {
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const animate = active && !reduced;
   const light = theme === "light";
 
@@ -703,6 +704,7 @@ const BlueprintDiagram = ({
             <motion.circle
               r="2.5"
               className={light ? "fill-indigo-500" : "fill-white"}
+              initial={{ cx: 98, cy: 68 }}
               animate={{ cx: [98, 148, 198], cy: [68, 68, 68] }}
               transition={{ repeat: Infinity, duration: 2.2, ease: "linear" }}
             />

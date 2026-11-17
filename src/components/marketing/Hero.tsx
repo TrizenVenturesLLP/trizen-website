@@ -1,154 +1,115 @@
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Boxes, Gauge, Workflow } from "lucide-react";
+import {
+  BrainCircuit,
+  CalendarDays,
+  ChartNoAxesCombined,
+  Code2,
+  Search,
+  Workflow,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import FadeIn from "@/components/marketing/FadeIn";
+import { WavyBackground } from "@/components/ui/wavy-background";
 import { siteConfig } from "@/content/site";
 
 const heroFeatures = [
-  { icon: Workflow, label: "Strategy to production" },
-  { icon: Boxes, label: "Proprietary products" },
-  { icon: Gauge, label: "Measurable outcomes" },
+  { icon: BrainCircuit, label: "AI solutions" },
+  { icon: Code2, label: "Custom software" },
+  { icon: Workflow, label: "Workflow automation" },
+  { icon: ChartNoAxesCombined, label: "Data intelligence" },
 ] as const;
 
-/** Split headline so the trailing "AI" (or last word) can take brand gradient. */
+/** Highlight AI wherever it appears in the headline. */
 function HeadlineWithAccent({ text }: { text: string }) {
-  const match = text.match(/^(.*\s)(AI|Intelligent AI)$/i);
-  if (!match) {
-    return <>{text}</>;
-  }
-  const [, lead, accent] = match;
-  // Prefer a natural line break before "Operations" when present
-  const breakMatch = lead.match(/^(Transform Business\s)(Operations with\s)$/i);
-  if (breakMatch) {
-    return (
-      <>
-        {breakMatch[1].trimEnd()}
-        <br />
-        {breakMatch[2]}
-        <span className="text-gradient-brand">{accent}</span>
-      </>
-    );
-  }
+  const accentIndex = text.toLowerCase().indexOf("ai");
+  if (accentIndex === -1) return <>{text}</>;
+
   return (
     <>
-      {lead}
-      <span className="text-gradient-brand">{accent}</span>
+      {text.slice(0, accentIndex)}
+      <span className="text-gradient-brand">{text.slice(accentIndex, accentIndex + 2)}</span>
+      {text.slice(accentIndex + 2)}
     </>
   );
 }
 
-/**
- * Split hero: brand + headline left · copy + CTAs right · feature strip below.
- */
+/** Brand, value proposition, and primary actions. */
 const Hero = () => {
-  const reduced = useReducedMotion();
-
   return (
     <section
-      className="relative isolate overflow-hidden border-b border-zinc-200 section-mesh pt-24 sm:pt-28 md:pt-32"
+      className="relative isolate min-h-screen overflow-hidden border-b border-zinc-200 bg-white pt-[72px]"
       aria-labelledby="hero-heading"
     >
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div className="mobile-orb -left-16 top-8 h-56 w-56 bg-indigo-500/25 md:left-1/4 md:top-0 md:h-[420px] md:w-[520px] md:bg-indigo-500/12 md:blur-[120px]" />
-        <div className="mobile-orb -right-10 top-40 h-48 w-48 bg-sky-400/20 md:right-[8%] md:top-24 md:h-72 md:w-72 md:bg-sky-400/10" />
-        <div className="mobile-orb bottom-8 left-1/3 h-40 w-40 bg-violet-400/15 md:hidden" />
-        <div
-          className="absolute inset-0 opacity-[0.4] md:opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(24,24,27,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,24,27,0.045) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-            maskImage: "radial-gradient(ellipse at center, black 35%, transparent 78%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse at center, black 35%, transparent 78%)",
-          }}
-        />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white/80 to-transparent md:h-32" />
-      </div>
-
-      <div className="container mx-auto px-4 flex flex-col justify-center min-h-[min(100dvh,920px)] sm:min-h-[calc(100dvh-1rem)] pt-10 sm:pt-14 md:pt-16 pb-16 md:pb-20">
-        <motion.div
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 lg:items-end"
-          initial={reduced ? false : { y: 16 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="lg:col-span-7">
-            <p className="mb-2 text-sm font-semibold tracking-[-0.02em] text-zinc-900">
-              {siteConfig.name}
-            </p>
-            <p className="mb-4 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-indigo-600">
-              {siteConfig.tagline}
-            </p>
-            <h1
-              id="hero-heading"
-              className="text-[2.125rem] leading-[1.1] sm:text-5xl md:text-6xl xl:text-[4.25rem] font-semibold tracking-[-0.04em] sm:leading-[1.05] text-zinc-900"
-            >
-              <HeadlineWithAccent text={siteConfig.heroHeadline} />
-            </h1>
-          </div>
-
-          <div className="lg:col-span-5 flex flex-col gap-6 sm:gap-7 lg:pb-1">
-            <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-md">
-              {siteConfig.heroSupporting}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+      <WavyBackground
+        colors={["#4f46e5"]}
+        backgroundFill="transparent"
+        blur={0}
+        waveWidth={2.2}
+        waveOpacity={0.2}
+        speed="slow"
+        containerClassName="pointer-events-none absolute inset-0 z-0 h-full"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_42%,rgba(99,102,241,0.07),transparent_52%)]"
+        aria-hidden="true"
+      />
+      <div className="container relative z-10 mx-auto flex min-h-[calc(100svh-72px)] items-center px-4 py-14 sm:py-16 lg:py-20">
+        <FadeIn className="mx-auto w-full max-w-4xl text-center" y={16}>
+          <p className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-indigo-700 sm:text-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" aria-hidden="true" />
+            Trizen in an AI-powered world
+          </p>
+          <h1
+            id="hero-heading"
+            className="mx-auto max-w-[18ch] text-[32px] font-semibold leading-[1.08] tracking-[-0.045em] text-zinc-950 sm:text-[42px] lg:text-[clamp(48px,4vw,54px)]"
+          >
+            <HeadlineWithAccent text={siteConfig.heroHeadline} />
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-[1.7] text-zinc-600 sm:text-base">
+            {siteConfig.heroSupporting}
+          </p>
+          <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
               <Button
                 asChild
                 size="lg"
-                className="btn-micro btn-book w-full sm:w-auto sm:min-w-[220px] min-h-12 pl-6 pr-2 touch-manipulation"
+                className="btn-book min-h-12 w-full rounded-lg px-5 text-sm font-semibold shadow-md shadow-indigo-600/15 transition-transform hover:-translate-y-0.5 sm:w-auto"
               >
-                <Link to="/contact">
-                  Book a Consultation
-                  <span className="btn-book__arrow" aria-hidden="true">
-                    <ArrowRight />
-                  </span>
+                <Link to="/contact" className="gap-2.5">
+                  <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                  <span>Book a Consultation</span>
                 </Link>
               </Button>
               <Button
                 asChild
                 variant="outline"
                 size="lg"
-                className="btn-micro w-full sm:w-auto sm:min-w-[200px] min-h-12 touch-manipulation border-indigo-200 bg-white/80 backdrop-blur-sm"
+                className="min-h-12 w-full rounded-lg border-zinc-300 bg-white/90 px-5 text-sm font-semibold text-zinc-800 transition-transform hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 sm:w-auto"
               >
-                <Link to="/case-studies">Explore Our Work</Link>
+                <Link to="/case-studies" className="gap-2.5">
+                  <Search className="h-4 w-4" aria-hidden="true" />
+                  <span>Explore Our Work</span>
+                </Link>
               </Button>
             </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="mt-14 md:mt-20 lg:mt-24"
-          initial={reduced ? false : { y: 12 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.5, delay: reduced ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
-        >
           <ul
-            className="mx-auto flex max-w-4xl flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-0 rounded-2xl sm:rounded-full border border-white/80 bg-white/65 backdrop-blur-md shadow-lg shadow-indigo-500/10 px-2 py-2 sm:px-3"
+            className="mx-auto mt-9 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-3"
             aria-label="What we deliver"
           >
-            {heroFeatures.map((feature, index) => {
+            {heroFeatures.map((feature) => {
               const Icon = feature.icon;
               return (
                 <li
                   key={feature.label}
-                  className="relative flex flex-1 items-center justify-center gap-2.5 rounded-xl sm:rounded-full px-4 py-3 sm:px-5 sm:py-2.5 text-sm font-medium text-zinc-700"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600"
                 >
-                  {index > 0 ? (
-                    <span
-                      className="pointer-events-none absolute left-0 top-1/2 hidden h-4 w-px -translate-y-1/2 bg-zinc-200 sm:block"
-                      aria-hidden
-                    />
-                  ) : null}
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
-                    <Icon className="h-4 w-4" aria-hidden />
-                  </span>
-                  <span>{feature.label}</span>
+                  <Icon className="h-4 w-4 shrink-0 text-indigo-600" aria-hidden="true" />
+                  {feature.label}
                 </li>
               );
             })}
           </ul>
-        </motion.div>
+        </FadeIn>
       </div>
     </section>
   );

@@ -7,6 +7,8 @@ const SITE_URL = siteConfig.websiteHref;
 interface PageMetaProps {
   /** Page name shown before the brand suffix */
   title: string;
+  /** Override the default brand suffix, or use an empty string for a complete title */
+  titleSuffix?: string;
   description?: string;
   /** Path only, e.g. "/services" ,  used for canonical + og:url */
   path?: string;
@@ -64,9 +66,15 @@ function upsertLink(rel: string, href: string): () => void {
 /**
  * Lightweight SPA SEO helper - title, description, Open Graph, Twitter, canonical.
  */
-const PageMeta = ({ title, description, path, noIndex }: PageMetaProps) => {
+const PageMeta = ({
+  title,
+  titleSuffix = TITLE_SUFFIX,
+  description,
+  path,
+  noIndex,
+}: PageMetaProps) => {
   useEffect(() => {
-    const fullTitle = `${title} | ${TITLE_SUFFIX}`;
+    const fullTitle = titleSuffix ? `${title} | ${titleSuffix}` : title;
     const previousTitle = document.title;
     document.title = fullTitle;
 
@@ -93,7 +101,7 @@ const PageMeta = ({ title, description, path, noIndex }: PageMetaProps) => {
       document.title = previousTitle;
       cleanups.forEach((fn) => fn());
     };
-  }, [title, description, path, noIndex]);
+  }, [title, titleSuffix, description, path, noIndex]);
 
   return null;
 };

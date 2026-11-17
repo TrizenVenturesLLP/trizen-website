@@ -173,7 +173,7 @@ export const deploymentModelCopy: Record<DeploymentModel, string> = {
   "Standalone console & API":
     "A console for your operators plus APIs and webhooks for your developers. Connect WhatsApp Business, manage templates, and wire your backends.",
   "Community program":
-    "Monthly offline meetups plus a WhatsApp group - run by members, supported by Trizen AI. Show up, build trust, and RSVP each month.",
+    "Monthly offline meetups plus a WhatsApp group - run by members, supported by Trizen. Show up, build trust, and RSVP each month.",
 };
 
 const defaultDeploymentCopy =

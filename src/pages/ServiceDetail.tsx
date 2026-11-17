@@ -14,12 +14,17 @@ import {
   CapabilityGrid,
   SectionTitle,
 } from "@/components/page";
-import { getBlueprintForService, getServiceBySlug } from "@/content/services";
+import {
+  getBlueprintForService,
+  getPrimaryServiceAreaBySlug,
+  getServiceBySlug,
+} from "@/content/services";
 import { getRelatedCaseStudies } from "@/content/caseStudies";
 import {
   engagementTimeline,
   serviceRelatedCases,
 } from "@/content/marketingExtras";
+import ServiceAreaDetail from "@/pages/ServiceAreaDetail";
 
 const navItems = [
   { id: "challenge", label: "Challenge" },
@@ -31,7 +36,12 @@ const navItems = [
 
 const ServiceDetail = () => {
   const { slug } = useParams<{ slug: string }>();
+  const serviceArea = slug ? getPrimaryServiceAreaBySlug(slug) : undefined;
   const service = slug ? getServiceBySlug(slug) : undefined;
+
+  if (serviceArea) {
+    return <ServiceAreaDetail area={serviceArea} />;
+  }
 
   if (!service) {
     return <NotFound />;
@@ -123,7 +133,6 @@ const ServiceDetail = () => {
       ) : null}
 
       <CTABanner
-        title={`Discuss ${service.title}`}
         description="Book a consultation to scope outcomes, constraints, and a delivery path for your team."
         secondaryLabel="All services"
         secondaryHref="/services"

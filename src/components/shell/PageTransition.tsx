@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
 interface PageTransitionProps {
   children: ReactNode;
@@ -11,7 +12,7 @@ interface PageTransitionProps {
  */
 const PageTransition = ({ children }: PageTransitionProps) => {
   const { pathname } = useLocation();
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
 
   if (reduced) {
     return <>{children}</>;

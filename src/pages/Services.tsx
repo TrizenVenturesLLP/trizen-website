@@ -1,249 +1,303 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import SectionHeader from "@/components/marketing/SectionHeader";
+import {
+  BrainCircuit,
+  ArrowRight,
+  Bot,
+  ChartNoAxesCombined,
+  CalendarDays,
+  Code2,
+  Lightbulb,
+  Workflow,
+} from "lucide-react";
 import CTABanner from "@/components/marketing/CTABanner";
-import BlueprintDiagram from "@/components/marketing/BlueprintDiagram";
 import PageMeta from "@/components/marketing/PageMeta";
 import FadeIn from "@/components/marketing/FadeIn";
-import AnimatedCounter from "@/components/marketing/AnimatedCounter";
 import FaqList from "@/components/marketing/FaqList";
-import ProcessSteps from "@/components/marketing/ProcessSteps";
-import RelatedCaseStudies from "@/components/marketing/RelatedCaseStudies";
-import {
-  getBlueprintForCategory,
-  getServiceCategoryCopy,
-  getServicesByCategory,
-  serviceCategories,
-} from "@/content/services";
-import {
-  engagementModels,
-  engagementTimeline,
-  servicesFaq,
-} from "@/content/marketingExtras";
-import { getFeaturedCaseStudies } from "@/content/caseStudies";
-import { metricClaims } from "@/content/homeData";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { getServicesForArea, primaryServiceAreas } from "@/content/services";
+import { engagementModels, servicesFaq } from "@/content/marketingExtras";
+
+const pageContentClass =
+  "mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8";
+
+const serviceAreaIcons = [
+  BrainCircuit,
+  Code2,
+  Workflow,
+  ChartNoAxesCombined,
+  Bot,
+  Lightbulb,
+] as const;
 
 const Services = () => {
-  const featuredCases = getFeaturedCaseStudies().slice(0, 2);
-
   return (
     <>
       <PageMeta
         title="Services"
         path="/services"
-        description="AI consulting, automation, data, and custom builds that help your business work smarter - clear plans and real results."
+        description="Technology solutions across AI, custom software development, business process automation, data intelligence, product engineering, and technology consulting."
       />
 
-      <section className="relative overflow-hidden border-b border-zinc-200 section-mesh pt-28 pb-20 sm:pt-32 md:pt-36 md:pb-28">
-        <div className="mobile-orb -right-10 top-10 h-48 w-48 bg-indigo-400/20 md:hidden" aria-hidden />
-        <div className="container relative mx-auto px-4">
-          <FadeIn className="max-w-3xl" y={12}>
-            <SectionHeader
-              tone="light"
-              eyebrow="What we do"
-              title="Practical AI services for your business"
-              description="From strategy to automation and custom builds - we help you pick the right projects, ship them safely, and see real results. One team, clear ownership."
-            />
+      <section
+        className="relative isolate overflow-hidden border-b border-zinc-200 bg-slate-50 pt-28 sm:pt-32 md:pt-36"
+        aria-labelledby="services-heading"
+      >
+        <div className={`${pageContentClass} py-14 sm:py-16 lg:py-24`}>
+          <FadeIn className="mx-auto max-w-4xl text-center" y={12}>
+            <p className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-600 sm:text-xs">
+              <span className="mr-3 text-zinc-400">[00]</span>
+              Technology services
+            </p>
+            <h1
+              id="services-heading"
+              className="mx-auto mb-5 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-zinc-900 sm:text-5xl lg:text-6xl"
+            >
+              Technology built around{" "}
+              <span className="text-gradient-brand">business outcomes.</span>
+            </h1>
+            <p className="mx-auto max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">
+              One partner for AI-led digital transformation, custom software,
+              automation, data, and product engineering.
+            </p>
+            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button asChild size="lg" className="btn-book min-h-12 rounded-lg px-5 text-base">
+                <Link to="/contact">
+                  Book a Consultation
+                  <CalendarDays className="ml-2 h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="min-h-12 rounded-lg border-zinc-300 bg-white px-5 text-base text-zinc-800 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+              >
+                <a href="#service-pillars">Explore services</a>
+              </Button>
+            </div>
           </FadeIn>
         </div>
       </section>
 
-      {/* KPI strip */}
       <section
-        className="relative overflow-hidden border-b border-zinc-200 section-mesh-invert py-12 md:py-14"
-        aria-label="Outcomes at a glance"
+        id="service-pillars"
+        className="border-b border-zinc-200 bg-white py-[72px] lg:py-[104px]"
+        aria-labelledby="service-pillars-heading"
       >
-        <div className="container relative mx-auto px-4">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8 md:gap-x-10">
-            {metricClaims.map((claim, index) => (
-              <FadeIn key={claim.id} delay={index * 0.05} y={10}>
-                <div className="md:border-l md:border-zinc-200 md:pl-4">
-                  <p className="text-3xl md:text-4xl font-semibold tracking-[-0.04em] text-zinc-900 mb-2 tabular-nums">
-                    <AnimatedCounter value={claim.value} suffix={claim.suffix} />
-                  </p>
-                  <p className="text-sm text-zinc-600 leading-snug">{claim.label}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
+        <div className={pageContentClass}>
+          <FadeIn className="mb-8 max-w-3xl md:mb-10">
+            <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-600 sm:text-xs">
+              Our service pillars
+            </p>
+            <h2
+              id="service-pillars-heading"
+              className="mb-3 text-3xl font-semibold tracking-[-0.035em] text-zinc-900 md:text-4xl"
+            >
+              Six ways to move your business forward
+            </h2>
+            <p className="text-base leading-relaxed text-zinc-600 md:text-lg">
+              From technology decisions to working products, explore the
+              capabilities behind each of our service areas.
+            </p>
+          </FadeIn>
+
+          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {primaryServiceAreas.map((area, index) => {
+              const Icon = serviceAreaIcons[index];
+              return (
+                <FadeIn
+                  key={area.slug}
+                  as="li"
+                  delay={index * 0.04}
+                  className="h-full"
+                >
+                  <Link
+                    to={`/services/${area.slug}`}
+                    className="group flex h-full flex-col rounded-2xl border border-zinc-200 bg-slate-50 p-5 transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:p-6"
+                  >
+                    <span className="mb-5 flex items-center justify-between">
+                      <span className="font-mono text-xs font-medium text-indigo-700">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <Icon
+                        className="h-5 w-5 text-indigo-600"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <h3 className="text-lg font-semibold leading-snug tracking-tight text-zinc-900 transition-colors group-hover:text-indigo-700">
+                      {area.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+                      {area.description}
+                    </p>
+                    <ul className="mt-4 grid gap-2 text-sm text-zinc-700">
+                      {area.capabilities.map((capability) => (
+                        <li
+                          key={capability}
+                          className="flex items-start gap-2"
+                        >
+                          <span
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500"
+                            aria-hidden="true"
+                          />
+                          {capability}
+                        </li>
+                      ))}
+                    </ul>
+                    <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-indigo-700">
+                      Explore this service
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </FadeIn>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
-      {/* Engagement models */}
-      <section className="relative overflow-hidden border-b border-zinc-200 section-mesh-muted py-16 md:py-24">
-        <div className="container relative mx-auto px-4">
-          <FadeIn className="mb-10 md:mb-12 max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-indigo-600 mb-2">
+      <div id="service-areas">
+        {primaryServiceAreas.map((area, index) => {
+          const services = getServicesForArea(area);
+
+          return (
+            <section
+              key={area.slug}
+              className={`relative overflow-hidden border-b border-zinc-200 py-[72px] lg:py-[120px] ${
+                index % 2 === 0 ? "bg-slate-50" : "bg-white"
+              }`}
+              aria-labelledby={`service-area-${area.slug}`}
+            >
+              <div className={`${pageContentClass} relative grid gap-8 lg:grid-cols-12 lg:gap-12`}>
+                <FadeIn className="max-w-[34rem] lg:col-span-5" y={12}>
+                  <p className="mb-4 font-mono text-[11px] font-medium tracking-[0.04em] text-zinc-500 sm:text-xs">
+                    <span className="mr-3 text-zinc-400">
+                      [{String(index + 1).padStart(2, "0")}]
+                    </span>
+                    <span className="text-zinc-700">{area.title}</span>
+                    <span className="mx-1.5 text-zinc-400">·</span>
+                    {services.length} services
+                  </p>
+                  <h2
+                    id={`service-area-${area.slug}`}
+                    className="mb-4 max-w-[14ch] text-3xl font-semibold leading-[1.08] tracking-[-0.045em] text-zinc-950 sm:text-4xl"
+                  >
+                    {area.headline}
+                  </h2>
+                  <p className="max-w-[54ch] text-base leading-relaxed text-zinc-600">
+                    {area.description}
+                  </p>
+                </FadeIn>
+
+                <ul
+                  className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7 ${
+                    services.length === 1 ? "max-w-2xl" : ""
+                  }`}
+                >
+                  {services.map((service, serviceIndex) => {
+                    return (
+                      <li key={service.slug} className="h-full">
+                        <Link
+                          to={`/services/${service.slug}`}
+                          className="group flex h-full flex-col py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                        >
+                          <span className="text-base font-semibold leading-snug text-zinc-950 transition-colors group-hover:text-indigo-700 group-hover:underline group-hover:underline-offset-4">
+                            {String(serviceIndex + 1).padStart(2, "0")}.{" "}
+                            {service.title}
+                          </span>
+                          <span className="mt-1.5 block text-sm leading-relaxed text-zinc-600">
+                            {service.description}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      <section
+        className="relative overflow-hidden border-b border-zinc-200 bg-slate-50 py-[72px] lg:py-[120px]"
+        aria-labelledby="engagement-heading"
+      >
+        <div className={`${pageContentClass} relative`}>
+          <FadeIn className="mb-8 max-w-2xl md:mb-10">
+            <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-600">
+              <span className="mr-3 text-zinc-400">[07]</span>
               How we engage
             </p>
-            <h2 className="text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-zinc-900 mb-3">
-              Keep control. Or hand delivery to us.
+            <h2
+              id="engagement-heading"
+              className="mb-3 text-3xl font-semibold tracking-[-0.035em] text-zinc-900 md:text-4xl"
+            >
+              Flexible engagement models
             </h2>
-            <p className="text-base text-zinc-600 leading-relaxed">
-              Every engagement is scoped around outcomes, constraints, and the thinnest path to
-              production - not a catalog of disconnected pilots.
+            <p className="text-base leading-relaxed text-zinc-600 md:text-lg">
+              Choose a focused project, ongoing partnership, or team that works
+              alongside yours.
             </p>
           </FadeIn>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {engagementModels.map((model, index) => (
-              <FadeIn key={model.id} delay={index * 0.06} y={12} className="h-full">
-                <article className="card-sheen glass-panel-light card-lift-light flex h-full flex-col rounded-2xl p-6 md:p-7">
-                  <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
-                    <model.icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+              <FadeIn key={model.id} delay={index * 0.04} y={12} className="h-full">
+                <article className="h-full min-h-52 rounded-xl border border-zinc-200 border-t-2 border-t-indigo-600 bg-white p-5 shadow-sm md:p-6">
+                  <div className="mb-5 flex items-center justify-between">
+                    <p className="font-mono text-xs font-medium tracking-[0.14em] text-indigo-700">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <model.icon className="h-5 w-5 text-indigo-600" aria-hidden />
                   </div>
-                  <h3 className="text-lg font-semibold tracking-[-0.02em] text-zinc-900 mb-2">
+                  <h3 className="mb-2 text-lg font-semibold tracking-[-0.02em] text-zinc-900">
                     {model.title}
                   </h3>
-                  <p className="text-sm text-zinc-600 leading-relaxed">{model.description}</p>
+                  <p className="text-base leading-relaxed text-zinc-600">
+                    {model.description}
+                  </p>
                 </article>
               </FadeIn>
             ))}
           </div>
-        </div>
-      </section>
 
-      {serviceCategories.map((category, categoryIndex) => {
-        const items = getServicesByCategory(category);
-        if (!items.length) return null;
-        const blueprint = getBlueprintForCategory(category);
-        const copy = getServiceCategoryCopy(category);
-        const muted = categoryIndex % 2 === 1;
-
-        return (
-          <section
-            key={category}
-            className={cn(
-              "relative overflow-hidden border-b border-zinc-200 py-16 md:py-24",
-              muted ? "section-mesh-muted" : "section-mesh-invert bg-white"
-            )}
-            aria-labelledby={`services-${category}`}
-          >
-            {categoryIndex % 2 === 0 ? (
-              <div
-                className="mobile-orb -left-12 top-20 h-44 w-44 bg-indigo-400/15 md:hidden"
-                aria-hidden
-              />
-            ) : (
-              <div
-                className="mobile-orb -right-8 bottom-16 h-40 w-40 bg-sky-400/15 md:hidden"
-                aria-hidden
-              />
-            )}
-
-            <div className="container relative mx-auto px-4">
-              <FadeIn className="mb-10 md:mb-12" y={12}>
-                <div className="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-6 min-w-0">
-                  <div
-                    className="relative flex h-20 w-36 sm:h-24 sm:w-44 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-indigo-100/80 bg-white shadow-md shadow-indigo-500/5 ring-1 ring-white"
-                    aria-hidden
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/80 via-white to-sky-50/40" />
-                    <BlueprintDiagram
-                      type={blueprint}
-                      theme="light"
-                      active
-                      className="relative max-w-[140px] sm:max-w-[160px]"
-                    />
-                  </div>
-                  <div className="min-w-0 pt-0.5">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-indigo-600 mb-2">
-                      {String(categoryIndex + 1).padStart(2, "0")} · {category}
-                    </p>
-                    <h2
-                      id={`services-${category}`}
-                      className="text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-zinc-900 mb-2"
-                    >
-                      {copy.headline}
-                    </h2>
-                    <p className="text-base text-zinc-600 leading-relaxed max-w-xl">
-                      {copy.blurb}
-                    </p>
-                  </div>
-                </div>
-              </FadeIn>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-                {items.map((service, index) => (
-                  <FadeIn key={service.slug} delay={index * 0.05} className="h-full" y={12}>
-                    <Link
-                      to={`/services/${service.slug}`}
-                      className={cn(
-                        "group card-sheen glass-panel-light card-lift-light relative flex h-full min-h-[220px] flex-col overflow-hidden rounded-2xl p-6 md:p-7",
-                        "border-indigo-100/70 shadow-md shadow-indigo-500/5",
-                        "transition-[border-color,box-shadow,transform] duration-300",
-                        "hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-500/10"
-                      )}
-                    >
-                      <div
-                        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-200/80 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                        aria-hidden
-                      />
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400 mb-3">
-                        {category}
-                      </p>
-                      <h3 className="text-lg md:text-xl font-semibold tracking-[-0.03em] text-zinc-900 mb-3 group-hover:text-indigo-950 transition-colors">
-                        {service.title}
-                      </h3>
-                      <p className="text-sm text-zinc-600 leading-relaxed mb-6 flex-grow">
-                        {service.description}
-                      </p>
-                      <span className="mt-auto inline-flex items-center text-sm font-semibold text-indigo-600">
-                        Explore
-                        <ArrowRight className="ml-1.5 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                      </span>
-                    </Link>
-                  </FadeIn>
-                ))}
-              </div>
-            </div>
-          </section>
-        );
-      })}
-
-      {/* Delivery timeline */}
-      <section className="relative overflow-hidden border-b border-zinc-200 bg-white py-16 md:py-24">
-        <div className="container relative mx-auto px-4">
-          <ProcessSteps
-            steps={engagementTimeline}
-            eyebrow="Delivery path"
-            title="From discovery to production ownership"
-            description="A repeatable path that lands value early without skipping governance."
-          />
-        </div>
-      </section>
-
-      {/* Case teaser */}
-      <section className="relative overflow-hidden border-b border-zinc-200 section-mesh-muted py-16 md:py-24">
-        <div className="container relative mx-auto px-4">
-          <RelatedCaseStudies
-            studies={featuredCases}
-            eyebrow="Case studies"
-            title="Outcomes from recent engagements"
-          />
-          <FadeIn className="mt-8">
+          <FadeIn className="mt-6">
             <Link
-              to="/case-studies"
-              className="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-colors"
+              to="/products"
+              className="group inline-flex min-h-11 items-center text-base font-semibold text-indigo-700 hover:text-indigo-800"
             >
-              View all case studies
-              <ArrowRight className="ml-1.5 h-4 w-4" />
+              Explore Trizen products for a faster starting point
+              <ArrowRight
+                className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
           </FadeIn>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="relative overflow-hidden border-b border-zinc-200 bg-white py-16 md:py-24">
-        <div className="container relative mx-auto px-4 max-w-3xl">
-          <FaqList items={servicesFaq} title="What leaders ask before we start" />
+      <section
+        className="relative overflow-hidden border-b border-zinc-200 bg-white py-[72px] lg:py-[120px]"
+        aria-label="Services frequently asked questions"
+      >
+        <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <FaqList
+            items={servicesFaq}
+            eyebrow="[08] · FAQ"
+            title="Services, AI & search—answered"
+          />
         </div>
       </section>
 
       <CTABanner
-        title="Not sure where to start?"
-        description="Book a short call. We'll help you choose the highest-impact AI projects and a simple path to deliver them."
-        secondaryLabel="View products"
+        eyebrow="[09] · Work with us"
+        title="Ready to put AI to work?"
+        description="Bring us the business problem. We’ll help you find the right mix of data, AI, software, and expertise to move it forward."
+        secondaryLabel="Explore Trizen products"
         secondaryHref="/products"
       />
     </>

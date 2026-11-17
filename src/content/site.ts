@@ -1,3 +1,8 @@
+import { getAllCaseStudies } from "@/content/caseStudies";
+import { getAllIndustries } from "@/content/industries";
+import { getAllProducts } from "@/content/products";
+import { primaryServiceAreas } from "@/content/services";
+
 export interface NavLink {
   label: string;
   href: string;
@@ -26,33 +31,33 @@ export interface SocialLink {
 
 export const siteConfig = {
   /** Public marketing brand */
-  name: "Trizen AI",
+  name: "Trizen",
   /** Legal entity for copyright and legal surfaces */
   legalName: "Trizen Ventures LLP",
   /** Short brand tagline (footer, hero eyebrow) */
   tagline: "Automate. Optimize. Accelerate.",
   /** Category / positioning line */
-  positioning: "Enterprise AI Consulting & Business Automation",
+  positioning: "Technology Solutions & AI-led Digital Transformation",
   /**
    * What we do - About intro (business transformation scope).
    * Distinct from heroSupporting (outcomes-focused) and capability (how we deliver).
    */
   valueProposition:
-    "We help businesses transform operations through AI, automation, intelligent agents, and digital transformation.",
+    "We help startups, SMEs, and established businesses plan and deliver technology solutions that improve how they work and grow.",
   /** Core promise - footer, SEO defaults, About teaser */
   description:
-    "Deliver measurable business outcomes through AI, automation, and intelligent systems.",
-  mission: "Make AI practical and valuable for every business.",
+    "Technology solutions and AI-led digital transformation for startups, SMEs, and established businesses.",
+  mission: "Make technology practical and valuable for every business.",
   vision:
     "Become a trusted AI transformation partner for businesses worldwide.",
   /** How we work - About / Services narrative */
   capability:
-    "We design, build, integrate, and optimize AI-powered solutions that improve productivity, reduce operational costs, and accelerate business growth.",
+    "We advise, design, build, integrate, and improve AI, software, automation, and data solutions around real business needs.",
   /** Home hero supporting copy */
   heroSupporting:
-    "Helping businesses leverage AI, intelligent automation, AI agents, and digital transformation to streamline operations, improve customer experiences, and accelerate growth.",
+    "We help startups, SMEs, and established businesses plan, build, and scale AI, software, automation, and data solutions.",
   /** Home hero H1 */
-  heroHeadline: "Transform Business Operations with AI",
+  heroHeadline: "Technology solutions for AI-led transformation.",
   contactHref: "/contact",
   careersHref: "https://careers.trizenventures.com/",
   insightsHref: "/insights",
@@ -117,43 +122,104 @@ export const primaryNav: NavLink[] = [
     match: ["/products"],
   },
   { label: "Case Studies", href: "/case-studies" },
+  { label: "Industries", href: "/industries" },
   { label: "Insights", href: "/insights" },
   { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
-/** Footer columns - full sitemap lives here */
+/** Published public pages shown in the footer sitemap */
 export const footerColumns: FooterColumn[] = [
   {
-    title: "Capabilities",
+    title: "Company",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "About", href: "/about" },
+    ],
+  },
+  {
+    title: "Services",
+    links: [
+      { label: "All services", href: "/services" },
+      ...primaryServiceAreas.map((area) => ({
+        label: area.title,
+        href: `/services/${area.slug}`,
+      })),
+    ],
+  },
+  {
+    title: "Industries",
+    links: [
+      { label: "Industries", href: "/industries" },
+      ...getAllIndustries().map((industry) => ({
+        label: industry.title,
+        href: `/industries/${industry.slug}`,
+      })),
+    ],
+  },
+  {
+    title: "Work with us",
+    links: [
+      { label: "Contact", href: "/contact" },
+      { label: "Careers", href: siteConfig.careersHref, external: true },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Products", href: "/products" },
+      ...getAllProducts().map((product) => ({
+        label: product.name,
+        href: `/products/${product.slug}`,
+      })),
+      { label: "Case Studies", href: "/case-studies" },
+      ...getAllCaseStudies().map((study) => ({
+        label: study.title,
+        href: `/case-studies/${study.slug}`,
+      })),
+      { label: "Insights", href: "/insights" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
+    ],
+  },
+];
+
+/** Compact footer navigation links shown above the registered office. */
+export const footerNavigationColumns: FooterColumn[] = [
+  {
+    title: "Industries",
+    links: getAllIndustries().map((industry) => ({
+      label: industry.title,
+      href: `/industries/${industry.slug}`,
+    })),
+  },
+  {
+    title: "What we help with",
     links: [
       { label: "Services", href: "/services" },
       { label: "Products", href: "/products" },
       { label: "Case Studies", href: "/case-studies" },
+      { label: "Insights", href: "/insights" },
     ],
   },
   {
-    title: "Explore",
+    title: "Services",
     links: [
-      { label: "Industries", href: "/industries" },
-      { label: "TrizenHR", href: "/products/trizen-hr" },
-      { label: "TrizenDialog", href: "/products/trizen-dialog" },
-      { label: "Trizen Community", href: "/products/trizen-community" },
+      ...primaryServiceAreas.map((area) => ({
+        label: area.title,
+        href: `/services/${area.slug}`,
+      })),
+      { label: "All services", href: "/services" },
     ],
   },
   {
     title: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Insights", href: "/insights" },
-      { label: "Careers", href: siteConfig.careersHref, external: true },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
+      { label: "Contact", href: siteConfig.contactHref },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
+      { label: "Careers", href: siteConfig.careersHref, external: true },
     ],
   },
 ];

@@ -182,7 +182,6 @@ const CaseStudyDetail = () => {
       )}
 
       <CTABanner
-        title="Discuss a similar engagement"
         description="Share your operating constraints. We'll outline a pragmatic path from discovery to production outcomes."
         secondaryLabel="All case studies"
         secondaryHref="/case-studies"

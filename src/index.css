@@ -6,33 +6,33 @@
 @layer base {
   /* Light tokens - available when theme is light */
   :root {
-    --background: 0 0% 98%;
-    --foreground: 225 18% 8%;
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 225 18% 8%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 225 18% 8%;
 
-    --primary: 239 84% 59%;
+    --primary: 243 75% 59%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 5% 96%;
-    --secondary-foreground: 225 18% 12%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 42%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
 
-    --accent: 239 84% 59%;
+    --accent: 243 75% 59%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 239 84% 59%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 243 75% 59%;
 
     --radius: 0.5rem;
 
@@ -92,7 +92,18 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.55;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
   }
 
   /* Visible keyboard focus for accessibility */
@@ -159,6 +170,13 @@
   @media (min-width: 768px) {
     .mobile-orb {
       filter: blur(80px);
+    }
+  }
+
+  @layer utilities {
+    .container.px-4 {
+      padding-left: clamp(1.25rem, 3vw, 2rem);
+      padding-right: clamp(1.25rem, 3vw, 2rem);
     }
   }
 

@@ -1,16 +1,18 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-/** Shared reduced-motion preference for marketing animations */
-export function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
+const motionQuery =
+  typeof window === "undefined"
+    ? null
+    : window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
+const subscribe = (onChange: () => void) => {
+  motionQuery?.addEventListener("change", onChange);
+  return () => motionQuery?.removeEventListener("change", onChange);
+};
 
-  return reduced;
-}
+const getSnapshot = () => motionQuery?.matches ?? false;
+const getServerSnapshot = () => false;
+
+/** Shared reduced-motion preference for all site animations. */
+export const usePrefersReducedMotion = () =>
+  useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);

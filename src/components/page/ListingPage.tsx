@@ -18,6 +18,7 @@ interface ListingPageProps {
   intro: string;
   /** Hero band background */
   mesh?: IntroMesh;
+  introClassName?: string;
   /** Main listing body (grid, etc.) */
   children: ReactNode;
   /** Body section classes */
@@ -54,6 +55,7 @@ const ListingPage = ({
   heading,
   intro,
   mesh = "white",
+  introClassName,
   children,
   bodyClassName,
   bodyContainerClassName,
@@ -66,7 +68,8 @@ const ListingPage = ({
       <section
         className={cn(
           meshClass[mesh],
-          "pt-28 pb-20 sm:pt-32 md:pt-36 md:pb-28"
+          "pt-28 pb-20 sm:pt-32 md:pt-36 md:pb-28",
+          introClassName
         )}
       >
         <div className="container relative mx-auto px-4">
@@ -82,7 +85,7 @@ const ListingPage = ({
 
       <section
         className={cn(
-          "py-16 md:py-24 border-b border-zinc-200 bg-white",
+          "pt-16 pb-16 md:pt-24 md:pb-24 border-b border-zinc-200 bg-white",
           bodyClassName
         )}
       >
