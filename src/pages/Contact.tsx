@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
-import { Calendar, Check, Clock, Mail, Send, Video } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Calendar, Check, Clock, Mail, Send, Video } from "lucide-react";
 import SectionHeader from "@/components/marketing/SectionHeader";
 import PageMeta from "@/components/marketing/PageMeta";
 import FadeIn from "@/components/marketing/FadeIn";
@@ -11,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { siteConfig } from "@/content/site";
 import { contactCallTopics, contactFaq } from "@/content/marketingExtras";
+import { primaryServiceAreas } from "@/content/services";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -285,7 +287,60 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-b border-zinc-200 bg-white py-14 md:py-20">
+      <section
+        className="border-b border-zinc-200 bg-white py-12 md:py-16"
+        aria-labelledby="contact-capabilities-title"
+      >
+        <div className="container mx-auto max-w-6xl px-4">
+          <FadeIn className="mb-7 max-w-3xl">
+            <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-indigo-600">
+              Our capabilities
+            </p>
+            <h2
+              id="contact-capabilities-title"
+              className="mb-3 text-2xl font-semibold tracking-[-0.03em] text-zinc-900 md:text-3xl"
+            >
+              What can we help you move forward?
+            </h2>
+            <p className="text-base leading-relaxed text-zinc-600 md:text-lg">
+              From a focused improvement to a broader transformation, explore
+              the areas where our team can help turn business priorities into
+              practical technology.
+            </p>
+          </FadeIn>
+
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {primaryServiceAreas.map((area, index) => (
+              <FadeIn
+                key={area.slug}
+                as="li"
+                delay={index * 0.04}
+                className="h-full"
+              >
+                <Link
+                  to={`/services/${area.slug}`}
+                  className="group flex h-full flex-col rounded-xl border border-zinc-200 bg-white p-5 transition-colors hover:border-indigo-200 hover:bg-indigo-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                >
+                  <span className="flex items-center justify-between gap-3">
+                    <span className="text-sm font-semibold text-zinc-900">
+                      {area.title}
+                    </span>
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 text-indigo-600 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span className="mt-2 text-sm leading-relaxed text-zinc-600">
+                    {area.description}
+                  </span>
+                </Link>
+              </FadeIn>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden border-b border-zinc-200 bg-white py-10 md:py-14">
         <div className="container relative mx-auto px-4 max-w-3xl">
           <FaqList items={contactFaq} title="Before you book" />
         </div>

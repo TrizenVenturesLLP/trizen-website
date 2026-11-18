@@ -51,7 +51,7 @@ const About = () => {
       <PageMeta
         title="About"
         path="/about"
-        description={`${siteConfig.name} is an enterprise AI consulting and business automation partner. ${siteConfig.description}`}
+        description={`${siteConfig.name} is a technology solutions and AI-led digital transformation partner for startups, SMEs, and established businesses.`}
       />
       <section
         className="border-b border-zinc-200 bg-white pt-28 pb-10 sm:pt-32 md:pt-36 md:pb-14"
@@ -70,11 +70,12 @@ const About = () => {
               </dt>
               <dd className="text-base leading-relaxed text-zinc-800 md:text-lg">
                 <p>
-                  Trizen is a technology solutions and AI-led digital
-                  transformation partner for startups, SMEs, and established
-                  businesses. We help them plan and build solutions across AI,
-                  software, automation, data, product engineering, and
-                  technology consulting.
+                  Trizen is a technology partner for startups, SMEs, and
+                  established businesses, focused on technology solutions and
+                  AI-led digital transformation. Our services span AI &amp;
+                  intelligent solutions, custom software development, business
+                  process automation, data analytics &amp; intelligence,
+                  product engineering, and technology consulting.
                 </p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <BookButton className="pl-6 pr-2" />

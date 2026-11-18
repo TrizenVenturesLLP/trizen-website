@@ -79,8 +79,8 @@ const WhyTrizen = () => (
             {reasons.map(
               ({ icon: Icon, tag, title, description, highlight }, index) => (
                 <FadeIn key={title} delay={index * 0.05} className="h-full">
-                  <article className="group flex h-full min-h-[205px] flex-col bg-white p-5 transition-colors hover:bg-indigo-50/40 sm:p-6">
-                    <div className="mb-5 flex items-center justify-between">
+                  <article className="group flex h-full min-h-[170px] flex-col bg-white p-4 transition-colors hover:bg-indigo-50/40">
+                    <div className="mb-2 flex items-center justify-between">
                       <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700 transition-colors group-hover:bg-indigo-100">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
@@ -98,7 +98,7 @@ const WhyTrizen = () => (
                     <p className="mt-2 text-[13px] leading-relaxed text-zinc-600">
                       {description}
                     </p>
-                    <p className="mt-auto pt-4 text-xs font-medium text-zinc-500">
+                    <p className="mt-auto pt-2 text-xs font-medium text-zinc-500">
                       {highlight}
                     </p>
                   </article>

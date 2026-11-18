@@ -5,13 +5,17 @@ import CardMedia from "@/components/marketing/CardMedia";
 import FadeIn from "@/components/marketing/FadeIn";
 import AnimatedCounter from "@/components/marketing/AnimatedCounter";
 import { ListingPage } from "@/components/page";
-import { getAllCaseStudies, getSectors } from "@/content/caseStudies";
+import { getAllCaseStudies } from "@/content/caseStudies";
+import { getAllIndustries } from "@/content/industries";
 import { parseLeadingMetric } from "@/lib/parseMetric";
 import { cn } from "@/lib/utils";
 
 const CaseStudies = () => {
   const published = getAllCaseStudies();
-  const sectors = useMemo(() => getSectors(), []);
+  const industries = useMemo(
+    () => getAllIndustries().map((industry) => industry.title),
+    []
+  );
   const [activeSector, setActiveSector] = useState<string>("All");
 
   const filtered =
@@ -27,7 +31,8 @@ const CaseStudies = () => {
       eyebrow="Case Studies"
       heading="Outcomes that move the operating model"
       intro="Each engagement is documented as challenge, solution, stack, impact, and KPIs your leadership team can fund."
-      bodyClassName="bg-zinc-50"
+      introClassName="pt-20 pb-12 sm:pt-24 md:pt-24 md:pb-16"
+      bodyClassName="bg-zinc-50 pt-10 pb-12 md:pt-12 md:pb-16"
       cta={{
         title: "Want results like these?",
         description:
@@ -36,13 +41,13 @@ const CaseStudies = () => {
         secondaryHref: "/services",
       }}
     >
-      <FadeIn className="mb-8">
+      <FadeIn className="mb-6">
         <div
           className="flex flex-wrap gap-2"
           role="tablist"
           aria-label="Filter by sector"
         >
-          {["All", ...sectors].map((sector) => {
+          {["All", ...industries].map((sector) => {
             const selected = activeSector === sector;
             return (
               <button
@@ -65,7 +70,7 @@ const CaseStudies = () => {
         </div>
       </FadeIn>
 
-      <div className="grid grid-cols-1 gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 gap-5 lg:gap-6">
         {filtered.map((study, index) => {
           const metric = parseLeadingMetric(study.outcome);
 
@@ -83,9 +88,9 @@ const CaseStudies = () => {
                   <CardMedia
                     size="tall"
                     theme="light"
-                    className="rounded-none border-0 bg-transparent shadow-none min-h-[220px] h-full"
+                    className="rounded-none border-0 bg-transparent shadow-none min-h-[190px] h-full"
                   >
-                    <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-6 py-10 text-center">
+                    <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-5 py-6 text-center">
                       <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
                         {study.sector}
                       </p>
@@ -104,7 +109,7 @@ const CaseStudies = () => {
                         )}
                       </div>
                       <p className="text-sm text-zinc-500 max-w-xs">{study.outcomeDetail}</p>
-                      <dl className="mt-6 grid grid-cols-3 gap-3 w-full max-w-sm">
+                      <dl className="mt-4 grid grid-cols-3 gap-3 w-full max-w-sm">
                         {study.metrics.slice(0, 3).map((kpi) => (
                           <div key={kpi.label} className="text-center">
                             <dt className="sr-only">{kpi.label}</dt>
@@ -121,12 +126,12 @@ const CaseStudies = () => {
                   </CardMedia>
                 </div>
 
-                <div className="flex flex-col p-7 md:p-9 lg:p-10 lg:col-span-7">
-                  <h2 className="text-xl md:text-2xl font-semibold tracking-[-0.03em] text-zinc-900 mb-6">
+                <div className="flex flex-col p-5 sm:p-6 lg:col-span-7 lg:p-7">
+                  <h2 className="text-xl md:text-2xl font-semibold tracking-[-0.03em] text-zinc-900 mb-4">
                     {study.title}
                   </h2>
 
-                  <dl className="space-y-4 mb-6 flex-grow">
+                  <dl className="mb-4 grid flex-grow grid-cols-1 gap-x-5 gap-y-3 sm:grid-cols-2">
                     <div>
                       <dt className="text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-400 mb-1.5">
                         Challenge
@@ -143,7 +148,7 @@ const CaseStudies = () => {
                         {study.solution}
                       </dd>
                     </div>
-                    <div>
+                    <div className="sm:col-span-2">
                       <dt className="text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-400 mb-1.5">
                         Business impact
                       </dt>
@@ -151,7 +156,7 @@ const CaseStudies = () => {
                         {study.businessImpact}
                       </dd>
                     </div>
-                    <div>
+                    <div className="sm:col-span-2">
                       <dt className="text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-400 mb-2">
                         Technology stack
                       </dt>

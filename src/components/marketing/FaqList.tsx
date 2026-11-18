@@ -31,7 +31,7 @@ const FaqList = ({
     <div className={className}>
       <FadeIn
         className={cn(
-          "mb-9 md:mb-10",
+          "mb-6 md:mb-7",
           isDark && "grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-end"
         )}
       >
@@ -83,8 +83,9 @@ const FaqList = ({
                 aria-expanded={open}
                 aria-controls={panelId}
                 className={cn(
-                  "group flex min-h-12 w-full items-start justify-between gap-4 rounded-lg px-3 py-5 text-left transition-colors hover:bg-indigo-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 touch-manipulation",
-                  isDark && "md:py-6"
+                  "group flex min-h-12 w-full items-start justify-between gap-4 rounded-lg px-3 py-4 text-left transition-colors hover:bg-indigo-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 touch-manipulation",
+                  isDark && "md:py-6",
+                  !isDark && open && "bg-indigo-50/70"
                 )}
                 onClick={() => setOpenIndex(open ? null : index)}
               >
@@ -136,7 +137,7 @@ const FaqList = ({
                 <div className="overflow-hidden">
                   <p
                     className={cn(
-                      "max-w-3xl pb-5 text-[15px] leading-[1.55]",
+                      "max-w-3xl pb-4 text-[15px] leading-[1.55]",
                       isDark ? "text-slate-300" : "text-zinc-600"
                     )}
                   >
