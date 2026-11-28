@@ -59,25 +59,26 @@ export const siteConfig = {
   /** Home hero H1 */
   heroHeadline: "Technology solutions for AI-led transformation.",
   contactHref: "/contact",
+  consultationHref: "https://calendly.com/projects-trizen/30min",
   careersHref: "https://careers.trizenventures.com/",
   insightsHref: "/insights",
-  linkedInHref: "https://www.linkedin.com/company/trizenventuresllp/",
+  linkedInHref: "https://www.linkedin.com/company/trizenventures/",
   xHref: "https://x.com/TrizenVenture",
   facebookHref: "https://www.facebook.com/trizenventures/",
   instagramHref: "https://www.instagram.com/trizenventures",
   email: "contact@trizenventures.com",
+  gstin: "36AAVFT8738P1ZT",
   /** Display + tel: link (E.164 without spaces) */
-  phoneDisplay: "+91 8639648822",
-  phoneTel: "+918639648822",
+  phoneDisplay: "8247422730",
+  phoneTel: "+918247422730",
   websiteHref: "https://trizenventures.com",
   websiteLabel: "trizenventures.com",
   registeredOffice: {
     label: "Registered Office",
     lines: [
-      "65-3-747/18, Vayaputranagara area,",
-      "Sriharipuram, Gajuwaka,",
-      "Visakhapatnam (Urban), 530026,",
-      "Andhra Pradesh, India",
+      "86/1/134, Anjaiah Nagar Lane number 3,",
+      "Gachibowli Miyapur Road,",
+      "Hyderabad, Telangana, 500032, India",
     ],
   },
 } as const;
@@ -139,13 +140,10 @@ export const footerColumns: FooterColumn[] = [
   },
   {
     title: "Services",
-    links: [
-      { label: "All services", href: "/services" },
-      ...primaryServiceAreas.map((area) => ({
-        label: area.title,
-        href: `/services/${area.slug}`,
-      })),
-    ],
+    links: primaryServiceAreas.map((area) => ({
+      label: area.title,
+      href: `/services/${area.slug}`,
+    })),
   },
   {
     title: "Industries",
@@ -204,13 +202,10 @@ export const footerNavigationColumns: FooterColumn[] = [
   },
   {
     title: "Services",
-    links: [
-      ...primaryServiceAreas.map((area) => ({
-        label: area.title,
-        href: `/services/${area.slug}`,
-      })),
-      { label: "All services", href: "/services" },
-    ],
+    links: primaryServiceAreas.map((area) => ({
+      label: area.title,
+      href: `/services/${area.slug}`,
+    })),
   },
   {
     title: "Company",

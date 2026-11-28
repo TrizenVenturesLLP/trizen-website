@@ -1,18 +1,23 @@
 import {
   ArrowUpRight,
-  Megaphone,
 } from "lucide-react";
 import FadeIn from "@/components/marketing/FadeIn";
 import SectionHeader from "@/components/marketing/SectionHeader";
-import OptimizedImage from "@/components/ui/OptimizedImage";
+import CardMedia from "@/components/marketing/CardMedia";
+import { cardVariants } from "@/lib/variants";
+import { cn } from "@/lib/utils";
 
 const verticals = [
   {
     name: "Trizen Marketing",
     category: "Brand & growth",
     description:
-      "A dedicated marketing vertical supporting brands with their growth.",
-    status: "Coming soon",
+      "Marketing, advertising and media solutions that help brands strengthen their presence, reach the right audiences and grow.",
+    image: "/verticals/trizen-marketing.png",
+    imageAlt:
+      "Trizen Marketing hero featuring brand visibility, integrated campaigns, and a city advertising experience",
+    href: "https://marketing.trizenventures.com/",
+    action: "Visit website",
   },
   {
     name: "Trizen Technologies",
@@ -37,10 +42,8 @@ const verticals = [
   },
 ] as const;
 
-const cardBaseClassName =
-  "flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white";
 const linkedCardClassName =
-  "group transition-all duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-[0_20px_48px_-28px_rgba(49,46,129,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4";
 
 const OtherVerticals = () => (
   <section
@@ -56,54 +59,33 @@ const OtherVerticals = () => (
         />
       </FadeIn>
 
-      <div className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid items-stretch gap-5 md:grid-cols-2 lg:mx-auto lg:max-w-[1080px] lg:grid-cols-3 lg:gap-4">
         {verticals.map((vertical, index) => {
           const content = (
             <>
-              <div className="relative aspect-[2.2/1] overflow-hidden bg-indigo-950">
-                {"image" in vertical ? (
-                  <OptimizedImage
-                    src={vertical.image}
-                    alt={vertical.imageAlt}
-                    width={1365}
-                    height={610}
-                    className="block h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <div className="relative flex h-full items-center justify-center overflow-hidden bg-gradient-to-br from-indigo-950 via-indigo-800 to-violet-700">
-                    <span
-                      aria-hidden="true"
-                      className="absolute -right-12 -top-24 h-64 w-64 rounded-full border border-white/15"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute -right-5 -top-16 h-48 w-48 rounded-full border border-white/10"
-                    />
-                    <span className="relative flex items-center gap-4 rounded-2xl border border-white/20 bg-white/10 px-6 py-5 text-white shadow-xl backdrop-blur-sm">
-                      <Megaphone className="h-8 w-8" aria-hidden="true" />
-                      <span className="flex flex-col">
-                        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-100">
-                          Trizen
-                        </span>
-                        <span className="text-lg font-semibold tracking-wide">
-                          Marketing
-                        </span>
-                      </span>
-                    </span>
-                  </div>
-                )}
-              </div>
-              <div className="flex flex-1 flex-col p-6 sm:p-7">
-                <span className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-indigo-700">
-                  {vertical.category}
-                </span>
-                <h3 className="text-xl font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-indigo-700">
+              {"image" in vertical ? (
+                <CardMedia
+                  theme="light"
+                  image={vertical.image}
+                  imageAlt={vertical.imageAlt}
+                  imagePosition="center"
+                  imageFit="contain"
+                  className="w-full aspect-[16/9] min-h-[135px] rounded-none border-0 bg-zinc-100"
+                />
+              ) : null}
+              <div className="flex flex-1 flex-col bg-white p-4">
+                <div className="mb-2">
+                  <span className="inline-flex items-center rounded-full border border-indigo-100 bg-indigo-50 px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-indigo-700">
+                    {vertical.category}
+                  </span>
+                </div>
+                <h3 className="mb-1.5 text-lg font-semibold leading-snug tracking-[-0.03em] text-zinc-900">
                   {vertical.name}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-zinc-600">
+                <p className="mb-3 line-clamp-3 flex-grow text-xs leading-relaxed text-zinc-600 sm:text-sm">
                   {vertical.description}
                 </p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-indigo-700">
+                <span className="mt-auto inline-flex items-center border-t border-zinc-100 pt-3 text-xs font-semibold text-zinc-700 sm:text-sm">
                   {"action" in vertical ? (
                     <>
                       {vertical.action}
@@ -133,12 +115,21 @@ const OtherVerticals = () => (
                   href={vertical.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${cardBaseClassName} ${linkedCardClassName}`}
+                  className={cn(
+                    cardVariants({ layout: "product" }),
+                    "h-full shadow-sm transition-shadow hover:shadow-lg hover:shadow-indigo-500/10",
+                    linkedCardClassName
+                  )}
                 >
                   {content}
                 </a>
               ) : (
-                <article className={cardBaseClassName}>
+                <article
+                  className={cn(
+                    cardVariants({ layout: "product" }),
+                    "h-full shadow-sm"
+                  )}
+                >
                   {content}
                 </article>
               )}

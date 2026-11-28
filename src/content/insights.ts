@@ -13,70 +13,55 @@ export interface InsightPost {
   draft?: boolean;
 }
 
-/**
- * Curated resources on /insights.
- * Full article CMS not yet; cards deep-link to services, cases, or contact briefings.
- */
+/** Curated service topics on /insights, linked to their detailed service pages. */
 export const insightPosts: InsightPost[] = [
   {
-    id: "copilots-to-agents",
-    category: "AI Trends",
-    type: "Brief",
-    readTime: "5 min",
-    title: "From copilots to operating agents: what enterprises get wrong",
+    id: "ai-intelligent-solutions",
+    category: "AI & Intelligent Solutions",
+    title: "Putting AI to work on real business needs",
     excerpt:
-      "Why generic assistants stall, and how governed agents tied to systems of record create measurable cycle-time gains.",
-    href: "/services/ai-agents",
+      "Explore AI agents, machine learning, and generative AI solutions designed around your workflows, goals, and teams.",
+    href: "/services/ai-solutions",
   },
   {
-    id: "hybrid-automation",
-    category: "Automation",
-    type: "Service deep-dive",
-    readTime: "6 min",
-    title: "Hybrid automation: when rules, AI, and humans should share a workflow",
+    id: "custom-software-development",
+    category: "Custom Software Development",
+    title: "Software shaped around your business",
     excerpt:
-      "A practical framework for deciding which steps stay deterministic, which need judgment, and where audit gates belong.",
-    href: "/services/ai-automation",
+      "Learn how web, mobile, CRM, ERP, and enterprise applications can be designed to fit your users and operations.",
+    href: "/services/custom-software-development",
   },
   {
-    id: "logistics-exceptions",
-    category: "Logistics",
-    type: "Case study",
-    readTime: "8 min",
-    title: "What “70% faster exceptions” actually required in logistics ops",
+    id: "business-process-automation",
+    category: "Business Process Automation",
+    title: "Making everyday processes work better",
     excerpt:
-      "Lessons from control-tower redesign: taxonomy, human-in-the-loop routing, and the metrics leadership funded.",
-    href: "/case-studies/logistics-operations-agents",
+      "See how workflow automation, system integrations, and AI-powered operations can reduce repetitive manual work.",
+    href: "/services/business-process-automation",
   },
   {
-    id: "banking-document-intelligence",
-    category: "Financial Services",
-    type: "Case study",
-    readTime: "7 min",
-    title: "Document intelligence in banking without leaking the policy corpus",
+    id: "data-analytics-intelligence",
+    category: "Data Analytics & Intelligence",
+    title: "Turning business data into useful decisions",
     excerpt:
-      "Grounding, evaluation, and audit trails that satisfy risk while cutting review cycle time.",
-    href: "/case-studies/banking-document-intelligence",
+      "Explore analytics, predictive modelling, dashboards, and business intelligence that help teams make informed decisions.",
+    href: "/services/data-analytics-intelligence",
   },
   {
-    id: "evaluation-harnesses",
-    category: "Research",
-    type: "Research note",
-    readTime: "6 min",
-    title: "Evaluation harnesses: the missing production control for GenAI",
+    id: "product-engineering",
+    category: "Product Engineering",
+    title: "From product idea to a solution people can use",
     excerpt:
-      "How gold sets, regression gates, and red-teaming keep enterprise GenAI from drifting in silence.",
-    href: "/services/generative-ai",
+      "Discover support for MVPs, SaaS platforms, and end-to-end product development—from planning through ongoing improvement.",
+    href: "/services/product-engineering",
   },
   {
-    id: "healthcare-admin",
-    category: "Healthcare",
-    type: "Case study",
-    readTime: "7 min",
-    title: "Returning clinician time: admin automation without cutting corners",
+    id: "technology-consulting",
+    category: "Technology Consulting",
+    title: "Choosing a practical technology path",
     excerpt:
-      "How a hospital network cut administrative load on target workflows while keeping HIPAA-aligned audit trails.",
-    href: "/case-studies/healthcare-admin-automation",
+      "Understand how technology strategy, digital transformation planning, and development teams can support your business goals.",
+    href: "/services/technology-consulting",
   },
 ];
 

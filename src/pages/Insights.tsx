@@ -16,18 +16,19 @@ const Insights = () => {
     <ListingPage
       title="Insights"
       path="/insights"
-      description="Field notes, case deep-dives, and research from Trizen's enterprise AI practice."
+      description="Practical perspectives from Trizen Technologies on AI, software development, automation, data analytics, product engineering, and technology consulting."
       eyebrow="Insights"
-      heading="Perspectives from the field"
-      intro="Curated briefs and engagement lessons for operators and executives - grounded in delivery rather than demo culture."
+      heading="Technology insights for business growth"
+      intro="Explore how AI, software, automation, and data can address real business needs. Each topic connects to Trizen’s services and approach to designing, building, and improving digital solutions."
       introClassName="pb-8 md:pb-12"
       bodyClassName="pt-8 md:pt-12"
       cta={{
-        title: "Want a briefing tailored to your sector?",
+        title: "Exploring a technology opportunity?",
         description:
-          "Request a short executive note on AI opportunities in your operating model, grounded in delivery rather than hype.",
-        primaryLabel: "Book a Consultation",
-        secondaryLabel: "View services",
+          "Tell us what you want to improve. Trizen works with startups, SMEs, and established businesses to plan and deliver practical technology solutions.",
+        primaryLabel: "Discuss your project",
+        primaryHref: "/contact",
+        secondaryLabel: "Explore services",
         secondaryHref: "/services",
       }}
     >
@@ -64,21 +65,8 @@ const Insights = () => {
               eyebrow={post.category}
               title={post.title}
               description={post.excerpt}
-              cta={post.type === "Case study" ? "Read case study" : "Explore"}
-            >
-              <div className="mb-5 flex flex-wrap gap-2">
-                {post.type ? (
-                  <span className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600">
-                    {post.type}
-                  </span>
-                ) : null}
-                {post.readTime ? (
-                  <span className="inline-flex rounded-md border border-zinc-200 bg-white px-2 py-0.5 text-[11px] text-zinc-500">
-                    {post.readTime} read
-                  </span>
-                ) : null}
-              </div>
-            </ContentCard>
+              cta="Explore service"
+            />
           </FadeIn>
         ))}
       </div>

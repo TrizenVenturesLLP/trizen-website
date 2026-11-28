@@ -7,15 +7,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { siteConfig } from "@/content/site";
+import { API_ENDPOINTS } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
-
-const CALENDLY_URL = "https://calendly.com/projects-trizen/consultation";
 
 const HomeContact = () => {
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -23,31 +22,33 @@ const HomeContact = () => {
     const email = String(data.get("email") ?? "").trim();
     const company = String(data.get("company") ?? "").trim();
     const scope = String(data.get("scope") ?? "").trim();
-    const subject = `Project enquiry from ${name}${company ? ` (${company})` : ""}`;
-    const body = [
-      "Hello Trizen team,",
-      "",
-      `Name: ${name}`,
-      `Work email: ${email}`,
-      `Company: ${company}`,
-      "",
-      "Project scope:",
-      scope,
-      "",
-      "Sent from the Trizen website homepage.",
-    ].join("\n");
-
     setSubmitting(true);
-    window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    try {
+      const response = await fetch(API_ENDPOINTS.PROJECT_ENQUIRIES, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, company, scope }),
+      });
+      const result = await response.json();
 
-    window.setTimeout(() => {
-      setSubmitting(false);
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Unable to send your enquiry");
+      }
+
       form.reset();
       toast({
-        title: "Opening your email app",
-        description: `Your project enquiry is ready to send to ${siteConfig.email}.`,
+        title: "Project enquiry sent",
+        description: "Thanks for reaching out. The Trizen team will be in touch.",
       });
-    }, 400);
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Could not send your enquiry",
+        description: error instanceof Error ? error.message : `Please try again or email ${siteConfig.email}.`,
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -89,7 +90,7 @@ const HomeContact = () => {
               className="mt-6 min-h-11 border-white/30 bg-white/10 text-white hover:border-white/50 hover:bg-white/20 hover:text-white"
             >
               <a
-                href={CALENDLY_URL}
+                href={siteConfig.consultationHref}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -155,14 +156,14 @@ const HomeContact = () => {
                 />
               </div>
               <p className="text-xs leading-relaxed text-zinc-500">
-              This prepares an email to {siteConfig.email} in your email app.
+                Your enquiry will be sent to the Trizen team. We&apos;ll follow up by email.
               </p>
               <Button
                 type="submit"
               className="min-h-11 self-start"
                 disabled={submitting}
               >
-                {submitting ? "Opening email…" : "Send project enquiry"}
+                {submitting ? "Sending…" : "Send project enquiry"}
                 <Send className="ml-2 h-4 w-4" aria-hidden="true" />
               </Button>
             </form>

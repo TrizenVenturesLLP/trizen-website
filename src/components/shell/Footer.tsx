@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import {
-  ArrowUpRight,
   Briefcase,
   Facebook,
   Instagram,
@@ -70,18 +69,15 @@ const socialIcon = (id: SocialNetwork, className = "h-4 w-4") => {
 const Footer = () => {
   const office = siteConfig.registeredOffice;
   const footerLinks = footerColumns.flatMap((column) => column.links);
-  const directionsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    office.lines.join(" ")
-  )}`;
 
   return (
     <footer
       className="relative overflow-hidden border-t border-zinc-200 bg-gradient-to-b from-white via-indigo-50/30 to-zinc-50 text-zinc-900"
       role="contentinfo"
     >
-      <div className="container relative mx-auto px-4 py-8 lg:py-10">
+      <div className="container relative mx-auto px-4 py-6 lg:py-8">
         <FadeIn y={12}>
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <Link to="/" className="mb-3 inline-flex min-h-8 items-center">
                 <OptimizedImage
@@ -127,7 +123,7 @@ const Footer = () => {
         <FadeIn y={12}>
           <nav
             aria-label="Footer page categories"
-            className="mb-2 grid grid-cols-2 gap-x-6 gap-y-5 border-b border-zinc-200 pb-6 sm:grid-cols-4"
+            className="mb-2 grid grid-cols-2 gap-x-6 gap-y-4 border-b border-zinc-200 pb-4 sm:grid-cols-4"
           >
             {footerNavigationColumns.map((column) => (
               <div key={column.title}>
@@ -151,7 +147,7 @@ const Footer = () => {
 
         <section
           aria-label="Registered office and contact information"
-          className="grid grid-cols-1 gap-5 py-5 sm:grid-cols-2"
+          className="grid grid-cols-1 gap-4 border-b border-zinc-200 py-3 sm:grid-cols-2"
         >
           <div className="text-sm leading-6 text-zinc-600">
             <h2 className="mb-1 font-semibold text-zinc-900">{office.label}</h2>
@@ -162,15 +158,9 @@ const Footer = () => {
                 </span>
               ))}
             </address>
-            <a
-              href={directionsHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-7 items-center gap-1 text-zinc-700 underline underline-offset-4 transition-colors hover:text-indigo-700"
-            >
-              Directions
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            <p className="mt-1">
+              GSTIN: {siteConfig.gstin}
+            </p>
           </div>
           <div className="text-sm leading-6 text-zinc-600 sm:text-right">
             <h2 className="mb-1 font-semibold text-zinc-900">
@@ -192,8 +182,8 @@ const Footer = () => {
         </section>
 
         <FadeIn y={12}>
-          <div className="mb-8">
-            <h2 className="mb-3 text-sm font-medium uppercase tracking-[0.12em] text-indigo-700">
+          <div className="mt-4 mb-5">
+            <h2 className="mb-2 text-sm font-medium uppercase tracking-[0.12em] text-indigo-700">
               All Pages
             </h2>
             <nav aria-label="Site pages">
@@ -201,7 +191,7 @@ const Footer = () => {
                 {footerLinks.map((link) => (
                   <li
                     key={`${link.label}-${link.href}`}
-                    className="mb-2 break-inside-avoid"
+                    className="mb-1 break-inside-avoid"
                   >
                     <FooterPageLink
                       link={link}

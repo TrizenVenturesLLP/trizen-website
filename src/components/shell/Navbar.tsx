@@ -80,13 +80,15 @@ const Navbar = () => {
         </nav>
 
         <div className="flex shrink-0 items-center justify-self-end gap-2">
-          <Link
-            to={siteConfig.contactHref}
+          <a
+            href={siteConfig.consultationHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-book group hidden min-h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold shadow-md shadow-indigo-600/15 transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 touch-manipulation lg:inline-flex"
           >
             Book a Consultation
             <CalendarDays aria-hidden="true" className="h-4 w-4" />
-          </Link>
+          </a>
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -144,13 +146,15 @@ const Navbar = () => {
 
                 <div className="mt-auto px-5 pt-8 border-t border-zinc-100 space-y-2">
                   <SheetClose asChild>
-                    <Link
-                      to={siteConfig.contactHref}
+                    <a
+                      href={siteConfig.consultationHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="btn-book group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold shadow-md shadow-indigo-600/15 transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 touch-manipulation"
                     >
                       Book a Consultation
                       <CalendarDays aria-hidden="true" className="h-4 w-4" />
-                    </Link>
+                    </a>
                   </SheetClose>
                   <a
                     href={siteConfig.careersHref}

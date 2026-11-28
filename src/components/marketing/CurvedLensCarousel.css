@@ -1,0 +1,104 @@
+.clc-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+.clc-root:focus-visible {
+  box-shadow: inset 0 0 0 2px rgb(248 250 252 / 0.75);
+}
+
+.clc-glow {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(50% 40% at 50% 46%, rgb(255 240 220 / 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.clc-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.clc-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.clc-canvas:active {
+  cursor: grabbing;
+}
+
+.clc-card-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.clc-card-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: -webkit-box;
+  width: min(var(--clc-card-width, 200px), 28vw);
+  overflow: hidden;
+  color: inherit;
+  font-size: clamp(9px, 0.9vw, 12px);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  text-overflow: ellipsis;
+  opacity: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  transition: opacity 350ms ease;
+  will-change: transform;
+}
+
+.clc-card-labels--shown .clc-card-label {
+  opacity: 0.9;
+}
+
+.clc-fallback {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(64vw, 480px);
+  aspect-ratio: 16 / 9;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+@media (max-width: 767px) {
+  .clc-card-label {
+    width: min(var(--clc-card-width, 180px), 42vw);
+    font-size: 9px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clc-card-label {
+    transition-duration: 0.01ms;
+  }
+}

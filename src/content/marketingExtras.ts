@@ -200,10 +200,3 @@ export const serviceRelatedCases: Record<string, string[]> = {
   "custom-ai-development": ["healthcare-admin-automation", "logistics-operations-agents"],
 };
 
-/** Map industry slugs → related case study slugs */
-export const industryRelatedCases: Record<string, string[]> = {
-  logistics: ["logistics-operations-agents"],
-  "financial-services": ["banking-document-intelligence"],
-  healthcare: ["healthcare-admin-automation"],
-  "real-estate": ["banking-document-intelligence"],
-};

@@ -4,7 +4,7 @@ import PageMeta from "@/components/marketing/PageMeta";
 import CTABanner from "@/components/marketing/CTABanner";
 import { ProductCard } from "@/components/page";
 import { getAllProducts } from "@/content/products";
-import { Link } from "react-router-dom";
+import { siteConfig } from "@/content/site";
 
 const Products = () => {
   const items = getAllProducts();
@@ -85,13 +85,15 @@ const Products = () => {
             <p className="text-sm text-zinc-500">
               Not sure which one fits your team?
             </p>
-            <Link
-              to="/contact"
+            <a
+              href={siteConfig.consultationHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-700"
             >
               Talk to our team
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>

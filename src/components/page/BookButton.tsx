@@ -18,7 +18,7 @@ interface BookButtonProps extends Omit<ButtonProps, "asChild" | "children"> {
  * Primary “Book a Consultation” CTA with a consistent calendar icon.
  */
 const BookButton = ({
-  to = siteConfig.contactHref,
+  to,
   href,
   label = "Book a Consultation",
   children,
@@ -40,8 +40,8 @@ const BookButton = ({
       className={cn("btn-micro btn-book shadow-none", className)}
       {...props}
     >
-      {href ? (
-        <a href={href} target="_blank" rel="noopener noreferrer">
+      {href || !to ? (
+        <a href={href ?? siteConfig.consultationHref} target="_blank" rel="noopener noreferrer">
           {content}
         </a>
       ) : (

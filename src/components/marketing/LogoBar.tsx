@@ -18,21 +18,21 @@ const LogoBar = () => {
             className="max-w-3xl"
           />
         </FadeIn>
-        <ul className="flex overflow-x-auto rounded-xl border border-zinc-200 bg-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-5">
+        <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5 lg:gap-x-6 lg:gap-y-8">
           {industryChips.map((chip, index) => {
             const content = (
-              <span className="flex min-h-[68px] items-center justify-center gap-2.5 px-4">
+              <span className="flex min-h-[88px] flex-col items-center justify-center gap-3 py-3 text-center">
                 <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700 ${
+                  className={`flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-100/70 text-indigo-700 transition-[background-color,transform] ${
                     chip.slug
-                      ? "transition-colors group-hover:bg-indigo-100"
+                      ? "group-hover:scale-105 group-hover:bg-indigo-200/80"
                       : ""
                   }`}
                 >
-                  <chip.icon className="h-4 w-4" aria-hidden />
+                  <chip.icon className="h-5 w-5" strokeWidth={1.8} aria-hidden />
                 </span>
                 <span
-                  className={`whitespace-nowrap text-sm font-medium text-zinc-800 ${
+                  className={`text-sm font-medium text-zinc-800 ${
                     chip.slug
                       ? "transition-colors group-hover:text-indigo-700"
                       : ""
@@ -42,30 +42,26 @@ const LogoBar = () => {
                 </span>
               </span>
             );
-            const className = "block h-full";
+            const className = "block h-full rounded-lg";
             const linkClassName =
-              `${className} group transition-colors hover:bg-indigo-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500`;
+              `${className} group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50`;
 
             return (
               <FadeIn
                 key={chip.id}
                 as="li"
                 delay={index * 0.08}
-                className="min-w-[148px] flex-1 border-r border-zinc-200 last:border-r-0 lg:min-w-0"
+                className="w-[132px] shrink-0 snap-start sm:w-auto"
               >
                 {chip.slug ? (
                   <Link
                     to={`/industries/${chip.slug}`}
                     className={linkClassName}
-                    aria-label={`${chip.name}: ${chip.outcome}`}
-                    title={chip.outcome}
                   >
                     {content}
                   </Link>
                 ) : (
-                  <div className={className} title={chip.outcome}>
-                    {content}
-                  </div>
+                  <div className={className}>{content}</div>
                 )}
               </FadeIn>
             );

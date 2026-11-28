@@ -1,6 +1,8 @@
 export interface Industry {
   slug: string;
   title: string;
+  metaTitle: string;
+  metaDescription: string;
   headline: string;
   description: string;
   challenge: string;
@@ -15,6 +17,9 @@ export const industries: Industry[] = [
   {
     slug: "healthcare",
     title: "Healthcare",
+    metaTitle: "Healthcare AI & Workflow Automation",
+    metaDescription:
+      "Healthcare AI and workflow automation for clinical documentation, prior authorization, revenue cycle, and care operations—with privacy-conscious design and human oversight.",
     headline: "Operational AI for clinical and administrative excellence",
     description:
       "Workflow automation, clinical documentation support, and compliant deployments that free clinicians and staff for higher-value care.",
@@ -45,6 +50,9 @@ export const industries: Industry[] = [
   {
     slug: "logistics",
     title: "Logistics",
+    metaTitle: "AI for Logistics & Supply Chain Operations",
+    metaDescription:
+      "AI for logistics operations, including exception management, dispatch support, and demand forecasting to improve visibility, utilization, and service levels.",
     headline: "AI that keeps freight, fleets, and exceptions moving",
     description:
       "Operations agents and forecasting systems that reduce response time, improve utilization, and stabilize service levels under volatility.",
@@ -75,6 +83,9 @@ export const industries: Industry[] = [
   {
     slug: "real-estate",
     title: "Real Estate",
+    metaTitle: "Real Estate AI & Property Operations",
+    metaDescription:
+      "AI for real estate operations, including lease intelligence, tenant service automation, due diligence, and portfolio analytics integrated with property systems.",
     headline: "Intelligence across assets, leasing, and operations",
     description:
       "Document intelligence, tenant operations automation, and portfolio analytics that improve speed-to-lease and operating efficiency.",
@@ -105,6 +116,9 @@ export const industries: Industry[] = [
   {
     slug: "financial-services",
     title: "Financial Services",
+    metaTitle: "Financial Services AI & Document Intelligence",
+    metaDescription:
+      "AI and document intelligence for banking and insurance workflows, including KYC/KYB, credit review, servicing, and audit-ready compliance controls.",
     headline: "Compliant AI for risk, ops, and customer journeys",
     description:
       "Document intelligence, fraud and risk support, and process automation designed for regulated banking and insurance environments.",

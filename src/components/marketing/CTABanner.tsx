@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import FadeIn from "@/components/marketing/FadeIn";
 import ShootingStars from "@/components/animata/background/shooting-stars";
 import { cn } from "@/lib/utils";
+import { siteConfig } from "@/content/site";
 import { ArrowRight, ArrowUpRight, CalendarDays } from "lucide-react";
 
 interface CTABannerProps {
@@ -25,7 +26,7 @@ const CTABanner = ({
   description =
     "Partner with Trizen to deliver measurable business outcomes through AI, automation, and intelligent systems.",
   primaryLabel = "Book a Consultation",
-  primaryHref = "/contact",
+  primaryHref = siteConfig.consultationHref,
   secondaryLabel,
   secondaryHref,
   socialProof,

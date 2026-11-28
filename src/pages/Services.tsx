@@ -14,8 +14,10 @@ import PageMeta from "@/components/marketing/PageMeta";
 import FadeIn from "@/components/marketing/FadeIn";
 import FaqList from "@/components/marketing/FaqList";
 import { Button } from "@/components/ui/button";
+import KeycapOrb, { type Keycap } from "@/components/ui/keycap-orb";
 import { getServicesForArea, primaryServiceAreas } from "@/content/services";
 import { engagementModels, servicesFaq } from "@/content/marketingExtras";
+import { siteConfig } from "@/content/site";
 
 const pageContentClass =
   "mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8";
@@ -29,6 +31,25 @@ const serviceAreaIcons = [
   Lightbulb,
 ] as const;
 
+const heroKeys: Keycap[] = [
+  { icon: "star", finish: "cobalt", hotkey: "a" },
+  { icon: "code", finish: "ink" },
+  { icon: "braces", finish: "ash" },
+  { icon: "layers", finish: "glass" },
+  { icon: "cube", finish: "cobalt" },
+  { icon: "bolt", finish: "lime" },
+  { icon: "shield", finish: "ink" },
+  { icon: "layers", finish: "glass" },
+  { icon: "gear", finish: "ash" },
+  { label: "AI", finish: "cobalt", hotkey: "i" },
+  { icon: "check", finish: "lime" },
+  { icon: "cursor", finish: "ink" },
+  { icon: "search", finish: "ash" },
+  { icon: "cube", finish: "glass" },
+  { icon: "terminal", finish: "ink" },
+  { label: "TZN", finish: "cobalt" },
+];
+
 const Services = () => {
   return (
     <>
@@ -39,43 +60,68 @@ const Services = () => {
       />
 
       <section
-        className="relative isolate overflow-hidden border-b border-zinc-200 bg-slate-50 pt-28 sm:pt-32 md:pt-36"
+        className="relative isolate overflow-hidden border-b border-zinc-200 bg-slate-50 pt-10 sm:pt-12 md:pt-16"
         aria-labelledby="services-heading"
       >
-        <div className={`${pageContentClass} py-14 sm:py-16 lg:py-24`}>
-          <FadeIn className="mx-auto max-w-4xl text-center" y={12}>
-            <p className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-600 sm:text-xs">
-              <span className="mr-3 text-zinc-400">[00]</span>
-              Technology services
-            </p>
-            <h1
-              id="services-heading"
-              className="mx-auto mb-5 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-zinc-900 sm:text-5xl lg:text-6xl"
-            >
-              Technology built around{" "}
-              <span className="text-gradient-brand">business outcomes.</span>
-            </h1>
-            <p className="mx-auto max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">
-              One partner for AI-led digital transformation, custom software,
-              automation, data, and product engineering.
-            </p>
-            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button asChild size="lg" className="btn-book min-h-12 rounded-lg px-5 text-base">
-                <Link to="/contact">
-                  Book a Consultation
-                  <CalendarDays className="ml-2 h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="min-h-12 rounded-lg border-zinc-300 bg-white px-5 text-base text-zinc-800 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+        <div className={`${pageContentClass} pt-6 pb-0 sm:pt-8 sm:pb-0 lg:pt-10 lg:pb-0`}>
+          <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
+            <FadeIn delay={0.08} className="relative min-h-[300px] overflow-hidden lg:min-h-[460px]">
+              <KeycapOrb
+                keys={heroKeys}
+                rings={9}
+                scale={0.68}
+                speed={0.55}
+                autoRotate
+                reflection
+                ripple
+                height="clamp(300px, 36vw, 460px)"
+                background="transparent"
+                glow="#6366f1"
+                palette={{
+                  ink: { cap: "#111827", legend: "#e0e7ff" },
+                  ash: { cap: "#dbe4f0", legend: "#312e81" },
+                  cobalt: { cap: "#4f46e5", legend: "#ffffff" },
+                  lime: { cap: "#c7d2fe", legend: "#312e81" },
+                  glass: { cap: "#eef2ff", legend: "#4338ca" },
+                }}
+                className="h-[300px] lg:h-[460px]"
+                aria-label="Interactive sphere of technology and AI keycaps"
+              />
+            </FadeIn>
+            <FadeIn className="relative z-10 text-left" y={12}>
+              <p className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-600 sm:text-xs">
+                <span className="mr-3 text-zinc-400">[00]</span>
+                Technology services
+              </p>
+              <h1
+                id="services-heading"
+                className="mb-5 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-zinc-900 sm:text-5xl lg:text-6xl"
               >
-                <a href="#service-pillars">Explore services</a>
-              </Button>
-            </div>
-          </FadeIn>
+                Technology built around{" "}
+                <span className="text-gradient-brand">business outcomes.</span>
+              </h1>
+              <p className="max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">
+                One partner for AI-led digital transformation, custom software,
+                automation, data, and product engineering.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <Button asChild size="lg" className="btn-book min-h-12 rounded-lg px-5 text-base">
+                  <a href={siteConfig.consultationHref} target="_blank" rel="noopener noreferrer">
+                    Book a Consultation
+                    <CalendarDays className="ml-2 h-4 w-4" aria-hidden="true" />
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="min-h-12 rounded-lg border-zinc-300 bg-white px-5 text-base text-zinc-800 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+                >
+                  <a href="#service-pillars">Explore services</a>
+                </Button>
+              </div>
+            </FadeIn>
+          </div>
         </div>
       </section>
 

@@ -1,8 +1,8 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { Link } from "react-router-dom";
 import FadeIn from "@/components/marketing/FadeIn";
 import SectionHeader from "@/components/marketing/SectionHeader";
+import { siteConfig } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 const audiences = [
@@ -196,13 +196,15 @@ const WhoWeServe = () => {
                         ))}
                       </ul>
                     </div>
-                    <Link
-                      to="/contact"
+                    <a
+                      href={siteConfig.consultationHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="group mt-auto inline-flex min-h-10 items-center gap-2 self-start border-b border-indigo-200 pb-1 pt-6 text-sm font-semibold text-indigo-700 transition-colors hover:border-indigo-600 hover:text-indigo-800"
                     >
                       Discuss your project
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </Link>
+                    </a>
                   </div>
                 </>
               ) : (
@@ -217,13 +219,15 @@ const WhoWeServe = () => {
                     <p className="mt-4 text-base leading-relaxed text-zinc-600">
                       {item.description}
                     </p>
-                    <Link
-                      to="/contact"
+                    <a
+                      href={siteConfig.consultationHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="group mt-auto inline-flex min-h-10 items-center gap-2 self-start border-b border-indigo-200 pb-1 pt-6 text-sm font-semibold text-indigo-700 transition-colors hover:border-indigo-600 hover:text-indigo-800"
                     >
                       Discuss your project
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </Link>
+                    </a>
                   </div>
                   <div className="border-t border-zinc-200 bg-slate-50 p-5 sm:p-8 md:border-l md:border-t-0">
                     <p className="mb-4 text-sm font-semibold text-zinc-900">

@@ -75,10 +75,10 @@ const Hero = () => {
                 size="lg"
                 className="btn-book min-h-12 w-full rounded-lg px-5 text-sm font-semibold shadow-md shadow-indigo-600/15 transition-transform hover:-translate-y-0.5 sm:w-auto"
               >
-                <Link to="/contact" className="gap-2.5">
+                <a href={siteConfig.consultationHref} target="_blank" rel="noopener noreferrer" className="gap-2.5">
                   <CalendarDays className="h-4 w-4" aria-hidden="true" />
                   <span>Book a Consultation</span>
-                </Link>
+                </a>
               </Button>
               <Button
                 asChild

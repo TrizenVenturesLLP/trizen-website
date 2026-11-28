@@ -16,11 +16,8 @@ import {
   SectionTitle,
 } from "@/components/page";
 import { getIndustryBySlug, getAllIndustries } from "@/content/industries";
-import { getRelatedCaseStudies } from "@/content/caseStudies";
-import {
-  engagementTimeline,
-  industryRelatedCases,
-} from "@/content/marketingExtras";
+import { getCaseStudiesBySector } from "@/content/caseStudies";
+import { engagementTimeline } from "@/content/marketingExtras";
 
 const navItems = [
   { id: "challenge", label: "Challenge" },
@@ -38,9 +35,7 @@ const IndustryDetail = () => {
     return <NotFound />;
   }
 
-  const related = getRelatedCaseStudies(industryRelatedCases[industry.slug], {
-    limit: 2,
-  });
+  const related = getCaseStudiesBySector(industry.title).slice(0, 2);
   const otherIndustries = getAllIndustries()
     .filter((item) => item.slug !== industry.slug)
     .slice(0, 3);
@@ -48,9 +43,9 @@ const IndustryDetail = () => {
   return (
     <>
       <PageMeta
-        title={industry.title}
+        title={industry.metaTitle}
         path={`/industries/${industry.slug}`}
-        description={industry.description}
+        description={industry.metaDescription}
       />
 
       <PageHero
@@ -64,23 +59,35 @@ const IndustryDetail = () => {
 
       <PageSection id="challenge" tone="muted" animate={false}>
         <FadeIn>
-          <ProsePanel title="The enterprise challenge">{industry.challenge}</ProsePanel>
+          <ProsePanel title={`Challenges in ${industry.title}`}>
+            {industry.challenge}
+          </ProsePanel>
         </FadeIn>
       </PageSection>
 
       <PageSection id="approach" animate={false}>
         <FadeIn>
-          <SectionTitle>Trizen&apos;s approach</SectionTitle>
+          <SectionTitle>How we support {industry.title}</SectionTitle>
           <p className="text-lg text-zinc-600 leading-relaxed mb-10 max-w-3xl">
             {industry.approach}
           </p>
         </FadeIn>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <FadeIn delay={0.06}>
-            <CheckList panel title="Pain points we address" items={industry.painPoints} stagger />
+            <CheckList
+              panel
+              title={`${industry.title} challenges we address`}
+              items={industry.painPoints}
+              stagger
+            />
           </FadeIn>
           <FadeIn delay={0.1}>
-            <CheckList panel title="AI solutions" items={industry.solutions} stagger />
+            <CheckList
+              panel
+              title={`${industry.title} AI use cases`}
+              items={industry.solutions}
+              stagger
+            />
           </FadeIn>
         </div>
       </PageSection>
@@ -96,7 +103,11 @@ const IndustryDetail = () => {
 
       <PageSection id="capabilities" animate={false}>
         <FadeIn>
-          <CapabilityGrid title="Core capabilities" items={industry.capabilities} stagger />
+          <CapabilityGrid
+            title={`Core capabilities for ${industry.title}`}
+            items={industry.capabilities}
+            stagger
+          />
         </FadeIn>
 
         {otherIndustries.length > 0 ? (

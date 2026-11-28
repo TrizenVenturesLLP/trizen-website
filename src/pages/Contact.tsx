@@ -16,7 +16,6 @@ import { primaryServiceAreas } from "@/content/services";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
-const CALENDLY_URL = "https://calendly.com/projects-trizen/consultation";
 const CONTACT_FORM_EMAIL = siteConfig.email;
 
 const scheduleHighlights = [
@@ -167,7 +166,7 @@ const Contact = () => {
                 </div>
 
                 <BookButton
-                  href={CALENDLY_URL}
+                  href={siteConfig.consultationHref}
                   label="Book a time on Calendly"
                   className="mt-auto w-full min-h-12 pl-6 pr-2"
                 />
