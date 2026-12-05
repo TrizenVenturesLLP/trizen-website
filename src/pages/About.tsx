@@ -235,7 +235,8 @@ const About = () => {
   return (
     <>
       <PageMeta
-        title="About"
+        title="About Trizen | Technology Solutions Partner"
+        titleSuffix=""
         path="/about"
         description={`${siteConfig.name} is a technology solutions and AI-led digital transformation partner for startups, SMEs, and established businesses.`}
       />

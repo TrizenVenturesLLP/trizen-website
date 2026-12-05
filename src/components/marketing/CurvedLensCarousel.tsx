@@ -63,7 +63,7 @@ void main() {
   vec2 uv = vUv - 0.5;
   if (uAspect > cardAspect) uv.x *= cardAspect / uAspect;
   else uv.y *= uAspect / cardAspect;
-  uv = uv / 1.12 + 0.5;
+  uv += 0.5;
   uv.x += uShift;
   float ca = (0.0012 + 0.0045 * vX * vX) * (1.0 + abs(uVel) * 1.2);
   vec3 c = vec3(
@@ -73,7 +73,7 @@ void main() {
   );
   c = mix(vec3(0.11, 0.11, 0.12), c, uReady);
   c *= 1.0 - 0.42 * min(1.0, vX * vX);
-  float d = box((vUv - 0.5) * uSize, uSize * 0.5, 14.0);
+  float d = box((vUv - 0.5) * uSize, uSize * 0.5, 0.0);
   c += smoothstep(-5.0, 0.0, d) * 0.1;
   c += 0.07 * smoothstep(0.55, 1.0, vUv.y) * (1.0 - abs(vX));
   float alpha = (1.0 - smoothstep(-0.75, 0.75, d)) * uIntro;
@@ -98,8 +98,22 @@ const springStep = (
 const restFor = (position: number, velocity: number, max: number) =>
   Math.round(position + clamp(velocity * 0.18, -max, max));
 
-const cardSize = (width: number, height: number): [number, number] => {
+const cardSize = (
+  width: number,
+  height: number,
+  slideCount: number,
+  twoRows: boolean
+): [number, number] => {
   const isMobile = width < 768;
+  if (!isMobile && !twoRows) {
+    const fitWidth =
+      slideCount <= 3
+        ? (width * 0.98) / (slideCount + 0.14 * Math.max(0, slideCount - 1))
+        : width * 0.48;
+    const cardWidth = Math.min(fitWidth, height * 0.94);
+    const cardHeight = cardWidth * 0.56;
+    return [Math.round(cardWidth), Math.round(cardHeight)];
+  }
   const cardWidth = Math.min(width * (isMobile ? 0.47 : 0.3), height * 0.52);
   const cardHeight = isMobile ? height * 0.4 : cardWidth * 0.56;
   return [Math.round(cardWidth), Math.round(cardHeight)];
@@ -149,7 +163,24 @@ const CurvedLensCarousel = ({
   const [index, setIndex] = useState(0);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
   const [shown, setShown] = useState(false);
-  const pairCount = Math.ceil(slides.length / 2);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const updateMobile = () => setIsMobile(mediaQuery.matches);
+    updateMobile();
+    mediaQuery.addEventListener("change", updateMobile);
+    return () => mediaQuery.removeEventListener("change", updateMobile);
+  }, []);
+
+  const pairCount = isMobile
+    ? Math.ceil(slides.length / 2)
+    : slides.length <= 10
+      ? slides.length
+      : Math.ceil(slides.length / 2);
+  const twoRowsDesktop = !isMobile && slides.length > 10;
 
   onSelectRef.current = onSelect;
 
@@ -316,7 +347,12 @@ const CurvedLensCarousel = ({
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
-      [cardWidth, cardHeight] = cardSize(width, height);
+      [cardWidth, cardHeight] = cardSize(
+        width,
+        height,
+        slides.length,
+        twoRowsDesktop
+      );
       gap = cardWidth * (width < 768 ? 0.04 : 0.14);
       root.style.setProperty("--clc-card-width", `${cardWidth}px`);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -325,20 +361,30 @@ const CurvedLensCarousel = ({
 
     const getLayout = () => {
       const singleRow = width < 768;
+      const desktopSingleRow = !singleRow && slides.length <= 10;
       return {
         singleRow,
-        rowOffset: singleRow ? 0 : cardHeight * 0.68 + 12,
+        desktopSingleRow,
+        rowOffset: singleRow || desktopSingleRow ? 0 : cardHeight * 0.68 + 12,
         columnOffset: singleRow ? (cardWidth + gap) * 0.5 : 0,
-        step: singleRow ? cardWidth * 2 + gap * 2 : cardWidth + gap,
+        step: singleRow
+          ? cardWidth * 2 + gap * 2
+          : desktopSingleRow
+            ? cardWidth + gap * 0.35
+            : cardWidth + gap,
         firstCardX: singleRow
           ? 0
-          : -width * 0.5 + cardWidth * 0.5 + 24,
+          : desktopSingleRow
+            ? slides.length <= 3
+              ? (-((slides.length - 1) * (cardWidth + gap * 0.35))) / 2
+              : 0
+            : -width * 0.5 + cardWidth * 0.5 + 24,
       };
     };
 
     const draw = () => {
       const bend = 0.28;
-      const { singleRow, rowOffset, columnOffset, step, firstCardX } =
+      const { singleRow, desktopSingleRow, rowOffset, columnOffset, step, firstCardX } =
         getLayout();
       const lift = width < 768 ? 0.2 : 0.1;
       gl.clearColor(0, 0, 0, 0);
@@ -361,8 +407,10 @@ const CurvedLensCarousel = ({
         const pairDistance = pairIndex - position;
         const groupX = firstCardX + pairDistance * step;
         if (Math.abs(groupX) > width * 0.5 + step * 1.5) {
-          for (let row = 0; row < 2; row += 1) {
-            const label = labelRefs.current[pairIndex * 2 + row];
+          const visibleRows = desktopSingleRow ? 1 : 2;
+          for (let row = 0; row < visibleRows; row += 1) {
+            const slideIndex = desktopSingleRow ? pairIndex : pairIndex * 2 + row;
+            const label = labelRefs.current[slideIndex];
             if (label) label.style.visibility = "hidden";
           }
           continue;
@@ -372,8 +420,9 @@ const CurvedLensCarousel = ({
           Math.min(1, (intro - Math.abs(pairDistance) * 0.12) / 0.6)
         );
         const easedIntro = 1 - Math.pow(1 - introForSlide, 3);
-        for (let row = 0; row < 2; row += 1) {
-          const slideIndex = pairIndex * 2 + row;
+        const visibleRows = desktopSingleRow ? 1 : 2;
+        for (let row = 0; row < visibleRows; row += 1) {
+          const slideIndex = desktopSingleRow ? pairIndex : pairIndex * 2 + row;
           if (slideIndex >= slides.length) continue;
 
           const x =
@@ -464,6 +513,11 @@ const CurvedLensCarousel = ({
     const wheelTarget = wheelTargetRef?.current ?? root;
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || slides.length < 2) return;
+      const rootRect = root.getBoundingClientRect();
+      const viewportCenterY = window.innerHeight / 2;
+      if (viewportCenterY < rootRect.top || viewportCenterY > rootRect.bottom) {
+        return;
+      }
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1;
       const delta = event.deltaY * unit;
       if (delta === 0) return;
@@ -524,12 +578,14 @@ const CurvedLensCarousel = ({
           getLayout();
         const bend = 0.28;
         const lift = width < 768 ? 0.2 : 0.1;
+        const desktopSingleRow = width >= 768 && slides.length <= 10;
 
         for (let pairIndex = 0; pairIndex < pairCount; pairIndex += 1) {
           const groupX = firstCardX + (pairIndex - position) * step;
 
-          for (let row = 0; row < 2; row += 1) {
-            const slideIndex = pairIndex * 2 + row;
+          const visibleRows = desktopSingleRow ? 1 : 2;
+          for (let row = 0; row < visibleRows; row += 1) {
+            const slideIndex = desktopSingleRow ? pairIndex : pairIndex * 2 + row;
             if (slideIndex >= slides.length) continue;
             const x =
               groupX +

@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import FadeIn from "@/components/marketing/FadeIn";
 import SectionHeader from "@/components/marketing/SectionHeader";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import { siteConfig } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -43,6 +44,24 @@ const audiences = [
     ],
   },
 ] as const;
+
+const audienceImages: Record<
+  (typeof audiences)[number]["id"],
+  { src: string; alt: string }
+> = {
+  startups: {
+    src: "/startup-team.png",
+    alt: "A startup team collaborating around a laptop",
+  },
+  smes: {
+    src: "/sme-business.png",
+    alt: "A small business owner working at a laptop",
+  },
+  "established-businesses": {
+    src: "/established-business.png",
+    alt: "An established business owner standing in front of business growth graphics",
+  },
+};
 
 const WhoWeServe = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -140,96 +159,29 @@ const WhoWeServe = () => {
                 selected ? "grid" : "hidden"
               )}
             >
-              {item.id === "startups" ||
-              item.id === "smes" ||
-              item.id === "established-businesses" ? (
-                <>
-                  <div className="relative aspect-[3/2] overflow-hidden bg-slate-50 md:aspect-auto">
-                    <img
-                      src={
-                        item.id === "startups"
-                          ? "/startup-team.png"
-                          : item.id === "smes"
-                            ? "/sme-business.png"
-                            : "/established-business.png"
-                      }
-                      alt={
-                        item.id === "startups"
-                          ? "A startup team collaborating around a laptop"
-                          : item.id === "smes"
-                            ? "A small business owner working at a laptop"
-                            : "An established business owner standing in front of business growth graphics"
-                      }
-                      width={1152}
-                      height={768}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 h-full w-full object-contain p-4 sm:p-6"
-                    />
-                  </div>
-                  <div className="flex flex-col p-5 sm:p-8">
-                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-indigo-700">
-                      {item.label}
-                    </p>
-                    <h3 className="text-2xl font-semibold leading-tight tracking-[-0.03em] text-zinc-900 sm:text-3xl">
-                      {item.heading}
-                    </h3>
-                    <p className="mt-4 text-base leading-relaxed text-zinc-600">
-                      {item.description}
-                    </p>
-                    <div className="mt-6">
-                      <p className="mb-4 text-sm font-semibold text-zinc-900">
-                        Typical priorities
-                      </p>
-                      <ul className="space-y-3">
-                        {item.priorities.map((priority) => (
-                          <li
-                            key={priority}
-                            className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-700"
-                          >
-                            <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600"
-                              aria-hidden
-                            />
-                            {priority}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <a
-                      href={siteConfig.consultationHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group mt-auto inline-flex min-h-10 items-center gap-2 self-start border-b border-indigo-200 pb-1 pt-6 text-sm font-semibold text-indigo-700 transition-colors hover:border-indigo-600 hover:text-indigo-800"
-                    >
-                      Discuss your project
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </a>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="flex flex-col p-5 sm:p-8">
-                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-indigo-700">
-                      {item.label}
-                    </p>
-                    <h3 className="text-2xl font-semibold leading-tight tracking-[-0.03em] text-zinc-900 sm:text-3xl">
-                      {item.heading}
-                    </h3>
-                    <p className="mt-4 text-base leading-relaxed text-zinc-600">
-                      {item.description}
-                    </p>
-                    <a
-                      href={siteConfig.consultationHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group mt-auto inline-flex min-h-10 items-center gap-2 self-start border-b border-indigo-200 pb-1 pt-6 text-sm font-semibold text-indigo-700 transition-colors hover:border-indigo-600 hover:text-indigo-800"
-                    >
-                      Discuss your project
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </a>
-                  </div>
-                  <div className="border-t border-zinc-200 bg-slate-50 p-5 sm:p-8 md:border-l md:border-t-0">
+              <>
+                <div className="relative aspect-[3/2] overflow-hidden bg-slate-50 md:aspect-auto">
+                  <OptimizedImage
+                    src={audienceImages[item.id].src}
+                    alt={audienceImages[item.id].alt}
+                    width={1152}
+                    height={768}
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="absolute inset-0 h-full w-full object-contain p-4 sm:p-6"
+                  />
+                </div>
+                <div className="flex flex-col p-5 sm:p-8">
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-indigo-700">
+                    {item.label}
+                  </p>
+                  <h3 className="text-2xl font-semibold leading-tight tracking-[-0.03em] text-zinc-900 sm:text-3xl">
+                    {item.heading}
+                  </h3>
+                  <p className="mt-4 text-base leading-relaxed text-zinc-600">
+                    {item.description}
+                  </p>
+                  <div className="mt-6">
                     <p className="mb-4 text-sm font-semibold text-zinc-900">
                       Typical priorities
                     </p>
@@ -248,8 +200,17 @@ const WhoWeServe = () => {
                       ))}
                     </ul>
                   </div>
-                </>
-              )}
+                  <a
+                    href={siteConfig.consultationHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group mt-auto inline-flex min-h-10 items-center gap-2 self-start border-b border-indigo-200 pb-1 pt-6 text-sm font-semibold text-indigo-700 transition-colors hover:border-indigo-600 hover:text-indigo-800"
+                  >
+                    Discuss your project
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </>
             </div>
           );
         })}

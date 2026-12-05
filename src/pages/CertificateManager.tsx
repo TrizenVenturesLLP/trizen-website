@@ -16,6 +16,7 @@ import {
   isSupabaseConfigured,
   dataUrlToBlob,
 } from '@/lib/certificateStorage';
+import PageMeta from '@/components/marketing/PageMeta';
 
 const CertificateManager = () => {
   const { id } = useParams<{ id: string }>();
@@ -98,6 +99,14 @@ const CertificateManager = () => {
   };
 
   return (
+    <>
+    <PageMeta
+      title="Certificate Manager"
+      titleSuffix=""
+      path="/certificate-manager"
+      description="Administrative certificate management utility."
+      noIndex
+    />
     <div className="bg-gray-50">
         <div className="container mx-auto py-12 px-4">
           <div className="max-w-6xl mx-auto space-y-8">
@@ -285,6 +294,7 @@ const CertificateManager = () => {
           </div>
         </div>
     </div>
+    </>
   );
 };
 

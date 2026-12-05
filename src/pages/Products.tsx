@@ -12,7 +12,7 @@ const Products = () => {
   return (
     <>
       <PageMeta
-        title="Products"
+        title="Software Products | TrizenHR, TrizenDialog & Community"
         path="/products"
         description="Ready-to-use products from Trizen: attendance and payroll, WhatsApp messaging, and a founders community."
       />

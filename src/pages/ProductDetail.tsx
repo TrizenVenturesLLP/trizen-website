@@ -5,6 +5,7 @@ import NotFound from "@/pages/NotFound";
 import CTABanner from "@/components/marketing/CTABanner";
 import CardMedia from "@/components/marketing/CardMedia";
 import PageMeta from "@/components/marketing/PageMeta";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import JsonLd from "@/components/marketing/JsonLd";
 import FadeIn from "@/components/marketing/FadeIn";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,12 @@ const ProductDetail = () => {
   }
 
   const objectPosition = product.coverPosition ?? "top";
+  const coverDimensions =
+    product.slug === "trizen-hr"
+      ? { width: 1024, height: 743 }
+      : product.slug === "trizen-dialog"
+        ? { width: 2560, height: 1358 }
+        : { width: 1024, height: 417 };
 
   return (
     <>
@@ -40,6 +47,7 @@ const ProductDetail = () => {
         title={product.name}
         path={`/products/${product.slug}`}
         description={product.oneLineValueProp}
+        image={product.coverImage}
       />
       {communityEventLd ? (
         <JsonLd id="community-event" data={communityEventLd} />
@@ -70,21 +78,26 @@ const ProductDetail = () => {
           <FadeIn>
             <div className="relative overflow-hidden rounded-2xl md:rounded-3xl border border-white/80 shadow-2xl shadow-zinc-900/10 ring-1 ring-zinc-200/70">
               <div className="absolute inset-0" aria-hidden>
-                <img
+                <OptimizedImage
                   src={product.coverImage}
                   alt=""
+                  width={coverDimensions.width}
+                  height={coverDimensions.height}
                   className="h-full w-full scale-110 object-cover blur-3xl opacity-40 max-md:blur-2xl"
                   style={{ objectPosition }}
+                  sizes="100vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-white/55 via-white/70 to-white/90" />
               </div>
-              <img
+              <OptimizedImage
                 src={product.coverImage}
                 alt={`${product.name} product preview`}
+                width={coverDimensions.width}
+                height={coverDimensions.height}
                 className="relative block h-auto w-full max-h-[min(56vh,560px)] object-cover"
                 style={{ objectPosition }}
                 loading="eager"
-                decoding="async"
+                sizes="(max-width: 768px) 100vw, 80vw"
               />
               <FadeIn delay={0.12} className="absolute top-4 right-4 md:top-6 md:right-6 flex flex-col items-end gap-2">
                 <span className="rounded-2xl border border-emerald-200/80 bg-emerald-50/95 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium text-emerald-800 shadow-sm backdrop-blur-md">

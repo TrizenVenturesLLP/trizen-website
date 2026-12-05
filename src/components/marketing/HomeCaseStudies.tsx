@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import CurvedLensCarousel from "@/components/marketing/CurvedLensCarousel";
+import { getWebpImageSource } from "@/lib/optimizedImages";
 import { homeCaseStudyProjects } from "@/content/homeCaseStudies";
 import type { HomeCaseStudyCategory } from "@/content/homeCaseStudies";
 import "./HomeCaseStudies.css";
@@ -10,9 +11,10 @@ const filters: ("All" | HomeCaseStudyCategory)[] = [
   "All",
   "Healthcare",
   "E-commerce",
-  "Real estate",
-  "AI",
   "Education",
+  "Workforce Ops",
+  "WhatsApp Ops",
+  "Community",
 ];
 
 const HomeCaseStudies = () => {
@@ -32,7 +34,7 @@ const HomeCaseStudies = () => {
     () =>
       visibleProjects.map((project) => ({
         title: project.title,
-        image: project.image,
+        image: getWebpImageSource(project.image),
         alt: `${project.title} project preview`,
       })),
     [visibleProjects]
@@ -104,7 +106,11 @@ const HomeCaseStudies = () => {
 
         <div className="case-studies__count-row">
           <span>{visibleProjects.length} projects</span>
-          <span className="case-studies__desktop-hint">Scroll to explore pairs</span>
+          <span className="case-studies__desktop-hint">
+            {visibleProjects.length > 10
+              ? "Scroll to explore pairs"
+              : "Scroll to explore projects"}
+          </span>
           <span className="case-studies__mobile-hint">Swipe to explore pairs</span>
         </div>
       </div>

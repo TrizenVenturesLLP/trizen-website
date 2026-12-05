@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
+import { Routes, Route, Navigate, useParams } from "react-router-dom";
 import SiteLayout from "./layouts/SiteLayout";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
@@ -20,6 +20,7 @@ const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const Industries = lazy(() => import("./pages/Industries"));
 const IndustryDetail = lazy(() => import("./pages/IndustryDetail"));
 const CaseStudyDetail = lazy(() => import("./pages/CaseStudyDetail"));
+const InsightArticle = lazy(() => import("./pages/InsightArticle"));
 const CertificateVerify = lazy(() => import("./pages/CertificateVerify"));
 
 const enableCertAdmin = import.meta.env.VITE_ENABLE_CERT_ADMIN === "true";
@@ -51,10 +52,9 @@ const PageFallback = () => (
 const App = () => (
   <TooltipProvider delayDuration={300}>
     <Toaster />
-    <BrowserRouter>
-      <SiteLayout>
-        <Suspense fallback={<PageFallback />}>
-          <Routes>
+    <SiteLayout>
+      <Suspense fallback={<PageFallback />}>
+        <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
@@ -73,6 +73,7 @@ const App = () => (
             <Route path="/industries" element={<Industries />} />
             <Route path="/industries/:slug" element={<IndustryDetail />} />
             <Route path="/insights" element={<Insights />} />
+            <Route path="/insights/:slug" element={<InsightArticle />} />
             <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
             <Route path="/about" element={<About />} />
@@ -114,10 +115,9 @@ const App = () => (
             <Route path="/products/trizen-labs" element={<Navigate replace to="/products/trizen-community" />} />
 
             <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </SiteLayout>
-    </BrowserRouter>
+        </Routes>
+      </Suspense>
+    </SiteLayout>
   </TooltipProvider>
 );
 

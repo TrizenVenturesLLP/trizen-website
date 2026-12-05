@@ -3,6 +3,5 @@ Allow: /
 
 # Internal / legacy — not for indexing
 Disallow: /certificate-manager
-Disallow: /certificate-test
 
 Sitemap: https://trizenventures.com/sitemap.xml

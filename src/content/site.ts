@@ -1,4 +1,3 @@
-import { getAllCaseStudies } from "@/content/caseStudies";
 import { getAllIndustries } from "@/content/industries";
 import { getAllProducts } from "@/content/products";
 import { primaryServiceAreas } from "@/content/services";
@@ -65,7 +64,7 @@ export const siteConfig = {
   linkedInHref: "https://www.linkedin.com/company/trizenventures/",
   xHref: "https://x.com/TrizenVenture",
   facebookHref: "https://www.facebook.com/trizenventures/",
-  instagramHref: "https://www.instagram.com/trizenventures",
+  instagramHref: "https://www.instagram.com/trizenindia/",
   email: "contact@trizenventures.com",
   gstin: "36AAVFT8738P1ZT",
   /** Display + tel: link (E.164 without spaces) */
@@ -74,12 +73,21 @@ export const siteConfig = {
   websiteHref: "https://trizenventures.com",
   websiteLabel: "trizenventures.com",
   registeredOffice: {
-    label: "Registered Office",
+    label: "Registered Address",
     lines: [
-      "86/1/134, Anjaiah Nagar Lane number 3,",
-      "Gachibowli Miyapur Road,",
-      "Hyderabad, Telangana, 500032, India",
+      "Trizen Ventures LLP",
+      "Vayaputranagara area, Gajuwaka,",
+      "Visakhapatnam, Andhra Pradesh 530011",
     ],
+  },
+  operationalAddress: {
+    label: "Operational Address",
+    lines: [
+      "Second Floor, Vipra's Elite,",
+      "Street No. 1, Patrika Nagar, HITEC City,",
+      "Hyderabad, Telangana 500072",
+    ],
+    mapsHref: "https://maps.app.goo.gl/HoGRSK1nYxM2DzEz8",
   },
 } as const;
 
@@ -170,11 +178,6 @@ export const footerColumns: FooterColumn[] = [
         label: product.name,
         href: `/products/${product.slug}`,
       })),
-      { label: "Case Studies", href: "/case-studies" },
-      ...getAllCaseStudies().map((study) => ({
-        label: study.title,
-        href: `/case-studies/${study.slug}`,
-      })),
       { label: "Insights", href: "/insights" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
@@ -196,7 +199,6 @@ export const footerNavigationColumns: FooterColumn[] = [
     links: [
       { label: "Services", href: "/services" },
       { label: "Products", href: "/products" },
-      { label: "Case Studies", href: "/case-studies" },
       { label: "Insights", href: "/insights" },
     ],
   },

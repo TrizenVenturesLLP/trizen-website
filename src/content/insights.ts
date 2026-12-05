@@ -1,3 +1,5 @@
+import { getAllInsightArticles } from "@/content/insightArticles";
+
 export interface InsightPost {
   /** Stable id for keys / future CMS */
   id: string;
@@ -74,5 +76,10 @@ export function getInsightPostById(id: string): InsightPost | undefined {
 }
 
 export function getInsightCategories(): string[] {
-  return [...new Set(getAllInsightPosts().map((post) => post.category))];
+  return [
+    ...new Set([
+      ...getAllInsightPosts().map((post) => post.category),
+      ...getAllInsightArticles().map((article) => article.category),
+    ]),
+  ];
 }

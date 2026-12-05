@@ -7,7 +7,17 @@ import CardMedia from "@/components/marketing/CardMedia";
 import { cardVariants } from "@/lib/variants";
 import { cn } from "@/lib/utils";
 
-const verticals = [
+interface SupportingVertical {
+  name: string;
+  category: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+  action: string;
+}
+
+const verticals: SupportingVertical[] = [
   {
     name: "Trizen Marketing",
     category: "Brand & growth",
@@ -86,23 +96,11 @@ const OtherVerticals = () => (
                   {vertical.description}
                 </p>
                 <span className="mt-auto inline-flex items-center border-t border-zinc-100 pt-3 text-xs font-semibold text-zinc-700 sm:text-sm">
-                  {"action" in vertical ? (
-                    <>
-                      {vertical.action}
-                      <ArrowUpRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </>
-                  ) : (
-                    <span className="text-zinc-500">
-                      {vertical.status}
-                      <span
-                        aria-hidden="true"
-                        className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-zinc-400"
-                      />
-                    </span>
-                  )}
+                  {vertical.action}
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </span>
               </div>
             </>
@@ -110,29 +108,18 @@ const OtherVerticals = () => (
 
           return (
             <FadeIn key={vertical.name} delay={index * 0.06} className="h-full">
-              {"href" in vertical ? (
-                <a
-                  href={vertical.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    cardVariants({ layout: "product" }),
-                    "h-full shadow-sm transition-shadow hover:shadow-lg hover:shadow-indigo-500/10",
-                    linkedCardClassName
-                  )}
-                >
-                  {content}
-                </a>
-              ) : (
-                <article
-                  className={cn(
-                    cardVariants({ layout: "product" }),
-                    "h-full shadow-sm"
-                  )}
-                >
-                  {content}
-                </article>
-              )}
+              <a
+                href={vertical.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  cardVariants({ layout: "product" }),
+                  "h-full shadow-sm transition-shadow hover:shadow-lg hover:shadow-indigo-500/10",
+                  linkedCardClassName
+                )}
+              >
+                {content}
+              </a>
             </FadeIn>
           );
         })}

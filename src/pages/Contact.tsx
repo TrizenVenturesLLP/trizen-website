@@ -72,7 +72,8 @@ const Contact = () => {
   return (
     <>
       <PageMeta
-        title="Contact"
+        title="Contact Trizen | Book a Technology Consultation"
+        titleSuffix=""
         path="/contact"
         description="Book a consultation with Trizen. Schedule a call or send a project brief and we'll respond with next steps."
       />

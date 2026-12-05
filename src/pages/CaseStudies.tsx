@@ -25,7 +25,7 @@ const CaseStudies = () => {
 
   return (
     <ListingPage
-      title="Case Studies"
+      title="Technology Case Studies & Business Outcomes"
       path="/case-studies"
       description="Enterprise AI engagements framed as challenge, solution, technology stack, business impact, and KPIs."
       eyebrow="Case Studies"

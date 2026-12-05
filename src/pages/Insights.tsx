@@ -1,11 +1,22 @@
 import { useMemo, useState } from "react";
 import FadeIn from "@/components/marketing/FadeIn";
 import { ContentCard, ListingPage } from "@/components/page";
+import { getAllInsightArticles } from "@/content/insightArticles";
 import { getAllInsightPosts, getInsightCategories } from "@/content/insights";
 import { cn } from "@/lib/utils";
 
 const Insights = () => {
-  const posts = getAllInsightPosts();
+  const posts = [
+    ...getAllInsightPosts(),
+    ...getAllInsightArticles().map((article) => ({
+      id: article.slug,
+      category: article.category,
+      title: article.title,
+      excerpt: article.description,
+      href: `/insights/${article.slug}`,
+      type: "Research note" as const,
+    })),
+  ];
   const categories = useMemo(() => getInsightCategories(), []);
   const [active, setActive] = useState("All");
 
@@ -14,7 +25,7 @@ const Insights = () => {
 
   return (
     <ListingPage
-      title="Insights"
+      title="Technology Insights & Resources"
       path="/insights"
       description="Practical perspectives from Trizen Technologies on AI, software development, automation, data analytics, product engineering, and technology consulting."
       eyebrow="Insights"
@@ -65,7 +76,7 @@ const Insights = () => {
               eyebrow={post.category}
               title={post.title}
               description={post.excerpt}
-              cta="Explore service"
+              cta={post.type === "Research note" ? "Read guide" : "Explore service"}
             />
           </FadeIn>
         ))}

@@ -29,3 +29,4 @@
 # Renamed product slugs
 /products/trizen-certify /products/trizen-hr         301
 /products/trizen-labs    /products/trizen-community  301
+/*                        /404.html 404

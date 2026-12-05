@@ -9,6 +9,7 @@ interface SectionHeaderProps {
   className?: string;
   /** Kept for API compat - site is light-only */
   tone?: "dark" | "light";
+  headingLevel?: 1 | 2;
 }
 
 const SectionHeader = ({
@@ -18,7 +19,9 @@ const SectionHeader = ({
   titleId,
   align = "left",
   className,
+  headingLevel = 2,
 }: SectionHeaderProps) => {
+  const HeadingTag = headingLevel === 1 ? "h1" : "h2";
   return (
     <div
       className={cn(
@@ -32,12 +35,12 @@ const SectionHeader = ({
           {eyebrow}
         </p>
       ) : null}
-      <h2
+      <HeadingTag
         id={titleId}
         className="mb-3 text-[26px] font-semibold tracking-[-0.035em] text-zinc-900 md:text-[34px]"
       >
         {title}
-      </h2>
+      </HeadingTag>
       {description && (
         <p className="text-base leading-[1.55] text-zinc-600">{description}</p>
       )}

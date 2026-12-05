@@ -85,7 +85,7 @@
   aspect-ratio: 16 / 9;
   max-width: none;
   transform: translate(-50%, -50%);
-  border-radius: 12px;
+  border-radius: 0;
   object-fit: cover;
 }
 

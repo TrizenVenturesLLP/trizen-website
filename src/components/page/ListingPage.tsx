@@ -78,6 +78,7 @@ const ListingPage = ({
               eyebrow={eyebrow}
               title={heading}
               description={intro}
+              headingLevel={1}
             />
           </FadeIn>
         </div>

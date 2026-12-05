@@ -53,6 +53,7 @@ const CaseStudyDetail = () => {
         title={study.title}
         path={`/case-studies/${study.slug}`}
         description={study.description}
+        image={`/case-studies/${study.slug}.png`}
       />
 
       <PageHero

@@ -54,7 +54,7 @@ const Services = () => {
   return (
     <>
       <PageMeta
-        title="Services"
+        title="Technology Services | AI, Software & Automation"
         path="/services"
         description="Technology solutions across AI, custom software development, business process automation, data intelligence, product engineering, and technology consulting."
       />

@@ -4,6 +4,7 @@ import BlueprintDiagram, {
   type BlueprintType,
   type BlueprintTheme,
 } from "@/components/marketing/BlueprintDiagram";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
 interface CardMediaProps {
   children?: ReactNode;
@@ -69,7 +70,7 @@ const CardMedia = ({
       )}
     >
       {image ? (
-        <img
+        <OptimizedImage
           src={image}
           alt={imageAlt}
           className={cn(
@@ -77,8 +78,8 @@ const CardMedia = ({
             imageFit === "contain" ? "object-contain" : "object-cover"
           )}
           style={{ objectPosition: imagePosition }}
+          sizes="(max-width: 768px) 100vw, 50vw"
           loading="lazy"
-          decoding="async"
         />
       ) : (
         <>

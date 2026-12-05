@@ -6,6 +6,7 @@ import { toast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { resolveCertificate } from '@/lib/certificateStorage';
+import PageMeta from '@/components/marketing/PageMeta';
 
 const CertificateVerify = () => {
   const { id } = useParams<{ id: string }>();
@@ -70,6 +71,14 @@ const CertificateVerify = () => {
   }, [id]);
 
   return (
+    <>
+    <PageMeta
+      title="Certificate Verification"
+      titleSuffix=""
+      path={`/verify/${id ?? ""}`}
+      description="Certificate verification utility."
+      noIndex
+    />
     <div className="bg-white">
         <div className="container mx-auto py-12 px-4">
           <h1 className="text-3xl font-bold text-center mb-8">Certificate Verification</h1>
@@ -156,6 +165,7 @@ const CertificateVerify = () => {
           </div>
         </div>
     </div>
+    </>
   );
 };
 

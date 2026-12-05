@@ -19,7 +19,7 @@ const Industries = () => {
 
   return (
     <ListingPage
-      title="Industries"
+      title="Industry AI Solutions"
       path="/industries"
       description="Sector expertise where operational AI compounds, across healthcare, financial services, and more."
       eyebrow="Industries"

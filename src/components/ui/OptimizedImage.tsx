@@ -1,4 +1,6 @@
-import { ImgHTMLAttributes, forwardRef } from "react";
+import { forwardRef } from "react";
+import type { ImgHTMLAttributes } from "react";
+import { getWebpSrcSet } from "@/lib/optimizedImages";
 import { cn } from "@/lib/utils";
 
 export interface OptimizedImageProps extends ImgHTMLAttributes<HTMLImageElement> {
@@ -9,8 +11,7 @@ export interface OptimizedImageProps extends ImgHTMLAttributes<HTMLImageElement>
 }
 
 /**
- * Reusable image primitive: dimensions, lazy-load, async decode.
- * Prefer WebP/AVIF sources at the asset layer when available.
+ * Reusable image primitive: responsive WebP sources, dimensions, and async decode.
  */
 const OptimizedImage = forwardRef<HTMLImageElement, OptimizedImageProps>(
   (
@@ -21,23 +22,37 @@ const OptimizedImage = forwardRef<HTMLImageElement, OptimizedImageProps>(
       loading,
       decoding = "async",
       fetchPriority,
+      sizes,
+      src,
+      width,
       ...props
     },
     ref
   ) => {
     const resolvedPriority = fetchPriority ?? (priority ? "high" : "auto");
     const fetchPriorityProps = { fetchpriority: resolvedPriority };
+    const sourceSet = typeof src === "string" ? getWebpSrcSet(src) : undefined;
+    const imageSizes =
+      sizes ?? (typeof width === "number" ? `${width}px` : "100vw");
 
     return (
-      <img
-        ref={ref}
-        alt={alt}
-        className={cn(className)}
-        loading={loading ?? (priority ? "eager" : "lazy")}
-        decoding={decoding}
-        {...props}
-        {...fetchPriorityProps}
-      />
+      <picture style={{ display: "contents" }}>
+        {sourceSet ? (
+          <source type="image/webp" srcSet={sourceSet} sizes={imageSizes} />
+        ) : null}
+        <img
+          ref={ref}
+          src={src}
+          width={width}
+          alt={alt}
+          className={cn(className)}
+          loading={loading ?? (priority ? "eager" : "lazy")}
+          decoding={decoding}
+          sizes={imageSizes}
+          {...props}
+          {...fetchPriorityProps}
+        />
+      </picture>
     );
   }
 );

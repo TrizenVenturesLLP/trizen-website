@@ -13,7 +13,22 @@ interface PageMetaProps {
   /** Path only, e.g. "/services" ,  used for canonical + og:url */
   path?: string;
   noIndex?: boolean;
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  ogType?: "website" | "article";
 }
+
+const socialImageDimensions: Record<string, [number, number]> = {
+  "/generated/seo/og-default.jpg": [1200, 630],
+  "/products/trizen-hr-v2.jpg": [1024, 743],
+  "/products/trizen-dialog-v3.jpg": [2560, 1358],
+  "/products/trizen-community.jpg": [1024, 417],
+  "/case-studies/extrahand.png": [1350, 634],
+  "/case-studies/drstethos.png": [1350, 629],
+  "/case-studies/normiloans.png": [1348, 634],
+};
 
 function upsertMeta(
   attr: "name" | "property",
@@ -72,6 +87,11 @@ const PageMeta = ({
   description,
   path,
   noIndex,
+  image,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  ogType = "website",
 }: PageMetaProps) => {
   useEffect(() => {
     const fullTitle = titleSuffix ? `${title} | ${titleSuffix}` : title;
@@ -81,16 +101,25 @@ const PageMeta = ({
     const cleanups: Array<() => void> = [];
     const desc = description ?? siteConfig.description;
     const url = path ? `${SITE_URL}${path}` : SITE_URL;
+    const socialImage = image ?? "/generated/seo/og-default.jpg";
+    const [defaultImageWidth, defaultImageHeight] =
+      socialImageDimensions[socialImage] ?? [1713, 393];
 
     cleanups.push(upsertMeta("name", "description", desc));
     cleanups.push(upsertMeta("property", "og:title", fullTitle));
     cleanups.push(upsertMeta("property", "og:description", desc));
-    cleanups.push(upsertMeta("property", "og:type", "website"));
+    cleanups.push(upsertMeta("property", "og:type", ogType));
     cleanups.push(upsertMeta("property", "og:url", url));
     cleanups.push(upsertMeta("property", "og:site_name", siteConfig.name));
     cleanups.push(upsertMeta("name", "twitter:card", "summary_large_image"));
     cleanups.push(upsertMeta("name", "twitter:title", fullTitle));
     cleanups.push(upsertMeta("name", "twitter:description", desc));
+    cleanups.push(upsertMeta("property", "og:image", `${SITE_URL}${socialImage}`));
+    cleanups.push(upsertMeta("property", "og:image:width", String(imageWidth ?? defaultImageWidth)));
+    cleanups.push(upsertMeta("property", "og:image:height", String(imageHeight ?? defaultImageHeight)));
+    cleanups.push(upsertMeta("property", "og:image:alt", imageAlt ?? title));
+    cleanups.push(upsertMeta("name", "twitter:image", `${SITE_URL}${socialImage}`));
+    cleanups.push(upsertMeta("name", "twitter:image:alt", imageAlt ?? title));
     cleanups.push(upsertLink("canonical", url));
 
     if (noIndex) {
@@ -101,7 +130,7 @@ const PageMeta = ({
       document.title = previousTitle;
       cleanups.forEach((fn) => fn());
     };
-  }, [title, titleSuffix, description, path, noIndex]);
+  }, [title, titleSuffix, description, path, noIndex, image, imageAlt, imageWidth, imageHeight, ogType]);
 
   return null;
 };

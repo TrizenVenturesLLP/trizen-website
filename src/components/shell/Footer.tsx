@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import {
+  ArrowUpRight,
   Briefcase,
   Facebook,
   Instagram,
@@ -67,7 +68,8 @@ const socialIcon = (id: SocialNetwork, className = "h-4 w-4") => {
 };
 
 const Footer = () => {
-  const office = siteConfig.registeredOffice;
+  const registeredOffice = siteConfig.registeredOffice;
+  const operationalAddress = siteConfig.operationalAddress;
   const footerLinks = footerColumns.flatMap((column) => column.links);
 
   return (
@@ -146,23 +148,46 @@ const Footer = () => {
         </FadeIn>
 
         <section
-          aria-label="Registered office and contact information"
-          className="grid grid-cols-1 gap-4 border-b border-zinc-200 py-3 sm:grid-cols-2"
+          aria-label="Operational and registered address information"
+          className="grid grid-cols-1 gap-4 border-b border-zinc-200 py-3 sm:grid-cols-2 lg:grid-cols-3"
         >
           <div className="text-sm leading-6 text-zinc-600">
-            <h2 className="mb-1 font-semibold text-zinc-900">{office.label}</h2>
+            <h2 className="mb-1 font-semibold text-zinc-900">{operationalAddress.label}</h2>
+            <a
+              href={operationalAddress.mapsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-sm underline decoration-dotted underline-offset-4 transition-colors hover:text-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600"
+            >
+              <address className="not-italic">
+                {operationalAddress.lines.map((line, index) => (
+                  <span key={line} className="block">
+                    {line}
+                    {index === operationalAddress.lines.length - 1 ? (
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="ml-1 inline-block h-3.5 w-3.5 align-middle"
+                      />
+                    ) : null}
+                  </span>
+                ))}
+              </address>
+            </a>
+            <p className="mt-1">
+              GSTIN: {siteConfig.gstin}
+            </p>
+          </div>
+          <div className="text-sm leading-6 text-zinc-600">
+            <h2 className="mb-1 font-semibold text-zinc-900">{registeredOffice.label}</h2>
             <address className="not-italic">
-              {office.lines.map((line) => (
+              {registeredOffice.lines.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </address>
-            <p className="mt-1">
-              GSTIN: {siteConfig.gstin}
-            </p>
           </div>
-          <div className="text-sm leading-6 text-zinc-600 sm:text-right">
+          <div className="text-sm leading-6 text-zinc-600 lg:text-right">
             <h2 className="mb-1 font-semibold text-zinc-900">
               Contact Information
             </h2>
