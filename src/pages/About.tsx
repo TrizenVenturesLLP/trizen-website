@@ -11,6 +11,9 @@ import {
   Eye,
   EyeOff,
   Sparkles,
+  BrainCircuit,
+  Megaphone,
+  MonitorCog,
 } from "lucide-react";
 import CTABanner from "@/components/marketing/CTABanner";
 import PageMeta from "@/components/marketing/PageMeta";
@@ -45,6 +48,33 @@ const values = [
       "We embed with your business and technology leaders, transferring capability rather than creating vendor lock-in.",
   },
 ];
+
+const businessDivisions = [
+  {
+    icon: MonitorCog,
+    title: "Trizen Technologies",
+    description:
+      "IT consulting, custom software development and digital solutions.",
+  },
+  {
+    icon: BrainCircuit,
+    title: "Trizen AI",
+    description:
+      "AI solutions, machine learning and intelligent automation.",
+  },
+  {
+    icon: Megaphone,
+    title: "Trizen Marketing",
+    description:
+      "Digital marketing, SEO, branding and business promotion.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Trizen Academy",
+    description:
+      "Professional training, academic projects, research and mentorship.",
+  },
+] as const;
 
 const culturePrinciples = [
   {
@@ -306,7 +336,50 @@ const About = () => {
         </div>
       </section>
 
-      {/* 3. Our Mission, Vision & Values */}
+      {/* 3. Our Business Divisions */}
+      <section
+        className="border-b border-zinc-200 bg-slate-50 py-12 md:py-16"
+        aria-labelledby="business-divisions-heading"
+      >
+        <div className="container mx-auto max-w-6xl px-4">
+          <FadeIn className="mx-auto mb-8 max-w-3xl text-center">
+            <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-indigo-600">
+              Our Businesses
+            </p>
+            <h2
+              id="business-divisions-heading"
+              className="text-3xl font-semibold tracking-[-0.035em] text-zinc-900 md:text-4xl"
+            >
+              Our Business Divisions
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-zinc-600 md:text-lg">
+              These specialised divisions operate under Trizen Ventures to deliver
+              focused expertise across technology, AI, marketing and education.
+            </p>
+          </FadeIn>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {businessDivisions.map((division, index) => (
+              <FadeIn
+                key={division.title}
+                delay={index * 0.06}
+                className="card-sheen glass-panel-light card-lift-light rounded-2xl p-6"
+              >
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
+                  <division.icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+                </div>
+                <h3 className="mb-2 text-lg font-semibold text-zinc-900">
+                  {division.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-zinc-600">
+                  {division.description}
+                </p>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Our Mission, Vision & Values */}
       <section
         className="border-b border-zinc-200 bg-slate-50 py-14 md:py-20"
         aria-labelledby="mission-heading"

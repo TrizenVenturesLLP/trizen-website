@@ -58,13 +58,13 @@ const linkedCardClassName =
 const OtherVerticals = () => (
   <section
     className="border-b border-zinc-200 bg-slate-50 py-[72px] text-zinc-900 lg:py-28"
-    aria-label="Supporting verticals"
+    aria-label="Our Business Divisions"
   >
     <div className="container mx-auto px-4">
       <FadeIn className="mb-8 max-w-4xl md:mb-10">
         <SectionHeader
-          title="Supporting verticals"
-          description="Explore the initiatives that extend Trizen beyond technology services."
+          title="Our Business Divisions"
+          description="Trizen Ventures operates through specialised business divisions, each focused on delivering solutions in a specific domain."
           className="max-w-4xl"
         />
       </FadeIn>

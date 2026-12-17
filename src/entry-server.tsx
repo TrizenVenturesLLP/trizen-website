@@ -147,8 +147,8 @@ export function getSeoForRoute(path: string) {
 
   const pages: Record<string, { title: string; description: string }> = {
     "/": {
-      title: "Trizen | Technology Solutions & AI-led Digital Transformation",
-      description: `${siteConfig.heroHeadline} ${siteConfig.description}`,
+      title: "Trizen Ventures | AI, Software Development & Automation",
+      description: "Trizen Ventures delivers AI solutions, AI-powered automation, custom software development and digital marketing services to businesses across industries.",
     },
     "/services": {
       title: "Technology Services | AI, Software & Automation | Trizen",

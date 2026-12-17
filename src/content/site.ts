@@ -54,7 +54,7 @@ export const siteConfig = {
     "We advise, design, build, integrate, and improve AI, software, automation, and data solutions around real business needs.",
   /** Home hero supporting copy */
   heroSupporting:
-    "We help startups, SMEs, and established businesses plan, build, and scale AI, software, automation, and data solutions.",
+    "Trizen Ventures is a technology and business solutions company delivering AI solutions, AI-powered automation, custom software development, data intelligence, and technology consulting services to clients across industries.",
   /** Home hero H1 */
   heroHeadline: "Technology solutions for AI-led transformation.",
   contactHref: "/contact",
@@ -67,13 +67,15 @@ export const siteConfig = {
   instagramHref: "https://www.instagram.com/trizenindia/",
   email: "contact@trizenventures.com",
   gstin: "36AAVFT8738P1ZT",
-  /** Display + tel: link (E.164 without spaces) */
-  phoneDisplay: "8247422730",
-  phoneTel: "+918247422730",
+  /** Display + tel: links (E.164 without spaces) */
+  phoneNumbers: [
+    { display: "8639648822", tel: "+918639648822" },
+    { display: "9063605916", tel: "+919063605916" },
+  ],
   websiteHref: "https://trizenventures.com",
   websiteLabel: "trizenventures.com",
   registeredOffice: {
-    label: "Registered Address",
+    label: "Registered Office",
     lines: [
       "Trizen Ventures LLP",
       "Vayaputranagara area, Gajuwaka,",
@@ -81,7 +83,7 @@ export const siteConfig = {
     ],
   },
   operationalAddress: {
-    label: "Operational Address",
+    label: "Office Address",
     lines: [
       "Second Floor, Vipra's Elite,",
       "Street No. 1, Patrika Nagar, HITEC City,",
@@ -188,6 +190,13 @@ export const footerColumns: FooterColumn[] = [
 /** Compact footer navigation links shown above the registered office. */
 export const footerNavigationColumns: FooterColumn[] = [
   {
+    title: "Services",
+    links: primaryServiceAreas.map((area) => ({
+      label: area.title,
+      href: `/services/${area.slug}`,
+    })),
+  },
+  {
     title: "Industries",
     links: getAllIndustries().map((industry) => ({
       label: industry.title,
@@ -195,19 +204,16 @@ export const footerNavigationColumns: FooterColumn[] = [
     })),
   },
   {
-    title: "What we help with",
+    title: "Products & Resources",
     links: [
-      { label: "Services", href: "/services" },
       { label: "Products", href: "/products" },
+      ...getAllProducts().slice(0, 3).map((product) => ({
+        label: product.name,
+        href: `/products/${product.slug}`,
+      })),
+      { label: "Case Studies", href: "/case-studies" },
       { label: "Insights", href: "/insights" },
     ],
-  },
-  {
-    title: "Services",
-    links: primaryServiceAreas.map((area) => ({
-      label: area.title,
-      href: `/services/${area.slug}`,
-    })),
   },
   {
     title: "Company",

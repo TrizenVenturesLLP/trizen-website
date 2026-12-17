@@ -28,10 +28,10 @@ const Index = () => {
   return (
     <>
       <PageMeta
-        title="Trizen | Technology Solutions & AI-led Digital Transformation"
+        title="Trizen Ventures | AI, Software Development & Automation"
         titleSuffix=""
         path="/"
-        description={`${siteConfig.heroHeadline}. ${siteConfig.tagline} ${siteConfig.description}`}
+        description="Trizen Ventures delivers AI solutions, AI-powered automation, custom software development and digital marketing services to businesses across industries."
       />
       <Hero />
       <HomeCapabilities />

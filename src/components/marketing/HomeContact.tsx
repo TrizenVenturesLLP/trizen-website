@@ -77,12 +77,15 @@ const HomeContact = () => {
               >
                 {siteConfig.email}
               </a>
-              <a
-                href={`tel:${siteConfig.phoneTel}`}
-                className="min-h-8 w-fit underline decoration-white/30 underline-offset-4 hover:text-white"
-              >
-                {siteConfig.phoneDisplay}
-              </a>
+              {siteConfig.phoneNumbers.map((phone) => (
+                <a
+                  key={phone.tel}
+                  href={`tel:${phone.tel}`}
+                  className="min-h-8 w-fit underline decoration-white/30 underline-offset-4 hover:text-white"
+                >
+                  {phone.display}
+                </a>
+              ))}
             </div>
             <Button
               asChild
