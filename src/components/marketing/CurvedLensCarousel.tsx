@@ -330,14 +330,18 @@ const CurvedLensCarousel = ({
     let lastFrame = 0;
     let wheelAt = 0;
     let currentIndex = 0;
-    let visible = true;
+    let visible = false;
     let dragging = false;
+    let pointerInteraction = false;
     let dragStartX = 0;
     let dragStartPosition = 0;
     let lastPointerX = 0;
     let lastPointerTime = 0;
     let flickVelocity = 0;
     let pointerId = -1;
+    let hoverPaused = false;
+    let focusPaused = false;
+    let autoplayTimer = 0;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -505,9 +509,35 @@ const CurvedLensCarousel = ({
       if (!raf && visible && !disposed) raf = requestAnimationFrame(frame);
     }
 
+    function clearAutoplay() {
+      window.clearTimeout(autoplayTimer);
+      autoplayTimer = 0;
+    }
+
+    function scheduleAutoplay() {
+      clearAutoplay();
+      if (
+        pairCount < 2 ||
+        !visible ||
+        dragging ||
+        hoverPaused ||
+        focusPaused
+      ) {
+        return;
+      }
+
+      autoplayTimer = window.setTimeout(() => {
+        autoplayTimer = 0;
+        target = target >= pairCount - 1 ? 0 : target + 1;
+        kick();
+        scheduleAutoplay();
+      }, 3000);
+    }
+
     moveRef.current = (direction) => {
       target = clamp(target + direction, 0, pairCount - 1);
       kick();
+      scheduleAutoplay();
     };
 
     const wheelTarget = wheelTargetRef?.current ?? root;
@@ -534,10 +564,14 @@ const CurvedLensCarousel = ({
       target = clamp(target + delta / 120, 0, pairCount - 1);
       wheelAt = performance.now();
       kick();
+      scheduleAutoplay();
     };
 
     const onDown = (event: PointerEvent) => {
       if (event.button !== 0) return;
+      clearAutoplay();
+      pointerInteraction = true;
+      focusPaused = false;
       dragging = true;
       pointerId = event.pointerId;
       dragStartX = lastPointerX = event.clientX;
@@ -569,7 +603,9 @@ const CurvedLensCarousel = ({
     const onUp = (event: PointerEvent, cancelled = false) => {
       if (!dragging || event.pointerId !== pointerId) return;
       dragging = false;
+      pointerInteraction = false;
       pointerId = -1;
+      scheduleAutoplay();
       if (!cancelled && Math.abs(event.clientX - dragStartX) < 6) {
         const rect = canvas.getBoundingClientRect();
         const pointerX = event.clientX - rect.left - width * 0.5;
@@ -616,6 +652,29 @@ const CurvedLensCarousel = ({
     };
     const onCancel = (event: PointerEvent) => onUp(event, true);
 
+    const onMouseEnter = () => {
+      hoverPaused = true;
+      clearAutoplay();
+    };
+
+    const onMouseLeave = () => {
+      hoverPaused = false;
+      scheduleAutoplay();
+    };
+
+    const onFocus = () => {
+      if (pointerInteraction) return;
+      focusPaused = true;
+      clearAutoplay();
+    };
+
+    const onBlur = (event: FocusEvent) => {
+      if (!root.contains(event.relatedTarget as Node | null)) {
+        focusPaused = false;
+        scheduleAutoplay();
+      }
+    };
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.target !== root) return;
       if (event.key === "ArrowRight" || event.key === "ArrowDown") {
@@ -641,6 +700,9 @@ const CurvedLensCarousel = ({
       if (visible) {
         setShown(true);
         kick();
+        scheduleAutoplay();
+      } else {
+        clearAutoplay();
       }
     });
 
@@ -648,6 +710,10 @@ const CurvedLensCarousel = ({
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerup", onUp);
     canvas.addEventListener("pointercancel", onCancel);
+    root.addEventListener("mouseenter", onMouseEnter);
+    root.addEventListener("mouseleave", onMouseLeave);
+    root.addEventListener("focus", onFocus);
+    root.addEventListener("blur", onBlur);
     wheelTarget.addEventListener("wheel", onWheel, { passive: false });
     root.addEventListener("keydown", onKeyDown);
     reducedMotion.addEventListener("change", onMotionChange);
@@ -658,12 +724,17 @@ const CurvedLensCarousel = ({
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      clearAutoplay();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);
       canvas.removeEventListener("pointercancel", onCancel);
+      root.removeEventListener("mouseenter", onMouseEnter);
+      root.removeEventListener("mouseleave", onMouseLeave);
+      root.removeEventListener("focus", onFocus);
+      root.removeEventListener("blur", onBlur);
       wheelTarget.removeEventListener("wheel", onWheel);
       root.removeEventListener("keydown", onKeyDown);
       reducedMotion.removeEventListener("change", onMotionChange);
@@ -674,7 +745,7 @@ const CurvedLensCarousel = ({
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     };
-  }, [pairCount, slides, wheelTargetRef]);
+  }, [pairCount, slides, twoRowsDesktop, wheelTargetRef]);
 
   const slide = slides[index * 2] ?? slides[0];
   if (!slide) return null;

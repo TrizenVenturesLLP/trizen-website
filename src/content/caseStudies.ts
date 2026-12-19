@@ -2,6 +2,8 @@ export interface CaseStudy {
   slug: string;
   sector: string;
   title: string;
+  metaTitle?: string;
+  metaDescription?: string;
   headline: string;
   description: string;
   challenge: string;
@@ -20,11 +22,20 @@ export interface CaseStudy {
   draft?: boolean;
 }
 
+export const caseStudiesIndexSeo = {
+  title: "Software Development & AI Case Studies",
+  description:
+    "Explore Trizen Ventures' case studies showcasing custom software development, AI solutions, automation, and digital platforms across diverse industries.",
+};
+
 export const caseStudies: CaseStudy[] = [
   {
     slug: "extrahand",
     sector: "E-commerce",
     title: "ExtraHand — home services and daily essentials",
+    metaTitle: "ExtraHand – Home Services Marketplace Case Study",
+    metaDescription:
+      "Explore how Trizen developed ExtraHand, a digital marketplace connecting customers with service professionals for home services and daily needs.",
     headline: "One platform for home services, hourly help, and everyday essentials",
     description:
       "A live consumer platform that brings home services, hourly assistance, and daily-essentials shopping into one connected experience.",
@@ -54,6 +65,9 @@ export const caseStudies: CaseStudy[] = [
     slug: "drstethos",
     sector: "Healthcare",
     title: "DrStethos — verified doctor and hospital hiring",
+    metaTitle: "DrStethos – Healthcare Recruitment Case Study",
+    metaDescription:
+      "Discover how Trizen developed DrStethos, a healthcare recruitment platform connecting verified doctors with trusted hospitals for jobs and staffing needs.",
     headline: "Healthcare hiring across jobs, shifts, interviews, and staffing",
     description:
       "A healthcare hiring platform designed to connect verified doctors with trusted hospitals.",
@@ -83,6 +97,9 @@ export const caseStudies: CaseStudy[] = [
     slug: "normiloans",
     sector: "Education",
     title: "Normiloans — education loan lifecycle platform",
+    metaTitle: "Normiloans – Education Lending Case Study",
+    metaDescription:
+      "Explore how Trizen developed Normiloans, a digital education lending platform designed to simplify access to education financing for students.",
     headline: "From education-loan lead capture to disbursement",
     description:
       "A B2C and B2B education-lending platform that connects students, channel partners, banks, and NBFCs.",
@@ -105,6 +122,70 @@ export const caseStudies: CaseStudy[] = [
       "Unified student, lender, partner, and operations information",
       "Added document, sanction, disbursement, and joining workflows",
       "Included pipeline and commission visibility for operating teams",
+    ],
+    featured: true,
+  },
+  {
+    slug: "rentomate",
+    sector: "Community",
+    title: "Rentomate - rental matching platform",
+    metaTitle: "Rentomate – Rental Matching Case Study",
+    metaDescription:
+      "Discover how Trizen developed Rentomate, a rental matching platform that simplifies PG, shared accommodation, and flat discovery based on user preferences.",
+    headline: "Find PGs, shared flats, and rental homes with less guesswork",
+    description:
+      "A location-aware rental discovery platform that helps people match with suitable PGs, shared flats, and entire homes.",
+    challenge:
+      "People searching for rentals often navigate disconnected listings, unclear locations, and property details that do not match their preferences.",
+    solution:
+      "Rentomate combines preference-based matching, location and distance visibility, budget filters, move-in requirements, and property listings in a guided rental search experience.",
+    outcome: "A focused rental-matching experience",
+    outcomeDetail: "PGs, shared flats, and entire flats",
+    businessImpact:
+      "Makes rental discovery easier for renters while organizing listings around location, budget, move-in needs, and shared-flat preferences.",
+    metrics: [
+      { value: "Location", label: "Area and distance-aware search" },
+      { value: "PG + flat", label: "Matching property formats" },
+      { value: "Budget", label: "Preference-led rental discovery" },
+    ],
+    technologyStack: ["Web platform", "Rental listings", "Location matching", "Preference filters", "Property discovery"],
+    approach: [
+      "Mapped renter preferences across budget, location, and property type",
+      "Organized listings for PGs, shared flats, and entire flats",
+      "Added location, distance, and move-in context to property discovery",
+      "Designed a guided matching journey around the renter's requirements",
+    ],
+    featured: true,
+  },
+  {
+    slug: "happymomentsindia",
+    sector: "Community",
+    title: "HappyMomentsIndia - event vendor discovery",
+    metaTitle: "HappyMomentsIndia – Event Marketplace Case Study",
+    metaDescription:
+      "Explore how Trizen developed HappyMomentsIndia, an event vendor marketplace featuring text and voice input, smart matching, and vendor discovery.",
+    headline: "Find the right event vendors for the budget and vision",
+    description:
+      "An event planning and vendor discovery platform for finding trusted professionals across categories and celebration needs.",
+    challenge:
+      "People planning events often need to compare many vendors, budgets, services, availability, and reviews across disconnected channels.",
+    solution:
+      "HappyMomentsIndia combines conversational, voice, and text requirements with smart matching to help customers discover event vendors suited to their occasion and budget.",
+    outcome: "A guided event-vendor marketplace",
+    outcomeDetail: "Event tools, vendor discovery, and trusted reviews",
+    businessImpact:
+      "Simplifies vendor discovery for customers and gives event professionals a focused route to new, relevant enquiries.",
+    metrics: [
+      { value: "Voice + text", label: "Natural requirement capture" },
+      { value: "Smart match", label: "Budget and vision-led discovery" },
+      { value: "Vendors", label: "Category-based event marketplace" },
+    ],
+    technologyStack: ["Web platform", "Vendor marketplace", "Smart matching", "Voice input", "Reviews"],
+    approach: [
+      "Organized event categories and vendor services",
+      "Designed voice, text, and guided requirement flows",
+      "Matched customer budgets and vision with relevant vendors",
+      "Presented vendor trust signals and event planning tools",
     ],
     featured: true,
   },

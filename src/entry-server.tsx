@@ -23,7 +23,7 @@ import NotFound from "@/pages/NotFound";
 import { getAllServices, primaryServiceAreas } from "@/content/services";
 import { getAllProducts } from "@/content/products";
 import { getAllIndustries } from "@/content/industries";
-import { getAllCaseStudies } from "@/content/caseStudies";
+import { caseStudiesIndexSeo, getAllCaseStudies } from "@/content/caseStudies";
 import { getAllInsightArticles, getInsightArticleBySlug } from "@/content/insightArticles";
 import { siteConfig } from "@/content/site";
 
@@ -109,10 +109,12 @@ export function getSeoForRoute(path: string) {
   const study = getAllCaseStudies().find((item) => `/case-studies/${item.slug}` === cleanPath);
   if (study) {
     return {
-      title: `${study.title} | Trizen`,
-      description: study.description,
+      title: `${study.metaTitle ?? study.title} | Trizen`,
+      description: study.metaDescription ?? study.description,
       path: cleanPath,
       image: `/case-studies/${study.slug}.png`,
+      imageAlt: `Screenshot of the ${study.title} website`,
+      ogType: "article",
     };
   }
 
@@ -163,8 +165,8 @@ export function getSeoForRoute(path: string) {
       description: "Explore operational AI and workflow solutions for healthcare, logistics, real estate, financial services, and related industries.",
     },
     "/case-studies": {
-      title: "Technology Case Studies & Business Outcomes | Trizen",
-      description: "Review Trizen AI, automation, software, and data engagement challenges, solutions, technology stacks, and measurable outcomes.",
+      title: `${caseStudiesIndexSeo.title} | Trizen`,
+      description: caseStudiesIndexSeo.description,
     },
     "/insights": {
       title: "Technology Insights & Resources | Trizen",

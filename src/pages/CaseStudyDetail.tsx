@@ -50,10 +50,12 @@ const CaseStudyDetail = () => {
   return (
     <>
       <PageMeta
-        title={study.title}
-        path={`/case-studies/${study.slug}`}
-        description={study.description}
+        title={study.metaTitle ?? study.title}
+        path={`/case-studies/${study.slug}/`}
+        description={study.metaDescription ?? study.description}
         image={`/case-studies/${study.slug}.png`}
+        imageAlt={`Screenshot of the ${study.title} website`}
+        ogType="article"
       />
 
       <PageHero
@@ -154,7 +156,7 @@ const CaseStudyDetail = () => {
         </div>
         <div id="approach" className="scroll-mt-28">
           <FadeIn delay={0.18}>
-            <SectionTitle as="h3" eyebrow className="text-zinc-500 mb-4">
+            <SectionTitle as="h2" eyebrow className="text-zinc-500 mb-4">
               Approach
             </SectionTitle>
             <CheckList items={study.approach} stagger />

@@ -48,4 +48,22 @@ export const homeCaseStudyProjects: HomeCaseStudyProject[] = [
     status: "live",
     external: true,
   },
+  {
+    title: "Rentomate",
+    category: "Community",
+    industry: "Rental matching",
+    outcome: "A location-aware platform for finding PGs, shared flats, and rental homes.",
+    image: "/case-studies/rentomate.png",
+    url: "/case-studies/rentomate",
+    status: "coming-soon",
+  },
+  {
+    title: "HappyMomentsIndia",
+    category: "Community",
+    industry: "Events and celebrations",
+    outcome: "A smarter way to discover and match event vendors for every celebration.",
+    image: "/case-studies/happymomentsindia.png",
+    url: "/case-studies/happymomentsindia",
+    status: "coming-soon",
+  },
 ];

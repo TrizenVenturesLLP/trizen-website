@@ -5,7 +5,7 @@ import CardMedia from "@/components/marketing/CardMedia";
 import FadeIn from "@/components/marketing/FadeIn";
 import AnimatedCounter from "@/components/marketing/AnimatedCounter";
 import { ListingPage } from "@/components/page";
-import { getAllCaseStudies } from "@/content/caseStudies";
+import { caseStudiesIndexSeo, getAllCaseStudies } from "@/content/caseStudies";
 import { getAllIndustries } from "@/content/industries";
 import { parseLeadingMetric } from "@/lib/parseMetric";
 import { cn } from "@/lib/utils";
@@ -25,12 +25,12 @@ const CaseStudies = () => {
 
   return (
     <ListingPage
-      title="Technology Case Studies & Business Outcomes"
-      path="/case-studies"
-      description="Enterprise AI engagements framed as challenge, solution, technology stack, business impact, and KPIs."
+      title={caseStudiesIndexSeo.title}
+      path="/case-studies/"
+      description={caseStudiesIndexSeo.description}
       eyebrow="Case Studies"
-      heading="Outcomes that move the operating model"
-      intro="Each engagement is documented as challenge, solution, stack, impact, and KPIs your leadership team can fund."
+      heading="Technology case studies and business outcomes"
+      intro="See how Trizen addresses challenges and delivers technology solutions across healthcare hiring, education lending, home services, rental matching, and event vendor discovery."
       introClassName="pt-20 pb-12 sm:pt-24 md:pt-24 md:pb-16"
       bodyClassName="bg-zinc-50 pt-10 pb-12 md:pt-12 md:pb-16"
       cta={{

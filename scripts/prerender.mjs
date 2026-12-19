@@ -12,6 +12,15 @@ const cleanBaseHead = baseIndex
   .replace(/<meta\s[^>]*property="og:[^"]+"[^>]*\/?>/gis, "")
   .replace(/<link\s[^>]*rel="canonical"[^>]*\/?>/gis, "");
 
+const canonicalUrl = (route) => {
+  const cleanRoute = route === "/" ? "/" : route.replace(/\/+$/, "");
+  const canonicalPath =
+    cleanRoute === "/case-studies" || cleanRoute.startsWith("/case-studies/")
+      ? `${cleanRoute}/`
+      : cleanRoute;
+  return `https://trizenventures.com${canonicalPath}`;
+};
+
 const socialImageDimensions = {
   "/generated/seo/og-default.jpg": [1200, 630],
   "/products/trizen-hr-v2.jpg": [1024, 743],
@@ -20,6 +29,8 @@ const socialImageDimensions = {
   "/case-studies/extrahand.png": [1350, 634],
   "/case-studies/drstethos.png": [1350, 629],
   "/case-studies/normiloans.png": [1348, 634],
+  "/case-studies/rentomate.png": [1841, 908],
+  "/case-studies/happymomentsindia.png": [1883, 914],
 };
 
 const vite = await createServer({
@@ -63,8 +74,9 @@ try {
   };
 
   const buildHead = (seo, route) => {
-    const url = `https://trizenventures.com${route === "/" ? "/" : route}`;
+    const url = canonicalUrl(route);
     const image = `https://trizenventures.com${seo.image}`;
+    const imageAlt = escapeHtml(seo.imageAlt ?? seo.title);
     const [imageWidth, imageHeight] =
       socialImageDimensions[seo.image] ?? [1713, 393];
     const title = escapeHtml(seo.title);
@@ -98,7 +110,7 @@ try {
           "@type": "ListItem",
           position: index + 2,
           name: index === segments.length - 1 ? seo.title.replace(/\s*\|\s*Trizen.*$/i, "") : segment,
-          item: `https://trizenventures.com${itemPath}`,
+          item: canonicalUrl(itemPath),
         };
       }),
     ];
@@ -117,14 +129,14 @@ try {
     <meta property="og:description" content="${description}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:image" content="${image}" />
-    <meta property="og:image:alt" content="${title}" />
+    <meta property="og:image:alt" content="${imageAlt}" />
     <meta property="og:image:width" content="${imageWidth}" />
     <meta property="og:image:height" content="${imageHeight}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />
     <meta name="twitter:image" content="${image}" />
-    <meta name="twitter:image:alt" content="${title}" />
+    <meta name="twitter:image:alt" content="${imageAlt}" />
     <script type="application/ld+json">${JSON.stringify(organization)}</script>
     <script type="application/ld+json">${JSON.stringify(website)}</script>
     <script type="application/ld+json">${JSON.stringify(webpage)}</script>
@@ -146,7 +158,7 @@ try {
   const sitemapUrls = [
     "  <url><loc>https://trizenventures.com/</loc></url>",
     ...sitemapRoutes.map(
-      (route) => `  <url><loc>https://trizenventures.com${route}</loc></url>`
+      (route) => `  <url><loc>${canonicalUrl(route)}</loc></url>`
     ),
   ].join("\n");
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`;

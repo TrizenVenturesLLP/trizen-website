@@ -28,6 +28,8 @@ const socialImageDimensions: Record<string, [number, number]> = {
   "/case-studies/extrahand.png": [1350, 634],
   "/case-studies/drstethos.png": [1350, 629],
   "/case-studies/normiloans.png": [1348, 634],
+  "/case-studies/rentomate.png": [1841, 908],
+  "/case-studies/happymomentsindia.png": [1883, 914],
 };
 
 function upsertMeta(
