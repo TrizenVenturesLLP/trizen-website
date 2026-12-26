@@ -22,15 +22,6 @@ import {
 } from "@/content/caseStudies";
 import { parseLeadingMetric } from "@/lib/parseMetric";
 
-const navItems = [
-  { id: "kpis", label: "KPIs" },
-  { id: "challenge", label: "Challenge" },
-  { id: "solution", label: "Solution" },
-  { id: "impact", label: "Impact" },
-  { id: "stack", label: "Stack" },
-  { id: "approach", label: "Approach" },
-];
-
 const CaseStudyDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const study = slug ? getCaseStudyBySlug(slug) : undefined;
@@ -40,6 +31,16 @@ const CaseStudyDetail = () => {
   }
 
   const outcomeMetric = parseLeadingMetric(study.outcome);
+  const navItems = [
+    { id: "highlights", label: study.metricsLabel ?? "KPIs" },
+    { id: "challenge", label: "Challenge" },
+    { id: "solution", label: "Solution" },
+    ...(study.howItWorks ? [{ id: "how-it-works", label: "How It Works" }] : []),
+    ...(study.aiAutomation ? [{ id: "ai-automation", label: "AI Automation" }] : []),
+    { id: "impact", label: "Impact" },
+    { id: "stack", label: study.slug === "trizen-hr" ? "Technology & Capabilities" : study.technologyStack.length && study.capabilitiesLabel === "Technology Stack" ? "Technology Stack" : study.capabilitiesLabel === "Key Capabilities" ? "Key Capabilities" : "Technology Stack" },
+    { id: "approach", label: "Approach" },
+  ];
   const related = getRelatedCaseStudies(
     getCaseStudiesBySector(study.sector)
       .filter((item) => item.slug !== study.slug)
@@ -53,8 +54,6 @@ const CaseStudyDetail = () => {
         title={study.metaTitle ?? study.title}
         path={`/case-studies/${study.slug}/`}
         description={study.metaDescription ?? study.description}
-        image={`/case-studies/${study.slug}.png`}
-        imageAlt={`Screenshot of the ${study.title} website`}
         ogType="article"
       />
 
@@ -64,7 +63,13 @@ const CaseStudyDetail = () => {
         title={study.title}
         description={study.description}
       >
-        <div className="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50/80 via-white to-sky-50/50 px-5 py-5 sm:px-7 sm:py-6 max-w-xl">
+        <div className="space-y-4 max-w-xl">
+          {study.status ? (
+            <span className="inline-flex rounded-full border border-indigo-200 bg-white px-3 py-1 text-xs font-semibold text-indigo-700">
+              {study.status}
+            </span>
+          ) : null}
+          <div className="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50/80 via-white to-sky-50/50 px-5 py-5 sm:px-7 sm:py-6">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-indigo-600 mb-2">
             Primary outcome
           </p>
@@ -86,16 +91,17 @@ const CaseStudyDetail = () => {
             )}
           </p>
           <p className="mt-2 text-sm text-zinc-600">{study.outcomeDetail}</p>
+          </div>
         </div>
       </PageHero>
 
       <DetailSectionNav items={navItems} />
 
       <PageSection
-        id="kpis"
+        id="highlights"
         tone="muted"
         pad="tight"
-        aria-label="Key performance indicators"
+        aria-label={study.metricsLabel ?? "Key performance indicators"}
         animate={false}
       >
         <MetricTiles metrics={study.metrics} />
@@ -112,10 +118,39 @@ const CaseStudyDetail = () => {
             <ProsePanel title="Solution">{study.solution}</ProsePanel>
           </FadeIn>
         </div>
+        {study.howItWorks ? (
+          <div id="how-it-works" className="scroll-mt-28">
+            <FadeIn delay={0.08}>
+              <ProsePanel title="How It Works">
+                <p className="mb-5">
+                  From employee management to payroll processing — everything connected through one intelligent workforce management platform.
+                </p>
+                <ol className="grid gap-3 sm:grid-cols-2">
+                  {study.howItWorks.map((item) => (
+                    <li key={item.step} className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+                      <span className="mb-2 block font-mono text-xs text-indigo-600">{item.step}</span>
+                      <span className="text-base text-zinc-700">{item.title}</span>
+                    </li>
+                  ))}
+                </ol>
+              </ProsePanel>
+            </FadeIn>
+          </div>
+        ) : null}
+        {study.aiAutomation ? (
+          <div id="ai-automation" className="scroll-mt-28">
+            <FadeIn delay={0.1}>
+              <ProsePanel title="AI-Powered HR Automation">
+                <p className="font-semibold text-zinc-900 mb-2">{study.aiAutomation.headline}</p>
+                <p className="mb-5">{study.aiAutomation.description}</p>
+                <CheckList items={study.aiAutomation.items} stagger />
+              </ProsePanel>
+            </FadeIn>
+          </div>
+        ) : null}
         <div id="impact" className="scroll-mt-28">
           <FadeIn delay={0.1}>
             <ProsePanel title="Business impact">
-              <p className="mb-6">{study.businessImpact}</p>
               <p className="text-3xl font-semibold tracking-[-0.03em] text-zinc-900 mb-1">
                 {outcomeMetric ? (
                   <>
@@ -129,18 +164,35 @@ const CaseStudyDetail = () => {
                   study.outcome
                 )}
               </p>
-              <p className="text-zinc-600 text-base">{study.outcomeDetail}</p>
+              <p className="text-zinc-600 text-base mb-6">{study.outcomeDetail}</p>
+              <p className="mb-4">{study.businessImpact}</p>
+              {study.businessImpactItems ? (
+                <ul className="space-y-2 text-zinc-600">
+                  {study.businessImpactItems.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </ProsePanel>
           </FadeIn>
         </div>
         <div id="stack" className="scroll-mt-28">
           <FadeIn delay={0.14}>
-            <ProsePanel title="Technology stack">
-              <p className="text-sm text-zinc-600 mb-5">
-                Selected for this engagement&apos;s security, latency, and ownership constraints.
-              </p>
+            <ProsePanel title={study.slug === "trizen-hr" ? "Technology & Capabilities" : study.capabilitiesLabel ?? "Technology Stack"}>
+              {study.status === "Proposed solution" ? (
+                <p className="text-sm text-zinc-600 mb-5">
+                  Proposed capabilities for solution planning; these features are not presented as completed outcomes.
+                </p>
+              ) : (
+                <p className="text-sm text-zinc-600 mb-5">
+                  Platforms and capabilities used across this project.
+                </p>
+              )}
               <ul className="flex flex-wrap gap-2">
-                {study.technologyStack.map((tech, index) => (
+                {(study.capabilities ?? study.technologyStack).map((tech, index) => (
                   <FadeIn
                     key={tech}
                     as="li"
@@ -151,6 +203,23 @@ const CaseStudyDetail = () => {
                   </FadeIn>
                 ))}
               </ul>
+              {study.capabilities && study.technologyStack.length > 0 ? (
+                <div className="mt-6 border-t border-zinc-100 pt-5">
+                  <p className="mb-3 text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-400">
+                    Technology Stack
+                  </p>
+                  <ul className="flex flex-wrap gap-2">
+                    {study.technologyStack.map((tech) => (
+                      <li
+                        key={tech}
+                        className="inline-flex rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </ProsePanel>
           </FadeIn>
         </div>
@@ -162,6 +231,30 @@ const CaseStudyDetail = () => {
             <CheckList items={study.approach} stagger />
           </FadeIn>
         </div>
+        {study.businessOutcomes ? (
+          <FadeIn delay={0.2}>
+            <ProsePanel title="Business Outcomes">
+              <p className="mb-5 font-semibold text-zinc-900">{study.businessOutcomes.headline}</p>
+              <dl className="grid gap-4 sm:grid-cols-2">
+                {study.businessOutcomes.items.map((item) => (
+                  <div key={item.title} className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+                    <dt className="font-semibold text-zinc-900">{item.title}</dt>
+                    <dd className="mt-1 text-base text-zinc-600">{item.description}</dd>
+                  </div>
+                ))}
+              </dl>
+            </ProsePanel>
+          </FadeIn>
+        ) : null}
+        {study.recommendedPositioning ? (
+          <FadeIn delay={0.22}>
+            <ProsePanel title="Recommended Website Positioning">
+              <p className="font-semibold text-zinc-900">{study.recommendedPositioning.title}</p>
+              <p className="mt-2 font-semibold text-indigo-700">{study.recommendedPositioning.headline}</p>
+              <p className="mt-2">{study.recommendedPositioning.description}</p>
+            </ProsePanel>
+          </FadeIn>
+        ) : null}
       </PageSection>
 
       {related.length > 0 ? (

@@ -112,8 +112,7 @@ export function getSeoForRoute(path: string) {
       title: `${study.metaTitle ?? study.title} | Trizen`,
       description: study.metaDescription ?? study.description,
       path: cleanPath,
-      image: `/case-studies/${study.slug}.png`,
-      imageAlt: `Screenshot of the ${study.title} website`,
+      image: "/generated/seo/og-default.jpg",
       ogType: "article",
     };
   }

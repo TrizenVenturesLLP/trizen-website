@@ -23,14 +23,15 @@ const canonicalUrl = (route) => {
 
 const socialImageDimensions = {
   "/generated/seo/og-default.jpg": [1200, 630],
-  "/products/trizen-hr-v2.jpg": [1024, 743],
-  "/products/trizen-dialog-v3.jpg": [2560, 1358],
   "/products/trizen-community.jpg": [1024, 417],
   "/case-studies/extrahand.png": [1350, 634],
   "/case-studies/drstethos.png": [1350, 629],
   "/case-studies/normiloans.png": [1348, 634],
   "/case-studies/rentomate.png": [1841, 908],
   "/case-studies/happymomentsindia.png": [1883, 914],
+  "/products/trizen-hr-v2.jpg": [1024, 743],
+  "/products/trizen-dialog-v3.jpg": [2560, 1358],
+  "/products/hero-operations.jpg": [1713, 393],
 };
 
 const vite = await createServer({

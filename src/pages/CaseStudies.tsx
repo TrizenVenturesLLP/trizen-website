@@ -5,17 +5,13 @@ import CardMedia from "@/components/marketing/CardMedia";
 import FadeIn from "@/components/marketing/FadeIn";
 import AnimatedCounter from "@/components/marketing/AnimatedCounter";
 import { ListingPage } from "@/components/page";
-import { caseStudiesIndexSeo, getAllCaseStudies } from "@/content/caseStudies";
-import { getAllIndustries } from "@/content/industries";
+import { caseStudiesIndexSeo, getAllCaseStudies, getSectors } from "@/content/caseStudies";
 import { parseLeadingMetric } from "@/lib/parseMetric";
 import { cn } from "@/lib/utils";
 
 const CaseStudies = () => {
   const published = getAllCaseStudies();
-  const industries = useMemo(
-    () => getAllIndustries().map((industry) => industry.title),
-    []
-  );
+  const sectors = useMemo(() => getSectors(), []);
   const [activeSector, setActiveSector] = useState<string>("All");
 
   const filtered =
@@ -30,7 +26,7 @@ const CaseStudies = () => {
       description={caseStudiesIndexSeo.description}
       eyebrow="Case Studies"
       heading="Technology case studies and business outcomes"
-      intro="See how Trizen addresses challenges and delivers technology solutions across healthcare hiring, education lending, home services, rental matching, and event vendor discovery."
+      intro="Explore completed and proposed Trizen solutions across workforce management, business communication, digital marketing, education, financial services, logistics, real estate, and other industries."
       introClassName="pt-20 pb-12 sm:pt-24 md:pt-24 md:pb-16"
       bodyClassName="bg-zinc-50 pt-10 pb-12 md:pt-12 md:pb-16"
       cta={{
@@ -47,7 +43,7 @@ const CaseStudies = () => {
           role="tablist"
           aria-label="Filter by sector"
         >
-          {["All", ...industries].map((sector) => {
+          {["All", ...sectors].map((sector) => {
             const selected = activeSector === sector;
             return (
               <button
@@ -109,8 +105,8 @@ const CaseStudies = () => {
                         )}
                       </div>
                       <p className="text-sm text-zinc-500 max-w-xs">{study.outcomeDetail}</p>
-                      <dl className="mt-4 grid grid-cols-3 gap-3 w-full max-w-sm">
-                        {study.metrics.slice(0, 3).map((kpi) => (
+                      <dl className="mt-4 grid grid-cols-2 gap-3 w-full max-w-sm sm:grid-cols-3">
+                        {study.metrics.map((kpi) => (
                           <div key={kpi.label} className="text-center">
                             <dt className="sr-only">{kpi.label}</dt>
                             <dd className="text-sm font-semibold text-zinc-900 tabular-nums">
@@ -127,6 +123,11 @@ const CaseStudies = () => {
                 </div>
 
                 <div className="flex flex-col p-5 sm:p-6 lg:col-span-7 lg:p-7">
+                  {study.status ? (
+                    <span className="mb-3 w-fit rounded-full border border-indigo-100 bg-indigo-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-indigo-700">
+                      {study.status}
+                    </span>
+                  ) : null}
                   <h2 className="text-xl md:text-2xl font-semibold tracking-[-0.03em] text-zinc-900 mb-4">
                     {study.title}
                   </h2>
@@ -158,10 +159,10 @@ const CaseStudies = () => {
                     </div>
                     <div className="sm:col-span-2">
                       <dt className="text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-400 mb-2">
-                        Technology stack
+                        {study.capabilitiesLabel ?? "Technology Stack"}
                       </dt>
                       <dd className="flex flex-wrap gap-1.5">
-                        {study.technologyStack.map((tech) => (
+                        {(study.capabilities ?? study.technologyStack).map((tech) => (
                           <span
                             key={tech}
                             className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-700"

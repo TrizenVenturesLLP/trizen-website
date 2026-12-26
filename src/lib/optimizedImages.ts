@@ -14,6 +14,7 @@ const intrinsicImageWidths: Record<string, number> = {
   "/case-studies/normiloans.png": 1348,
   "/case-studies/rentomate.png": 1841,
   "/case-studies/happymomentsindia.png": 1883,
+  "/products/hero-operations.jpg": 1713,
 };
 
 export function getWebpImageSource(src: string): string {
