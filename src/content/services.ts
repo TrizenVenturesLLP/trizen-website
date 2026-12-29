@@ -63,6 +63,197 @@ export const serviceCategoryCopy: Record<ServiceCategory, ServiceCategoryCopy> =
   },
 };
 
+const createCapabilityService = (
+  slug: string,
+  title: string,
+  description: string,
+  capabilities: string[],
+  category: ServiceCategory = "Build"
+): Service => ({
+  slug,
+  title,
+  headline: title,
+  description,
+  category,
+  challenge:
+    "Organizations need solutions aligned with their workflows, systems, and operational requirements.",
+  approach:
+    "We define requirements, design an appropriate solution, and plan implementation, integration, and validation around the stated needs.",
+  benefits: capabilities.slice(0, 3),
+  deliverables: [
+    `${title} requirements and solution design`,
+    "Implementation and integration plan",
+    "Testing and handover documentation",
+  ],
+  capabilities,
+});
+
+const additionalServices: Service[] = [
+  createCapabilityService(
+    "cybersecurity-services",
+    "Cybersecurity",
+    "Security services spanning applications, cloud environments, networks, vulnerability assessment, and penetration testing.",
+    [
+      "Application security",
+      "Cloud security",
+      "Network security",
+      "Vulnerability assessment",
+      "Penetration testing",
+    ]
+  ),
+  createCapabilityService(
+    "blockchain-web3-development",
+    "Blockchain & Web3",
+    "Blockchain development, smart contracts, decentralized applications, and Web3 integrations.",
+    [
+      "Blockchain development",
+      "Smart contract development",
+      "Decentralized applications (DApps)",
+      "Web3 integration",
+    ]
+  ),
+  createCapabilityService(
+    "immersive-technologies",
+    "AR/VR & Immersive Technologies",
+    "Immersive solutions covering augmented, virtual, and mixed reality, 3D applications, and virtual simulations.",
+    [
+      "Augmented reality (AR)",
+      "Virtual reality (VR)",
+      "Mixed reality (MR)",
+      "3D applications",
+      "Virtual simulations",
+    ]
+  ),
+  createCapabilityService(
+    "iot-solutions",
+    "IoT & Smart Technologies",
+    "Connected technology solutions for IoT applications, devices, and industrial environments.",
+    [
+      "IoT application development",
+      "Connected device integrations",
+      "Industrial IoT solutions",
+    ]
+  ),
+  createCapabilityService(
+    "digital-twin-solutions",
+    "Digital Twin Technology",
+    "Digital twin solutions for real-time monitoring and predictive maintenance.",
+    [
+      "Digital twin design and development",
+      "Real-time monitoring",
+      "Predictive maintenance",
+    ]
+  ),
+  createCapabilityService(
+    "robotics-autonomous-solutions",
+    "Robotics & Autonomous Systems",
+    "Intelligent robotics, autonomous systems, and robotic automation solutions.",
+    [
+      "Intelligent robotics",
+      "Autonomous systems",
+      "Robotic automation",
+    ]
+  ),
+  createCapabilityService(
+    "cloud-devops-engineering",
+    "Cloud & DevOps",
+    "Cloud engineering, migration, DevOps practices, CI/CD, and infrastructure management.",
+    [
+      "Cloud engineering and migration",
+      "DevOps and CI/CD",
+      "Infrastructure management",
+    ]
+  ),
+  createCapabilityService(
+    "quality-assurance-services",
+    "Quality Assurance & Testing",
+    "Quality engineering across manual, automation, API, and performance testing.",
+    [
+      "Manual testing",
+      "Automation testing",
+      "API testing",
+      "Performance testing",
+    ]
+  ),
+  createCapabilityService(
+    "enterprise-platforms",
+    "Enterprise Solutions",
+    "CRM, ERP, and business management platforms, including AI-powered capabilities where appropriate.",
+    [
+      "CRM platforms and integrations",
+      "ERP platforms and integrations",
+      "Business management platforms",
+      "AI-powered CRM and ERP",
+    ]
+  ),
+  createCapabilityService(
+    "emerging-technology-research",
+    "Emerging Technologies Research",
+    "Research and innovation exploration for quantum computing and other next-generation technologies. This is a research area, not a production-ready commercial service.",
+    [
+      "Quantum computing research",
+      "Next-generation technology exploration",
+      "Research and innovation assessment",
+    ],
+    "Strategy"
+  ),
+  createCapabilityService(
+    "agentic-ai-as-a-service",
+    "Agentic AI as a Service",
+    "Design and implementation of bounded AI agents that use approved tools and data with evaluation and human oversight.",
+    [
+      "Agentic AI solution design",
+      "Approved tool and data integrations",
+      "Evaluation, oversight, and monitoring",
+    ],
+    "Automation"
+  ),
+  createCapabilityService(
+    "ai-sdr-sales-agents",
+    "AI SDR and Sales Agents",
+    "AI agents to support sales development workflows, with integrations and handoffs designed around team processes.",
+    [
+      "AI sales development workflows",
+      "Lead qualification and routing",
+      "CRM integrations and human handoffs",
+    ],
+    "Automation"
+  ),
+  createCapabilityService(
+    "ai-recruitment-agents",
+    "AI Recruitment Agents",
+    "AI-assisted recruitment workflows for candidate communications, screening support, and recruiter handoffs.",
+    [
+      "Candidate communication workflows",
+      "Recruitment screening support",
+      "Recruiter review and handoffs",
+    ],
+    "Automation"
+  ),
+  createCapabilityService(
+    "ai-document-intelligence",
+    "AI-powered Document Intelligence",
+    "AI-assisted document classification, information extraction, and review workflows.",
+    [
+      "Document classification",
+      "Information extraction",
+      "Review and exception workflows",
+    ],
+    "Intelligence"
+  ),
+  createCapabilityService(
+    "ai-security-governance",
+    "AI Security and Governance",
+    "Security and governance practices for AI systems, including access controls, evaluation, and monitoring.",
+    [
+      "AI security and access controls",
+      "AI governance and evaluation",
+      "Monitoring and oversight",
+    ],
+    "Strategy"
+  ),
+];
+
 export const services: Service[] = [
   {
     slug: "ai-consulting",
@@ -142,6 +333,8 @@ export const services: Service[] = [
     ],
     capabilities: [
       "Enterprise knowledge search design",
+      "Retrieval-augmented generation (RAG)",
+      "RAG and enterprise knowledge AI",
       "Prompt and policy engineering",
       "Testing and quality gates",
     ],
@@ -225,6 +418,7 @@ export const services: Service[] = [
     capabilities: [
       "Tool-calling into enterprise APIs",
       "Identity and access integration",
+      "Agentic AI as a Service",
       "Evaluation and incident response",
     ],
     featured: true,
@@ -280,6 +474,7 @@ export const services: Service[] = [
     capabilities: [
       "Realtime voice pipelines",
       "CRM / ticketing tool use",
+      "AI voice agents",
       "Sentiment and escalation rules",
     ],
   },
@@ -334,6 +529,7 @@ export const services: Service[] = [
     capabilities: [
       "Salesforce / HubSpot automation",
       "Lead scoring and routing",
+      "AI-powered CRM and ERP workflows",
       "Conversation and email assist",
     ],
   },
@@ -553,6 +749,7 @@ export const services: Service[] = [
       "Generative engine optimization (GEO)",
     ],
   },
+  ...additionalServices,
 ];
 
 export interface PrimaryServiceArea {
@@ -581,6 +778,11 @@ export const primaryServiceAreas: PrimaryServiceArea[] = [
       "ai-strategy",
       "generative-ai",
       "ai-agents",
+      "agentic-ai-as-a-service",
+      "ai-sdr-sales-agents",
+      "ai-recruitment-agents",
+      "ai-document-intelligence",
+      "ai-security-governance",
       "multi-agent-systems",
       "machine-learning",
       "computer-vision",
@@ -664,6 +866,143 @@ export const primaryServiceAreas: PrimaryServiceArea[] = [
       "Investment, risk, and delivery planning",
     ],
     relatedServiceSlugs: ["ai-consulting", "ai-strategy"],
+  },
+  {
+    slug: "enterprise-solutions",
+    title: "Enterprise Solutions",
+    headline: "Connect core business platforms and processes",
+    description:
+      "CRM, ERP, and business management platforms, with AI-powered capabilities designed around your workflows.",
+    capabilities: [
+      "CRM platforms and integrations",
+      "ERP platforms and integrations",
+      "Business management platforms",
+      "AI-powered CRM and ERP",
+    ],
+    relatedServiceSlugs: ["enterprise-platforms", "crm-automation"],
+  },
+  {
+    slug: "cybersecurity",
+    title: "Cybersecurity",
+    headline: "Build security into applications and infrastructure",
+    description:
+      "Application, cloud, and network security services, including vulnerability assessment and penetration testing.",
+    capabilities: [
+      "Application security",
+      "Cloud security",
+      "Network security",
+      "Vulnerability assessment",
+      "Penetration testing",
+    ],
+    relatedServiceSlugs: ["cybersecurity-services"],
+  },
+  {
+    slug: "blockchain-web3",
+    title: "Blockchain & Web3",
+    headline: "Build blockchain and decentralized applications",
+    description:
+      "Blockchain development, smart contracts, decentralized applications, and Web3 integrations.",
+    capabilities: [
+      "Blockchain development",
+      "Smart contracts",
+      "Decentralized applications (DApps)",
+      "Web3 integration",
+    ],
+    relatedServiceSlugs: ["blockchain-web3-development"],
+  },
+  {
+    slug: "ar-vr-immersive-technologies",
+    title: "AR/VR & Immersive Technologies",
+    headline: "Create immersive digital experiences",
+    description:
+      "AR, VR, MR, 3D applications, and virtual simulations for immersive experiences.",
+    capabilities: [
+      "Augmented reality (AR)",
+      "Virtual reality (VR)",
+      "Mixed reality (MR)",
+      "3D applications",
+      "Virtual simulations",
+    ],
+    relatedServiceSlugs: ["immersive-technologies"],
+  },
+  {
+    slug: "iot-smart-technologies",
+    title: "IoT & Smart Technologies",
+    headline: "Connect devices, applications, and operations",
+    description:
+      "IoT application development, connected devices, and industrial IoT solutions.",
+    capabilities: [
+      "IoT application development",
+      "Connected devices",
+      "Industrial IoT",
+    ],
+    relatedServiceSlugs: ["iot-solutions"],
+  },
+  {
+    slug: "digital-twin-technology",
+    title: "Digital Twin Technology",
+    headline: "Monitor systems with digital twins",
+    description:
+      "Digital twins for real-time monitoring and predictive maintenance.",
+    capabilities: [
+      "Digital twin development",
+      "Real-time monitoring",
+      "Predictive maintenance",
+    ],
+    relatedServiceSlugs: ["digital-twin-solutions"],
+  },
+  {
+    slug: "robotics-autonomous-systems",
+    title: "Robotics & Autonomous Systems",
+    headline: "Apply intelligent robotics and automation",
+    description:
+      "Intelligent robotics, autonomous systems, and robotic automation.",
+    capabilities: [
+      "Intelligent robotics",
+      "Autonomous systems",
+      "Robotic automation",
+    ],
+    relatedServiceSlugs: ["robotics-autonomous-solutions"],
+  },
+  {
+    slug: "cloud-devops",
+    title: "Cloud & DevOps",
+    headline: "Engineer and operate cloud infrastructure",
+    description:
+      "Cloud engineering, migration, DevOps, CI/CD, and infrastructure management.",
+    capabilities: [
+      "Cloud engineering and migration",
+      "DevOps and CI/CD",
+      "Infrastructure management",
+    ],
+    relatedServiceSlugs: ["cloud-devops-engineering"],
+  },
+  {
+    slug: "quality-assurance-testing",
+    title: "Quality Assurance & Testing",
+    headline: "Validate software quality across the delivery lifecycle",
+    description:
+      "Manual testing, automation testing, API testing, and performance testing.",
+    capabilities: [
+      "Manual testing",
+      "Automation testing",
+      "API testing",
+      "Performance testing",
+    ],
+    relatedServiceSlugs: ["quality-assurance-services"],
+  },
+  {
+    slug: "emerging-technologies",
+    title: "Emerging Technologies",
+    headline: "Explore next-generation technology through research",
+    description:
+      "A research and innovation area for quantum computing and next-generation technologies, not a production-ready commercial service.",
+    capabilities: [
+      "Quantum computing research",
+      "Next-generation technology exploration",
+      "Research and innovation assessment",
+    ],
+    relatedServiceSlugs: ["emerging-technology-research"],
   },
 ];
 

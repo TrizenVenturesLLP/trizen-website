@@ -2,7 +2,6 @@ import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import CurvedLensCarousel from "@/components/marketing/CurvedLensCarousel";
-import { getWebpImageSource } from "@/lib/optimizedImages";
 import { homeCaseStudyProjects } from "@/content/homeCaseStudies";
 import type { HomeCaseStudyCategory } from "@/content/homeCaseStudies";
 import "./HomeCaseStudies.css";
@@ -34,7 +33,7 @@ const HomeCaseStudies = () => {
     () =>
       visibleProjects.map((project) => ({
         title: project.title,
-        image: getWebpImageSource(project.image),
+        image: project.image,
         alt: `${project.title} project preview`,
       })),
     [visibleProjects]

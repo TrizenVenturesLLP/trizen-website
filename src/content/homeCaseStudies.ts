@@ -66,4 +66,14 @@ export const homeCaseStudyProjects: HomeCaseStudyProject[] = [
     url: "/case-studies/happymomentsindia",
     status: "coming-soon",
   },
+  {
+    title: "OPAST",
+    category: "Education",
+    industry: "Academic publishing",
+    outcome: "SEO and discoverability for journals, abstracts, and research papers.",
+    image: "/case-studies/opast.png",
+    url: "https://www.opastpublishings.com/",
+    status: "live",
+    external: true,
+  },
 ];

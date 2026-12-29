@@ -653,6 +653,39 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    slug: "opast",
+    sector: "Education",
+    title: "OPAST — academic publishing and research discoverability",
+    metaTitle: "OPAST – Academic Publishing SEO Case Study",
+    metaDescription:
+      "Explore how OPAST improved research-paper discoverability through SEO, sitemap and canonical optimization, citation metadata, and Google Scholar-focused indexing support.",
+    headline: "Make journals and research papers easier to discover",
+    description:
+      "A scholarly publishing platform that helps researchers browse journals, submit manuscripts, and discover published articles.",
+    challenge:
+      "Academic articles and journal pages need clear indexing signals so search engines and research databases can correctly discover, understand, and surface them.",
+    solution:
+      "Our SEO work covered sitemap implementation, canonical link setup, citation metadata, search-engine discoverability, structured page signals, and Google Scholar-focused indexing support for journals and research papers.",
+    outcome: "Improved discoverability for academic content",
+    outcomeDetail: "Journals, abstracts, manuscripts, and published research",
+    businessImpact:
+      "Creates stronger search visibility for journal and article pages, helping researchers find relevant publications and improving indexing coverage across academic search channels.",
+    metrics: [
+      { value: "SEO", label: "Technical and content indexing" },
+      { value: "Canonical", label: "Duplicate URL management" },
+      { value: "Scholar", label: "Research-paper discoverability" },
+    ],
+    technologyStack: ["SEO", "XML sitemap", "Canonical links", "Citation meta tags", "Google Search Console", "Google Scholar"],
+    approach: [
+      "Added sitemap coverage for journal and research-paper pages",
+      "Implemented canonical links to define the preferred indexed URLs",
+      "Optimized citation and research metadata for published articles",
+      "Configured search-engine and Google Scholar discovery signals",
+      "Improved page-level discoverability for journals, abstracts, and manuscripts",
+    ],
+    featured: true,
+  },
+  {
     slug: "trizen-community",
     sector: "Community",
     title: "Trizen Community — Hyderabad Founders Network",

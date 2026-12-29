@@ -17,7 +17,7 @@ const HomeServices = () => (
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {primaryServiceAreas.map((area, index) => (
+        {primaryServiceAreas.slice(0, 6).map((area, index) => (
           <Link
             key={area.slug}
             to={`/services/${area.slug}`}

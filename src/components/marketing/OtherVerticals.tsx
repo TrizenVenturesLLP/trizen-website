@@ -30,7 +30,7 @@ const verticals: SupportingVertical[] = [
     action: "Visit website",
   },
   {
-    name: "Trizen Technologies",
+    name: "Trizen Academy",
     category: "Academic support",
     description:
       "Academic projects, workshops, training, and research support through Trizen Academy.",

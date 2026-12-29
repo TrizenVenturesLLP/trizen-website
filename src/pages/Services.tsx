@@ -1,12 +1,22 @@
 import { Link } from "react-router-dom";
 import {
+  Atom,
   BrainCircuit,
   ArrowRight,
+  Blocks,
   Bot,
+  Building2,
   ChartNoAxesCombined,
   CalendarDays,
+  Cloud,
+  ClipboardCheck,
   Code2,
+  Glasses,
   Lightbulb,
+  Network,
+  ShieldCheck,
+  Wifi,
+  type LucideIcon,
   Workflow,
 } from "lucide-react";
 import CTABanner from "@/components/marketing/CTABanner";
@@ -22,14 +32,24 @@ import { siteConfig } from "@/content/site";
 const pageContentClass =
   "mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8";
 
-const serviceAreaIcons = [
-  BrainCircuit,
-  Code2,
-  Workflow,
-  ChartNoAxesCombined,
-  Bot,
-  Lightbulb,
-] as const;
+const serviceAreaIcons: Record<string, LucideIcon> = {
+  "ai-solutions": BrainCircuit,
+  "custom-software-development": Code2,
+  "business-process-automation": Workflow,
+  "data-analytics-intelligence": ChartNoAxesCombined,
+  "product-engineering": Bot,
+  "technology-consulting": Lightbulb,
+  "enterprise-solutions": Building2,
+  cybersecurity: ShieldCheck,
+  "blockchain-web3": Blocks,
+  "ar-vr-immersive-technologies": Glasses,
+  "iot-smart-technologies": Wifi,
+  "digital-twin-technology": Network,
+  "robotics-autonomous-systems": Bot,
+  "cloud-devops": Cloud,
+  "quality-assurance-testing": ClipboardCheck,
+  "emerging-technologies": Atom,
+};
 
 const heroKeys: Keycap[] = [
   { icon: "star", finish: "cobalt", hotkey: "a" },
@@ -51,12 +71,14 @@ const heroKeys: Keycap[] = [
 ];
 
 const Services = () => {
+  const firstAdditionalSection = primaryServiceAreas.length + 1;
+
   return (
     <>
       <PageMeta
         title="Technology Services | AI, Software & Automation"
         path="/services"
-        description="Technology solutions across AI, custom software development, business process automation, data intelligence, product engineering, and technology consulting."
+        description="Explore Trizen Ventures services across AI, software, automation, data, enterprise platforms, cybersecurity, cloud, quality engineering, and emerging technology research."
       />
 
       <section
@@ -139,7 +161,7 @@ const Services = () => {
               id="service-pillars-heading"
               className="mb-3 text-3xl font-semibold tracking-[-0.035em] text-zinc-900 md:text-4xl"
             >
-              Six ways to move your business forward
+              {primaryServiceAreas.length} service areas to move your business forward
             </h2>
             <p className="text-base leading-relaxed text-zinc-600 md:text-lg">
               From technology decisions to working products, explore the
@@ -149,7 +171,7 @@ const Services = () => {
 
           <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {primaryServiceAreas.map((area, index) => {
-              const Icon = serviceAreaIcons[index];
+              const Icon = serviceAreaIcons[area.slug] ?? Lightbulb;
               return (
                 <FadeIn
                   key={area.slug}
@@ -275,7 +297,9 @@ const Services = () => {
         <div className={`${pageContentClass} relative`}>
           <FadeIn className="mb-8 max-w-2xl md:mb-10">
             <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-600">
-              <span className="mr-3 text-zinc-400">[07]</span>
+              <span className="mr-3 text-zinc-400">
+                [{String(firstAdditionalSection).padStart(2, "0")}]
+              </span>
               How we engage
             </p>
             <h2
@@ -333,14 +357,14 @@ const Services = () => {
         <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <FaqList
             items={servicesFaq}
-            eyebrow="[08] · FAQ"
+            eyebrow={`[${String(firstAdditionalSection + 1).padStart(2, "0")}] · FAQ`}
             title="Services, AI & search—answered"
           />
         </div>
       </section>
 
       <CTABanner
-        eyebrow="[09] · Work with us"
+        eyebrow={`[${String(firstAdditionalSection + 2).padStart(2, "0")}] · Work with us`}
         title="Ready to put AI to work?"
         description="Bring us the business problem. We’ll help you find the right mix of data, AI, software, and expertise to move it forward."
         secondaryLabel="Explore Trizen products"

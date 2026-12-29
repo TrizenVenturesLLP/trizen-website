@@ -1,58 +1,109 @@
 import { Link } from "react-router-dom";
 import {
+  Atom,
   ArrowRight,
+  Blocks,
   BrainCircuit,
+  Bot,
+  Building2,
   ChartNoAxesCombined,
   Code2,
+  Glasses,
+  ShieldCheck,
   Workflow,
+  Wifi,
 } from "lucide-react";
 import FadeIn from "@/components/marketing/FadeIn";
 
 const capabilities = [
   {
-    id: "ai-solutions",
-    label: "AI solutions",
-    blurb:
-      "Apply AI to customer and operational workflows with practical solutions built around measurable outcomes.",
-    icon: BrainCircuit,
-  },
-  {
-    id: "custom-software",
-    label: "Custom software",
-    blurb:
-      "Build fit-for-purpose applications and integrations for the gaps off-the-shelf tools leave behind.",
+    id: "software-product-engineering",
+    href: "product-engineering",
+    label: "Software & Product Engineering",
+    blurb: "Web, mobile, SaaS and enterprise applications",
     icon: Code2,
   },
   {
-    id: "automation",
-    label: "Automation",
-    blurb:
-      "Reduce repetitive work by connecting workflows, systems, and handoffs across teams.",
+    id: "ai-agentic-ai",
+    href: "ai-solutions",
+    label: "AI & Agentic AI",
+    blurb: "Generative AI, AI agents, ML and conversational AI",
+    icon: BrainCircuit,
+  },
+  {
+    id: "intelligent-automation",
+    href: "business-process-automation",
+    label: "Intelligent Automation",
+    blurb: "Business workflows, RPA and process automation",
     icon: Workflow,
   },
   {
-    id: "data-intelligence",
-    label: "Data intelligence",
-    blurb:
-      "Turn business data into trusted reporting, useful insights, and better-informed decisions.",
+    id: "enterprise-solutions",
+    href: "enterprise-solutions",
+    label: "Enterprise Solutions",
+    blurb: "CRM, ERP and business management platforms",
+    icon: Building2,
+  },
+  {
+    id: "data-business-intelligence",
+    href: "data-analytics-intelligence",
+    label: "Data & Business Intelligence",
+    blurb: "Analytics, predictive intelligence and reporting",
     icon: ChartNoAxesCombined,
+  },
+  {
+    id: "cybersecurity",
+    href: "cybersecurity",
+    label: "Cybersecurity",
+    blurb: "Application, network and cloud security",
+    icon: ShieldCheck,
+  },
+  {
+    id: "blockchain-web3",
+    href: "blockchain-web3",
+    label: "Blockchain & Web3",
+    blurb: "Smart contracts and decentralized applications",
+    icon: Blocks,
+  },
+  {
+    id: "ar-vr-immersive",
+    href: "ar-vr-immersive-technologies",
+    label: "AR/VR & Immersive Technologies",
+    blurb: "Virtual reality, augmented reality and 3D solutions",
+    icon: Glasses,
+  },
+  {
+    id: "iot-digital-twin",
+    href: "iot-smart-technologies",
+    label: "IoT & Digital Twin",
+    blurb: "Connected systems and intelligent monitoring",
+    icon: Wifi,
+  },
+  {
+    id: "emerging-technologies",
+    href: "emerging-technologies",
+    label: "Emerging Technologies",
+    blurb: "Quantum computing research and next-generation innovation",
+    icon: Atom,
   },
 ] as const;
 
 const HomeCapabilities = () => (
   <section
     className="border-b border-zinc-200 bg-slate-50 py-14 text-zinc-900 lg:py-20"
-    aria-label="What we do"
+    aria-labelledby="technology-capabilities-heading"
   >
     <div className="container mx-auto px-4">
       <FadeIn className="mb-7 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <h2 className="max-w-lg text-[28px] font-semibold leading-tight tracking-[-0.035em] text-zinc-900 sm:text-[34px]">
-            What we do
+          <h2
+            id="technology-capabilities-heading"
+            className="max-w-lg text-[28px] font-semibold leading-tight tracking-[-0.035em] text-zinc-900 sm:text-[34px]"
+          >
+            Our Technology Capabilities
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-zinc-600 sm:text-base">
-            AI solutions, custom software, automation, and data intelligence—combined to solve
-            practical business challenges.
+            Delivering intelligent, scalable and future-ready technology solutions.
           </p>
         </div>
         <Link
@@ -67,14 +118,14 @@ const HomeCapabilities = () => (
         </Link>
       </FadeIn>
 
-      <div className="grid overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 gap-px sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 gap-px sm:grid-cols-2 xl:grid-cols-5">
         {capabilities.map((capability, index) => {
           const Icon = capability.icon;
 
           return (
             <FadeIn key={capability.id} delay={index * 0.05} className="h-full">
               <Link
-                to="/services#service-areas"
+                to={`/services/${capability.href}`}
                 className="group flex h-full min-h-[170px] flex-col bg-white p-4 transition-colors hover:bg-indigo-50/50 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500 sm:min-h-[185px] sm:p-5"
               >
                 <span className="mb-4 flex w-full items-center justify-between">
